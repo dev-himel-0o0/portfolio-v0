@@ -1,62 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
   <defs>
     <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="1" fill="#d5cfc2"/>
+      <circle cx="1.4" cy="1.4" r="1" fill="#d0d0d0"/>
     </pattern>
   </defs>
 
-  <rect width="800" height="500" fill="#f2eee6"/>
+  <rect width="800" height="500" fill="#f0f0f0"/>
   <rect width="800" height="500" fill="url(#dots)" opacity="0.7"/>
 
   <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">
-    <text x="56" y="49" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">04 / DEVELOPER CLI</text>
-    <text x="744" y="49" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">ZERO RUNTIME DEPS</text>
-    <line x1="56" y1="68" x2="744" y2="68" stroke="#d5cfc2" stroke-width="1"/>
+    <text x="56" y="49" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#666666">04 / DEVELOPER CLI</text>
+    <text x="744" y="49" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#666666">ZERO RUNTIME DEPS</text>
+    <line x1="56" y1="68" x2="744" y2="68" stroke="#d0d0d0" stroke-width="1"/>
 
     <!-- Terminal panel -->
-    <rect x="56" y="108" width="310" height="244" rx="12" fill="#181817"/>
-    <text x="78" y="138" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#a5a299">TERMINAL</text>
-    <line x1="78" y1="152" x2="344" y2="152" stroke="#34322e"/>
-    <text x="78" y="188" font-size="16" font-weight="600" fill="#f1efe8"><tspan fill="#e07a57">$</tspan> npx dev-xcg blog-post</text>
-    <text x="78" y="224" font-size="13" fill="#c9c5bb"><tspan fill="#e07a57">✓</tspan>  validated name</text>
-    <text x="78" y="252" font-size="13" fill="#c9c5bb"><tspan fill="#e07a57">✓</tspan>  generated 5 files</text>
-    <text x="78" y="280" font-size="13" fill="#c9c5bb"><tspan fill="#e07a57">✓</tspan>  no files overwritten</text>
-    <line x1="78" y1="300" x2="344" y2="300" stroke="#34322e"/>
-    <text x="78" y="326" font-size="11.5" fill="#a5a299">done · exit <tspan fill="#e07a57" font-weight="600">0</tspan></text>
+    <rect x="56" y="108" width="310" height="244" rx="12" fill="#000000"/>
+    <text x="78" y="138" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#a3a3a3">TERMINAL</text>
+    <line x1="78" y1="152" x2="344" y2="152" stroke="#333333"/>
+    <text x="78" y="188" font-size="16" font-weight="600" fill="#f5f5f5"><tspan fill="#f5f5f5">$</tspan> npx dev-xcg blog-post</text>
+    <text x="78" y="224" font-size="13" fill="#cccccc"><tspan fill="#f5f5f5">✓</tspan>  validated name</text>
+    <text x="78" y="252" font-size="13" fill="#cccccc"><tspan fill="#f5f5f5">✓</tspan>  generated 5 files</text>
+    <text x="78" y="280" font-size="13" fill="#cccccc"><tspan fill="#f5f5f5">✓</tspan>  no files overwritten</text>
+    <line x1="78" y1="300" x2="344" y2="300" stroke="#333333"/>
+    <text x="78" y="326" font-size="11.5" fill="#a3a3a3">done · exit <tspan fill="#f5f5f5" font-weight="600">0</tspan></text>
 
     <!-- File tree panel -->
-    <rect x="396" y="92" width="348" height="276" rx="12" fill="#faf8f3" stroke="#cfc8ba"/>
-    <text x="420" y="124" font-size="12" fill="#6b6a64">src/modules/blog-post/</text>
-    <text x="722" y="124" text-anchor="end" font-size="11.5" font-weight="600" fill="#b4482a">5 files</text>
-    <line x1="420" y1="138" x2="722" y2="138" stroke="#e2ddd2"/>
+    <rect x="396" y="92" width="348" height="276" rx="12" fill="#fafafa" stroke="#c4c4c4"/>
+    <text x="420" y="124" font-size="12" fill="#666666">src/modules/blog-post/</text>
+    <text x="722" y="124" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">5 files</text>
+    <line x1="420" y1="138" x2="722" y2="138" stroke="#dedede"/>
 
     <g>
       <!-- file 1 -->
-      <rect x="420" y="156" width="22" height="26" rx="4" fill="#f2eee6" stroke="#cfc8ba"/>
-      <rect x="420" y="156" width="5" height="26" rx="2" fill="#b4482a"/>
-      <text x="456" y="174" font-size="14.5" fill="#252421">blog-post.interface.ts</text>
+      <rect x="420" y="156" width="22" height="26" rx="4" fill="#f0f0f0" stroke="#c4c4c4"/>
+      <rect x="420" y="156" width="5" height="26" rx="2" fill="#111111"/>
+      <text x="456" y="174" font-size="14.5" fill="#1f1f1f">blog-post.interface.ts</text>
       <!-- file 2 -->
-      <rect x="420" y="198" width="22" height="26" rx="4" fill="#f2eee6" stroke="#cfc8ba"/>
-      <rect x="420" y="198" width="5" height="26" rx="2" fill="#b4482a"/>
-      <text x="456" y="216" font-size="14.5" fill="#252421">blog-post.controller.ts</text>
+      <rect x="420" y="198" width="22" height="26" rx="4" fill="#f0f0f0" stroke="#c4c4c4"/>
+      <rect x="420" y="198" width="5" height="26" rx="2" fill="#111111"/>
+      <text x="456" y="216" font-size="14.5" fill="#1f1f1f">blog-post.controller.ts</text>
       <!-- file 3 -->
-      <rect x="420" y="240" width="22" height="26" rx="4" fill="#f2eee6" stroke="#cfc8ba"/>
-      <rect x="420" y="240" width="5" height="26" rx="2" fill="#b4482a"/>
-      <text x="456" y="258" font-size="14.5" fill="#252421">blog-post.service.ts</text>
+      <rect x="420" y="240" width="22" height="26" rx="4" fill="#f0f0f0" stroke="#c4c4c4"/>
+      <rect x="420" y="240" width="5" height="26" rx="2" fill="#111111"/>
+      <text x="456" y="258" font-size="14.5" fill="#1f1f1f">blog-post.service.ts</text>
       <!-- file 4 -->
-      <rect x="420" y="282" width="22" height="26" rx="4" fill="#f2eee6" stroke="#cfc8ba"/>
-      <rect x="420" y="282" width="5" height="26" rx="2" fill="#b4482a"/>
-      <text x="456" y="300" font-size="14.5" fill="#252421">blog-post.repository.ts</text>
+      <rect x="420" y="282" width="22" height="26" rx="4" fill="#f0f0f0" stroke="#c4c4c4"/>
+      <rect x="420" y="282" width="5" height="26" rx="2" fill="#111111"/>
+      <text x="456" y="300" font-size="14.5" fill="#1f1f1f">blog-post.repository.ts</text>
       <!-- file 5 -->
-      <rect x="420" y="324" width="22" height="26" rx="4" fill="#f2eee6" stroke="#cfc8ba"/>
-      <rect x="420" y="324" width="5" height="26" rx="2" fill="#b4482a"/>
-      <text x="456" y="342" font-size="14.5" fill="#252421">blog-post.route.ts</text>
+      <rect x="420" y="324" width="22" height="26" rx="4" fill="#f0f0f0" stroke="#c4c4c4"/>
+      <rect x="420" y="324" width="5" height="26" rx="2" fill="#111111"/>
+      <text x="456" y="342" font-size="14.5" fill="#1f1f1f">blog-post.route.ts</text>
     </g>
 
     <!-- Bottom meta + title -->
-    <text x="56" y="390" font-size="12" fill="#6b6a64">interface · controller · service · repository · route</text>
-    <text x="744" y="390" text-anchor="end" font-size="12" fill="#6b6a64">TYPESCRIPT · NODE 20+</text>
-    <text x="56" y="448" font-size="32" font-weight="700" letter-spacing="-1" fill="#181817">dev-xcg</text>
-    <text x="744" y="448" text-anchor="end" font-size="12" fill="#6b6a64">04 / 04</text>
+    <text x="56" y="390" font-size="12" fill="#666666">interface · controller · service · repository · route</text>
+    <text x="744" y="390" text-anchor="end" font-size="12" fill="#666666">TYPESCRIPT · NODE 20+</text>
+    <text x="56" y="448" font-size="32" font-weight="700" letter-spacing="-1" fill="#000000">dev-xcg</text>
+    <text x="744" y="448" text-anchor="end" font-size="12" fill="#666666">04 / 04</text>
   </g>
 </svg>

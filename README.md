@@ -7,13 +7,13 @@ Personal portfolio for **Shahadat Himel**, Full-Stack Software Engineer — a te
 ## What's inside
 
 - One self-contained `index.html` — inline CSS and vanilla JavaScript, no build step, no framework, and no external requests on load.
-- Local `assets/` — self-hosted JetBrains Mono (SIL OFL), portrait, resume PDF, favicon, Open Graph cover, and illustrated project covers.
+- Local `assets/` — self-hosted JetBrains Mono (SIL OFL), monochrome portrait, resume PDF, favicon, Open Graph cover, and illustrated project covers (WebP + editable SVG sources).
 - Sections: hero, selected work, **The Routing Room** (interactive illustration of the OpenCode Efficient Agent routing rules), about, video resume, experience & education, skills, writing, and contact.
 - Hash-routed detail views inside the same file:
   - `#/work/<slug>` — project overview, stack, live/source links, challenges, and next improvements.
   - `#/writing/<slug>` — full essays built from structured content blocks.
   - Unknown routes render an in-page 404.
-- Light and dark themes (saved in `localStorage`, respects `prefers-color-scheme`), keyboard-accessible mobile menu, scrollspy, copy-email button, and reduced-motion support.
+- Monochrome light and dark themes — neutral grays only, pure black ink in light mode and off-white on charcoal in dark mode, no accent hue (saved in `localStorage`, respects `prefers-color-scheme`). Keyboard-accessible mobile menu, scrollspy, copy-email button, and reduced-motion support.
 
 ## Project layout
 

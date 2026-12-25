@@ -1,70 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
   <defs>
     <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="1" fill="#d5cfc2"/>
+      <circle cx="1.4" cy="1.4" r="1" fill="#d0d0d0"/>
     </pattern>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#181817" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
 
-  <rect width="800" height="500" fill="#f2eee6"/>
+  <rect width="800" height="500" fill="#f0f0f0"/>
   <rect width="800" height="500" fill="url(#dots)" opacity="0.7"/>
 
   <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">
-    <text x="56" y="49" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">01 / AI DEVELOPER TOOL</text>
-    <text x="744" y="49" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">OPEN SOURCE · NPM</text>
-    <line x1="56" y1="68" x2="744" y2="68" stroke="#d5cfc2" stroke-width="1"/>
+    <text x="56" y="49" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#666666">01 / AI DEVELOPER TOOL</text>
+    <text x="744" y="49" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#666666">OPEN SOURCE · NPM</text>
+    <line x1="56" y1="68" x2="744" y2="68" stroke="#d0d0d0" stroke-width="1"/>
 
     <!-- Prompt card -->
-    <rect x="56" y="104" width="196" height="238" rx="12" fill="#faf8f3" stroke="#cfc8ba"/>
-    <text x="76" y="133" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">PROMPT</text>
-    <line x1="76" y1="146" x2="232" y2="146" stroke="#e2ddd2"/>
-    <text x="76" y="181" font-size="17" font-weight="600" fill="#181817">“Fix the race</text>
-    <text x="76" y="205" font-size="17" font-weight="600" fill="#181817">condition in</text>
-    <text x="76" y="229" font-size="17" font-weight="600" fill="#181817">my API.”</text>
-    <rect x="76" y="250" width="58" height="24" rx="12" fill="#f2eee6" stroke="#d5cfc2"/>
-    <text x="105" y="266" text-anchor="middle" font-size="11" fill="#55534e">coding</text>
-    <rect x="140" y="250" width="68" height="24" rx="12" fill="#f2eee6" stroke="#d5cfc2"/>
-    <text x="174" y="266" text-anchor="middle" font-size="11" fill="#55534e">complex</text>
-    <rect x="76" y="294" width="14" height="14" rx="4" fill="#b4482a"/>
-    <path d="M79.5 301.2 l2.4 2.4 l4.4 -5" fill="none" stroke="#faf8f3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="99" y="306" font-size="13" fill="#3c3a36">needs tools</text>
-    <rect x="76" y="318" width="14" height="14" rx="4" fill="#b4482a"/>
-    <path d="M79.5 325.2 l2.4 2.4 l4.4 -5" fill="none" stroke="#faf8f3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="99" y="330" font-size="13" fill="#3c3a36">reasoning</text>
+    <rect x="56" y="104" width="196" height="238" rx="12" fill="#fafafa" stroke="#c4c4c4"/>
+    <text x="76" y="133" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#666666">PROMPT</text>
+    <line x1="76" y1="146" x2="232" y2="146" stroke="#dedede"/>
+    <text x="76" y="181" font-size="17" font-weight="600" fill="#000000">“Fix the race</text>
+    <text x="76" y="205" font-size="17" font-weight="600" fill="#000000">condition in</text>
+    <text x="76" y="229" font-size="17" font-weight="600" fill="#000000">my API.”</text>
+    <rect x="76" y="250" width="58" height="24" rx="12" fill="#f0f0f0" stroke="#d0d0d0"/>
+    <text x="105" y="266" text-anchor="middle" font-size="11" fill="#555555">coding</text>
+    <rect x="140" y="250" width="68" height="24" rx="12" fill="#f0f0f0" stroke="#d0d0d0"/>
+    <text x="174" y="266" text-anchor="middle" font-size="11" fill="#555555">complex</text>
+    <rect x="76" y="294" width="14" height="14" rx="4" fill="#111111"/>
+    <path d="M79.5 301.2 l2.4 2.4 l4.4 -5" fill="none" stroke="#fafafa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="99" y="306" font-size="13" fill="#333333">needs tools</text>
+    <rect x="76" y="318" width="14" height="14" rx="4" fill="#111111"/>
+    <path d="M79.5 325.2 l2.4 2.4 l4.4 -5" fill="none" stroke="#fafafa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="99" y="330" font-size="13" fill="#333333">reasoning</text>
 
     <!-- Connector 1 -->
-    <line x1="256" y1="223" x2="286" y2="223" stroke="#181817" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="256" y1="223" x2="286" y2="223" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- Filter card -->
-    <rect x="294" y="122" width="178" height="202" rx="12" fill="#faf8f3" stroke="#cfc8ba"/>
-    <text x="313" y="151" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">FILTER</text>
-    <line x1="313" y1="164" x2="453" y2="164" stroke="#e2ddd2"/>
-    <text x="313" y="193" font-size="13" fill="#3c3a36">all tiers =</text>
-    <text x="453" y="193" text-anchor="end" font-size="13" font-weight="700" fill="#b4482a">$0</text>
-    <text x="313" y="223" font-size="13" fill="#3c3a36">has tools</text>
-    <text x="453" y="223" text-anchor="end" font-size="12" fill="#6b6a64">✓</text>
-    <text x="313" y="253" font-size="13" fill="#3c3a36">reasoning</text>
-    <text x="453" y="253" text-anchor="end" font-size="12" fill="#6b6a64">✓</text>
-    <line x1="313" y1="272" x2="453" y2="272" stroke="#e2ddd2"/>
-    <text x="313" y="298" font-size="11.5" fill="#6b6a64">7 models → 4 free</text>
+    <rect x="294" y="122" width="178" height="202" rx="12" fill="#fafafa" stroke="#c4c4c4"/>
+    <text x="313" y="151" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#666666">FILTER</text>
+    <line x1="313" y1="164" x2="453" y2="164" stroke="#dedede"/>
+    <text x="313" y="193" font-size="13" fill="#333333">all tiers =</text>
+    <text x="453" y="193" text-anchor="end" font-size="13" font-weight="700" fill="#111111">$0</text>
+    <text x="313" y="223" font-size="13" fill="#333333">has tools</text>
+    <text x="453" y="223" text-anchor="end" font-size="12" fill="#666666">✓</text>
+    <text x="313" y="253" font-size="13" fill="#333333">reasoning</text>
+    <text x="453" y="253" text-anchor="end" font-size="12" fill="#666666">✓</text>
+    <line x1="313" y1="272" x2="453" y2="272" stroke="#dedede"/>
+    <text x="313" y="298" font-size="11.5" fill="#666666">7 models → 4 free</text>
 
     <!-- Connector 2 -->
-    <line x1="476" y1="223" x2="514" y2="223" stroke="#181817" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="476" y1="223" x2="514" y2="223" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- Result card -->
-    <rect x="522" y="147" width="222" height="162" rx="12" fill="#181817"/>
-    <text x="544" y="177" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#a5a299">ROUTED</text>
-    <text x="544" y="213" font-size="23" font-weight="600" fill="#f6f3ec">free-reasoner</text>
-    <rect x="544" y="227" width="104" height="25" rx="12.5" fill="#b4482a"/>
-    <text x="596" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#faf8f3">$0 verified</text>
-    <text x="544" y="278" font-size="12" fill="#b9b4a9">tools ✓  reasoning ✓</text>
-    <text x="544" y="296" font-size="11" fill="#e07a57">no paid fallback</text>
+    <rect x="522" y="147" width="222" height="162" rx="12" fill="#000000"/>
+    <text x="544" y="177" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#a3a3a3">ROUTED</text>
+    <text x="544" y="213" font-size="23" font-weight="600" fill="#f5f5f5">free-reasoner</text>
+    <rect x="544" y="227" width="104" height="25" rx="12.5" fill="#f5f5f5"/>
+    <text x="596" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">$0 verified</text>
+    <text x="544" y="278" font-size="12" fill="#bdbdbd">tools ✓  reasoning ✓</text>
+    <text x="544" y="296" font-size="11" fill="#f5f5f5">no paid fallback</text>
 
     <!-- Caption + title -->
-    <text x="56" y="382" font-size="12" fill="#6b6a64">profiles the prompt · reads the live catalog · picks a free model</text>
-    <text x="56" y="448" font-size="30" font-weight="700" letter-spacing="-1" fill="#181817">OpenCode Efficient Agent</text>
-    <text x="744" y="448" text-anchor="end" font-size="12" fill="#6b6a64">01 / 04</text>
+    <text x="56" y="382" font-size="12" fill="#666666">profiles the prompt · reads the live catalog · picks a free model</text>
+    <text x="56" y="448" font-size="30" font-weight="700" letter-spacing="-1" fill="#000000">OpenCode Efficient Agent</text>
+    <text x="744" y="448" text-anchor="end" font-size="12" fill="#666666">01 / 04</text>
   </g>
 </svg>
