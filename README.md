@@ -14,6 +14,7 @@ Personal portfolio for **Shahadat Himel**, Full-Stack Software Engineer — a te
   - `#/writing/<slug>` — full essays built from structured content blocks.
   - Unknown routes render an in-page 404.
 - Monochrome light and dark themes — neutral grays only, pure black ink in light mode and off-white on charcoal in dark mode, no accent hue (saved in `localStorage`, respects `prefers-color-scheme`). Keyboard-accessible mobile menu, scrollspy, copy-email button, and reduced-motion support.
+- Minimal monochrome page loader (wordmark + hairline progress, theme-aware, load-driven with a hard failsafe) and subtle fade/lift transitions on router view changes — both skipped or calmed under `prefers-reduced-motion`, and the loader stays hidden without JavaScript.
 
 ## Project layout
 
