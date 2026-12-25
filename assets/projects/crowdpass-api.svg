@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1" fill="#d5cfc2"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="#f2eee6"/>
+  <rect width="800" height="500" fill="url(#dots)" opacity="0.7"/>
+
+  <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">
+    <text x="56" y="49" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">02 / BACKEND · TICKETING</text>
+    <text x="744" y="49" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">EXPRESS 5 · POSTGRESQL</text>
+    <line x1="56" y1="68" x2="744" y2="68" stroke="#d5cfc2" stroke-width="1"/>
+
+    <!-- Event card -->
+    <rect x="56" y="100" width="338" height="252" rx="12" fill="#faf8f3" stroke="#cfc8ba"/>
+    <text x="78" y="130" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6b6a64">EVENT · COMMUNITY NIGHT</text>
+    <text x="78" y="165" font-size="21" font-weight="600" fill="#181817">TypeScript Night</text>
+    <text x="78" y="188" font-size="12" fill="#6b6a64">Fri · 18:00 · Dhaka</text>
+    <line x1="78" y1="204" x2="372" y2="204" stroke="#e2ddd2"/>
+
+    <!-- Seat grid: 6 columns x 3 rows, each 26x26 with 10 gap -->
+    <!-- Row 1: booked, booked, open, open, booked, open -->
+    <rect x="78" y="220" width="26" height="26" rx="6" fill="#b4482a"/>
+    <rect x="114" y="220" width="26" height="26" rx="6" fill="#b4482a"/>
+    <rect x="150" y="220" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="186" y="220" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="222" y="220" width="26" height="26" rx="6" fill="#b4482a"/>
+    <rect x="258" y="220" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="294" y="220" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="330" y="220" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <!-- Row 2: open, open, booked, open, open, open -->
+    <rect x="78" y="256" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="114" y="256" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="150" y="256" width="26" height="26" rx="6" fill="#b4482a"/>
+    <rect x="186" y="256" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="222" y="256" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="258" y="256" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="294" y="256" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="330" y="256" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <!-- Row 3: open, booked, open, open, open, booked -->
+    <rect x="78" y="292" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="114" y="292" width="26" height="26" rx="6" fill="#b4482a"/>
+    <rect x="150" y="292" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="186" y="292" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="222" y="292" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="258" y="292" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="294" y="292" width="26" height="26" rx="6" fill="#f2eee6" stroke="#d5cfc2"/>
+    <rect x="330" y="292" width="26" height="26" rx="6" fill="#b4482a"/>
+    <text x="78" y="338" font-size="11.5" fill="#6b6a64">18 open seats · 6 booked</text>
+
+    <!-- API response panel -->
+    <rect x="418" y="100" width="326" height="252" rx="12" fill="#181817"/>
+    <text x="442" y="131" font-size="12" fill="#a5a299">POST /api/v1/bookings</text>
+    <rect x="622" y="114" width="100" height="24" rx="12" fill="none" stroke="#b4482a"/>
+    <text x="672" y="130" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e07a57">201 Created</text>
+    <line x1="442" y1="150" x2="720" y2="150" stroke="#34322e"/>
+    <text x="442" y="183" font-size="14" fill="#a5a299">{</text>
+    <text x="458" y="209" font-size="14" fill="#a5a299">"tickets_booked":<tspan fill="#e07a57" font-weight="600" dx="8">2</tspan><tspan fill="#f1efe8">,</tspan></text>
+    <text x="458" y="235" font-size="14" fill="#a5a299">"total_price":<tspan fill="#e07a57" font-weight="600" dx="8">"3000.00"</tspan><tspan fill="#f1efe8">,</tspan></text>
+    <text x="458" y="261" font-size="14" fill="#a5a299">"status":<tspan fill="#e07a57" font-weight="600" dx="8">"confirmed"</tspan></text>
+    <text x="442" y="287" font-size="14" fill="#a5a299">}</text>
+    <line x1="442" y1="306" x2="720" y2="306" stroke="#34322e"/>
+    <text x="442" y="331" font-size="11.5" fill="#a5a299">seats left <tspan fill="#f1efe8" font-weight="600">48</tspan> / 50 · total <tspan fill="#f1efe8" font-weight="600">3000.00</tspan></text>
+
+    <!-- Captions + title -->
+    <text x="56" y="384" font-size="12" fill="#6b6a64">events · bookings · seat inventory · role-based access</text>
+    <text x="744" y="384" text-anchor="end" font-size="12" fill="#6b6a64">LIVE API · VERCEL + NEON</text>
+    <text x="56" y="448" font-size="30" font-weight="700" letter-spacing="-1" fill="#181817">CrowdPass API</text>
+    <text x="744" y="448" text-anchor="end" font-size="12" fill="#6b6a64">02 / 04</text>
+  </g>
+</svg>
