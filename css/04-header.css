@@ -35,7 +35,7 @@
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
-  transition: color 0.15s ease;
+  transition: color 0.2s var(--ease);
 }
 .nav-link:hover {
   color: var(--ink);
@@ -47,11 +47,11 @@
   right: 10px;
   bottom: 2px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-pill);
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s var(--ease);
 }
 .nav-link[aria-current="location"] {
   color: var(--ink);
@@ -94,7 +94,7 @@
 }
 .mobile-menu.is-open {
   display: block;
-  animation: menu-in 0.18s ease both;
+  animation: menu-in 0.2s var(--ease) both;
 }
 .mobile-menu-inner {
   display: flex;
@@ -108,6 +108,13 @@
   min-height: 46px;
   border-bottom: 1px solid var(--line);
   font-size: 14px;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.mobile-link:hover {
+  color: var(--ink);
+  background: var(--surface);
 }
 .mobile-link[aria-current="location"] {
   color: var(--accent);

@@ -166,7 +166,7 @@ const POSTS = [
     check('workflow: initial state is Gate 01 Frame with linked tabpanel', initial.selectedIds.join(',') === 'loop-tab-frame' && initial.stageRole === 'tabpanel' && initial.stageLabelledBy === 'loop-tab-frame' && initial.stageKicker === 'Gate 01 / 07' && initial.stageTitle === 'Frame the build.' && !initial.rawBackticks && initial.dupIds.length === 0, initial);
     check('workflow: initial Frame content, quote, AI/owner moves, gate line', /PROJECT_CONTEXT\.md/.test(initial.receiptLabel) && /owner makes architecture and engineering decisions/i.test(initial.quote) && initial.moves.length === 2 && initial.moves[0].label === 'AI’s move' && !initial.moves[0].owner && initial.moves[1].label === 'My move' && initial.moves[1].owner && initial.gateLabel === 'Gate' && /written goal, hard limits/i.test(initial.gateText) && initial.quote.length > 80 && initial.pov.startsWith('Point of view'), initial);
     check('workflow: initial receipt link + next control + live status', initial.links.length === 1 && initial.links[0].href === GATES[0].links[0] && initial.links[0].target === '_blank' && /noopener/.test(initial.links[0].rel || '') && /on GitHub \(opens in a new tab\)/.test(initial.links[0].hint || '') && initial.nextLabel === 'Next gate' && initial.nextAria === 'Next gate: 02 Context' && initial.nextTarget === 'context' && initial.status === 'Gate 01 of 07: Frame. Frame the build.' && initial.statusRole === 'status' && initial.statusLive === 'polite', initial);
-    check('workflow: panel frame copy (delivery-loop, legend, footer repos, risk line)', /delivery-loop \/ 7 gates/.test(initial.panelText) && /AGENT DRAFTS · I DECIDE/.test(initial.panelText) && /Right-sized by risk: a copy fix isn’t a migration; auth and user data always get the full loop\./.test(initial.panelText) && /opencode-efficient-agent/.test(initial.panelText) && /remove-console-log/.test(initial.panelText), initial.panelText.slice(0, 300));
+    check('workflow: concise panel framing (delivery-loop, legend, footer repos, risk line)', /delivery-loop \/ 7 gates/.test(initial.panelText) && /AGENT DRAFTS · I DECIDE/.test(initial.panelText) && /Checks scale with risk\. Auth and user data always get the full loop\./.test(initial.panelText) && /opencode-efficient-agent/.test(initial.panelText) && /remove-console-log/.test(initial.panelText), initial.panelText.slice(0, 300));
     const railDesktop = await page.evaluate(() => {
       const rail = document.querySelector('.loop-rail');
       const stage = document.querySelector('#loop-stage');
@@ -279,6 +279,7 @@ const POSTS = [
 
     // Open a project detail from home, then return via Workflow nav: ledger resets to Frame
     await page.locator('.project-card').first().scrollIntoViewIfNeeded();
+    await settleScroll(page);
     await page.locator('.project-card').first().click();
     await page.waitForTimeout(300);
     const onDetail = await page.evaluate(() => ({ homeHidden: document.querySelector('#home-view').hidden, h1: document.querySelector('#detail-view h1').textContent }));
@@ -461,7 +462,8 @@ const POSTS = [
     // home scroll -> card -> back restore + focus
     const card = page.locator('.project-card').first();
     await card.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
+    await settleScroll(page);
+    await page.waitForTimeout(500); // let the reveal animation finish before measuring
     const before = await page.evaluate(() => window.scrollY);
     await card.click();
     await page.waitForTimeout(300);

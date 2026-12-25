@@ -29,11 +29,22 @@
   align-items: center;
   gap: 6px 16px;
 }
-.footer-right a {
-  transition: color 0.15s ease;
+.footer-build {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
-.footer-right a:hover {
-  color: var(--ink);
+.footer-emoji-dark {
+  display: none;
+}
+:root[data-theme="dark"] .footer-emoji-light {
+  display: none;
+}
+:root[data-theme="dark"] .footer-emoji-dark {
+  display: inline;
+}
+.footer-emoji-tea {
+  filter: grayscale(1);
 }
 .footer-loc {
   display: inline-flex;

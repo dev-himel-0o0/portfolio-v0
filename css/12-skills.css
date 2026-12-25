@@ -27,7 +27,7 @@
 .skill-card {
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--card);
 }
 .skill-icon {
@@ -36,7 +36,7 @@
   width: 32px;
   height: 32px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--accent);
 }
@@ -54,6 +54,18 @@
   margin-top: 2px;
   font-size: 12px;
   line-height: 1.55;
+  color: var(--muted);
+}
+.skill-icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.skill-chip-icon {
+  flex: none;
+  width: 13px;
+  height: 13px;
   color: var(--muted);
 }
 .skill-chips {

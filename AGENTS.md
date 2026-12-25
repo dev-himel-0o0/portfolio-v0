@@ -56,6 +56,8 @@ Deployed by GitHub Pages from `main`: https://dev-himel-0o0.github.io/portfolio-
 - Never edit `assets/Shahadat_Himel_Resume.pdf`.
 - No fabricated metrics or placeholder content; every workflow receipt must
   link a real, pinned, publicly reachable file.
+- Keep interactions/reveals subtle: use the shared `--ease` token, the radius
+  tokens, and preserve the `prefers-reduced-motion` override.
 - Keep Prettier formatting (HTML uses `--single-attribute-per-line`).
 - Don't hand-edit generated binaries (`assets/og-cover.png`,
   `assets/projects/*.webp`) — regenerate with `tools/render-assets.js` +

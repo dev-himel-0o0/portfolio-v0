@@ -420,7 +420,8 @@ async function settleScroll(page) {
     await page.waitForFunction(() => window.__loaderDone === true, null, { timeout: 3000 });
     const firstCard = page.locator('.project-card').first();
     await firstCard.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(350);
+    await settleScroll(page);
+    await page.waitForTimeout(500); // let the reveal animation finish before measuring
     const beforeY = await page.evaluate(() => Math.round(window.scrollY));
     await firstCard.click();
     await page.waitForFunction(() => {

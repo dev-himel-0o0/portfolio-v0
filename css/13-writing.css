@@ -11,17 +11,17 @@
   margin: 0 -12px;
   padding: 20px 12px;
   border-bottom: 1px solid var(--line);
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.3s var(--ease);
 }
 .post-row:hover,
 .post-row:focus-visible {
+  transform: translateY(-1px);
   background: var(--surface);
 }
 .post-row:hover .post-title {
-  text-decoration: underline;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
 }
 .post-row:hover .arrow {
   transform: translateX(3px);
@@ -31,6 +31,11 @@
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s var(--ease);
 }
 .post-excerpt {
   max-width: 60ch;

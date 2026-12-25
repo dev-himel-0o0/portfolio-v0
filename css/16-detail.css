@@ -24,8 +24,8 @@
   border-bottom: 1px solid transparent;
   color: var(--muted);
   transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 .back-link:hover {
   color: var(--ink);
@@ -63,7 +63,7 @@
   margin-top: 30px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--surface);
 }
 .detail-cover img {
@@ -148,8 +148,8 @@
   border-bottom: 1px solid transparent;
   color: var(--ink);
   transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 .detail-nav a:hover {
   color: var(--accent);
@@ -161,8 +161,8 @@
   font-size: 12.5px;
   color: var(--ink);
   transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 .detail-cta:hover {
   color: var(--accent);
@@ -199,7 +199,7 @@
   padding: 14px 16px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: 12.5px;
   line-height: 1.65;
@@ -217,7 +217,7 @@
 .post-body li code {
   padding: 1px 5px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   background: var(--surface);
   font-family: inherit;
   font-size: 0.9em;
@@ -243,7 +243,7 @@
 .post-note {
   padding: 12px 14px;
   border-left: 2px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
   background: var(--surface);
   font-size: 13.5px;
   line-height: 1.7;
@@ -283,15 +283,28 @@
   }
 }
 
-/* Reveal (only when JS is active) */
+/* Reveal (only when JS is active): subtle fade + lift on section entry */
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(8px);
   transition:
-    opacity 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.42s var(--ease),
+    transform 0.42s var(--ease);
 }
 .js [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
+}
+.js .project-card[data-reveal] {
+  transition:
+    opacity 0.42s var(--ease),
+    transform 0.3s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.js .post-row[data-reveal] {
+  transition:
+    opacity 0.42s var(--ease),
+    transform 0.3s var(--ease),
+    background-color 0.2s var(--ease);
 }

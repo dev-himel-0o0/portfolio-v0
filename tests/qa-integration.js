@@ -185,7 +185,9 @@ async function videoVariant(browser, replacement, extraRoute) {
         exp,
         contact,
         socials: Array.from(document.querySelectorAll('.socials > *')).map(el => ({ tag: el.tagName, text: norm(el.textContent), href: el.getAttribute('href'), target: el.target, rel: el.getAttribute('rel') })),
-        footerLinkedIn: !!document.querySelector('.site-footer a[href="https://www.linkedin.com/in/dev-himel/"]'),
+        footerLinks: document.querySelectorAll('.site-footer a').length,
+        footerCopy: norm(document.querySelector('.footer-build') && document.querySelector('.footer-build').innerText),
+        footerEmojiLabels: Array.from(document.querySelectorAll('.footer-build [role="img"]')).map(el => el.getAttribute('aria-label')),
         videoHeading: norm(document.querySelector('#video-title') && document.querySelector('#video-title').textContent),
         videoPosterText: norm(document.querySelector('#video-poster') && document.querySelector('#video-poster').textContent),
         heroRole: norm(document.querySelector('.hero-role') && document.querySelector('.hero-role').textContent),
@@ -201,21 +203,38 @@ async function videoVariant(browser, replacement, extraRoute) {
           document.title,
           ...Array.from(document.querySelectorAll('meta[content]')).map(m => m.content),
           ...Array.from(document.querySelectorAll('h1, h2, .nav-link, .mobile-link, .hero-role, .hero-intro, .eyebrow')).map(el => el.textContent)
-        ].join(' | '))
+        ].join(' | ')),
+        skillIconCount: document.querySelectorAll('#skills .skill-chip-icon').length,
+        missingSkillIcons: Array.from(document.querySelectorAll('#skills .skill-chip-icon use')).map(use => use.getAttribute('href')).filter(href => !href || !document.getElementById(href.slice(1))),
+        oldSkillGlyphs: document.querySelectorAll('#skills .chip-glyph').length,
+        design: (() => {
+          const card = document.querySelector('.project-card');
+          const media = document.querySelector('.video-media');
+          const reveal = document.querySelector('#work .sec-head');
+          return {
+            scroll: getComputedStyle(document.documentElement).scrollBehavior,
+            easing: getComputedStyle(document.documentElement).getPropertyValue('--ease').trim(),
+            cardRadius: getComputedStyle(card).borderRadius,
+            mediaRadius: getComputedStyle(media).borderRadius,
+            cardTransition: getComputedStyle(card).transitionDuration,
+            revealTransition: getComputedStyle(reveal).transitionDuration
+          };
+        })()
       };
     });
     check('content: zero placeholders / inert shells / old prompts anywhere on home', content.placeholders === 0 && content.inert === 0 && content.placeholderTitles === 0 && !content.oldPrompts, { placeholders: content.placeholders, inert: content.inert, titles: content.placeholderTitles, oldPrompts: content.oldPrompts });
-    check('content: about story, hobbies, personality final; prose full width', /coding competitions/.test(content.aboutText) && /project showcases/.test(content.aboutText) && /traveling/.test(content.aboutText) && /cooking/.test(content.aboutText) && /friendly guy/.test(content.aboutText) && content.offClock === 'Traveling · Cooking · Building useful things' && content.aboutMaxWidth === 'none' && Math.abs(content.aboutWidth - content.aboutWrapWidth) <= 1, { text: content.aboutText, offClock: content.offClock, width: content.aboutWidth, wrap: content.aboutWrapWidth, max: content.aboutMaxWidth });
+    check('design: skill icons, shared radii/easing, smooth scroll + reveals', content.skillIconCount === 25 && content.missingSkillIcons.length === 0 && content.oldSkillGlyphs === 0 && content.design.scroll === 'smooth' && !!content.design.easing && content.design.cardRadius === '16px' && content.design.mediaRadius === '20px' && content.design.cardTransition.includes('0.3s') && content.design.revealTransition.includes('0.42s'), { icons: content.skillIconCount, missing: content.missingSkillIcons, oldGlyphs: content.oldSkillGlyphs, design: content.design });
+    check('content: concise about story + hobbies, prose full width', /coding competitions/i.test(content.aboutText) && /project showcases/.test(content.aboutText) && /traveling/.test(content.aboutText) && /cooking/.test(content.aboutText) && !/friendly guy/.test(content.aboutText) && content.offClock === 'Traveling · Cooking · Building useful things' && content.aboutMaxWidth === 'none' && Math.abs(content.aboutWidth - content.aboutWrapWidth) <= 1, { text: content.aboutText, offClock: content.offClock, width: content.aboutWidth, wrap: content.aboutWrapWidth, max: content.aboutMaxWidth });
     const techno = content.exp.find(e => /TechnoNext/.test(e.org));
     const dheo = content.exp.find(e => /DHEO/.test(e.org));
     const edu = content.exp.find(e => /University of Asia Pacific/.test(e.role));
     check('content: experience + education dates, DHEO internship, CSE degree', techno && techno.period === 'Mar 2022 – Jul 2026' && dheo && dheo.period === 'Aug – Oct 2021' && dheo.role === 'Software Engineering Intern' && /Delivery service company/.test(dheo.org) && dheo.points.length === 3 && /delivery operations/.test(dheo.points[0]) && /REST API endpoints/.test(dheo.points[1]) && /code reviews/.test(dheo.points[2]) && edu && edu.period === '2015 – 2019' && /Computer Science & Engineering \(CSE\)/.test(edu.org) && !/Completed|Ongoing/.test(JSON.stringify(content.exp)), content.exp);
     const normPhone = s => (s || '').replace(/\u00a0/g, ' ').replace(/\u2011/g, '-').replace(/\s+/g, ' ').trim();
     check('content: contact phone, WhatsApp, LinkedIn final links', content.contact.Phone && content.contact.Phone.href === 'tel:+8801600601199' && normPhone(content.contact.Phone.text) === '+880 1600-601199' && content.contact.WhatsApp && content.contact.WhatsApp.href === 'https://wa.me/8801600601199' && content.contact.WhatsApp.target === '_blank' && /noopener/.test(content.contact.WhatsApp.rel || '') && normPhone(content.contact.WhatsApp.text).startsWith('+880 1600-601199') && content.contact.LinkedIn && content.contact.LinkedIn.href === 'https://www.linkedin.com/in/dev-himel/' && content.contact.LinkedIn.target === '_blank' && /noopener/.test(content.contact.LinkedIn.rel || ''), content.contact);
-    check('content: LinkedIn real links in hero/contact/footer', content.socials.length === 3 && content.socials.every(s => s.tag === 'A') && content.socials.some(s => s.tag === 'A' && s.href === 'https://www.linkedin.com/in/dev-himel/' && s.target === '_blank' && /noopener/.test(s.rel || '')) && content.footerLinkedIn, content.socials);
+    check('content: LinkedIn in hero/contact; footer links removed', content.socials.length === 3 && content.socials.every(s => s.tag === 'A') && content.socials.some(s => s.tag === 'A' && s.href === 'https://www.linkedin.com/in/dev-himel/' && s.target === '_blank' && /noopener/.test(s.rel || '')) && content.footerLinks === 0 && /Built with.*🖤.*&.*🍵/.test(content.footerCopy) && content.footerEmojiLabels.join(',') === 'love,tea', { socials: content.socials, footerLinks: content.footerLinks, footerCopy: content.footerCopy, footerEmojiLabels: content.footerEmojiLabels });
     check('content: video heading final, poster has no Coming soon copy', content.videoHeading === 'In my own words.' && content.videoPosterText.includes('Video resume') && !/Coming soon|timestamps/.test(content.videoPosterText), { videoHeading: content.videoHeading, videoPosterText: content.videoPosterText });
     check('content: AI-native positioning in hero + intro, factories only in supporting copy', content.heroRole === 'AI-Native Full-Stack Software Engineer' && /use AI agents/.test(content.heroIntro) && /strict types, real tests/.test(content.heroIntro) && !content.factoryLeaks, { heroRole: content.heroRole, intro: content.heroIntro, factoryLeaks: content.factoryLeaks });
-    check('content: How I Ship with AI section framing', content.workflowEyebrow === '02 / How I build with AI' && content.workflowTitle === 'How I Ship with AI.' && /AI writes a lot of my code/.test(content.workflowSub) && /software factory/.test(content.workflowSub) && /agents draft and I own every gate/.test(content.workflowSub) && /See what shipped/.test(content.workflowAside), { eyebrow: content.workflowEyebrow, title: content.workflowTitle, sub: content.workflowSub, aside: content.workflowAside });
+    check('content: concise How I Ship with AI framing', content.workflowEyebrow === '02 / How I build with AI' && content.workflowTitle === 'How I Ship with AI.' && /Agents draft/.test(content.workflowSub) && /I set the rules/.test(content.workflowSub) && /own each release/.test(content.workflowSub) && /See what shipped/.test(content.workflowAside), { eyebrow: content.workflowEyebrow, title: content.workflowTitle, sub: content.workflowSub, aside: content.workflowAside });
     check('content: nav uses Workflow (#workflow) in desktop + mobile; no Lab left', content.navLabels.filter(n => n.href === '#workflow' && n.nav === 'workflow' && /^Workflow/.test(n.text)).length === 2 && content.navLabels.filter(n => n.href === '#lab' || n.nav === 'lab' || /\bLab\b/.test(n.text)).length === 0, content.navLabels);
     check('content: proof strip heading + existing stats retained', content.proofHeading === 'Shipped through this loop' && content.proofStats.length === 4 && content.proofStats.map(s => s.num).join(',') === '160k+,70k+,90k+,2', content.proofStats);
     const essayTokens = {};
