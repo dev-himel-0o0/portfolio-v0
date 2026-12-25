@@ -1,6 +1,6 @@
 # portfolio-v0
 
-Personal portfolio for **Shahadat Himel**, Full-Stack Software Engineer — a text-first, single-file site with a small data-driven layer for project details, essays, and an interactive model-routing demo.
+Personal portfolio for **Shahadat Himel**, AI-Native Full-Stack Software Engineer — a text-first, single-file site with a small data-driven layer for project details, essays, and an interactive build-workflow ledger.
 
 **Live preview:** https://dev-himel-0o0.github.io/portfolio-v0/
 
@@ -8,7 +8,7 @@ Personal portfolio for **Shahadat Himel**, Full-Stack Software Engineer — a te
 
 - One self-contained `index.html` — inline CSS and vanilla JavaScript, no build step, no framework, and no external requests on load.
 - Local `assets/` — self-hosted JetBrains Mono (SIL OFL), monochrome portrait, resume PDF, favicon, Open Graph cover, and illustrated project covers (WebP + editable SVG sources).
-- Sections: hero, selected work, **The Routing Room** (interactive illustration of the OpenCode Efficient Agent routing rules), about, video resume, experience & education, skills, writing, and contact.
+- Sections: hero, selected work, **How I Ship with AI** (interactive seven-gate ledger with real receipts from `opencode-efficient-agent` and `remove-console-log`), about, video resume, experience & education, skills, writing, and contact.
 - Hash-routed detail views inside the same file:
   - `#/work/<slug>` — project overview, stack, live/source links, challenges, and next improvements.
   - `#/writing/<slug>` — full essays built from structured content blocks.
@@ -50,6 +50,6 @@ Everything editable lives inside `index.html`, near the top of the closing `<scr
 - `VIDEO` — currently set to the YouTube video resume. Set `type` to `"youtube"` or `"mp4"` with a matching `url`. YouTube links play through a click-to-load privacy-enhanced embed with an explicit referrer policy; MP4 paths use the native player with the portrait as poster. Leave `url` empty to show the static poster.
 - `PROJECTS` — project cards and detail views (title, category, summary, cover, stack, links, overview, challenges, improvements).
 - `POSTS` — essays as blocks: `p`, `h2`, `code`, `list`, `note`. Inline `` `code` `` becomes `<code>`.
-- `MODELS` / `SCENARIOS` — illustrative Routing Room catalog and prompt scenarios.
+- `LOOP` — the seven-gate How I Ship with AI ledger (stage copy, agent/owner moves, and pinned GitHub receipts).
 
 Static home copy (hero, about, experience, contact, footer) lives in the HTML above the script. Contact details, experience dates, and education are final for this submission. The resume PDF at `assets/Shahadat_Himel_Resume.pdf` is a one-page A4 PDF kept in sync with the site content.
