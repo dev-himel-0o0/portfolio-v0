@@ -15,7 +15,7 @@ Personal portfolio for **Shahadat Himel**, Full-Stack Software Engineer — a te
   - Unknown routes render an in-page 404.
 - Monochrome light and dark themes — neutral grays only, pure black ink in light mode and off-white on charcoal in dark mode, no accent hue (saved in `localStorage`, respects `prefers-color-scheme`). Keyboard-accessible mobile menu, scrollspy, copy-email button, and reduced-motion support.
 - Minimal monochrome page loader (wordmark + hairline progress, theme-aware, load-driven with a hard failsafe) and subtle fade/lift transitions on router view changes — both skipped or calmed under `prefers-reduced-motion`, and the loader stays hidden without JavaScript.
-- Video resume is configured as a click-to-load, privacy-enhanced YouTube embed (`youtube-nocookie.com`). The iframe is only created after the visitor presses play.
+- Video resume is configured as a click-to-load, privacy-enhanced YouTube embed (`youtube-nocookie.com`). The iframe is only created after the visitor presses play. The embed explicitly sends the page origin as its referrer (avoiding YouTube error 153 when a browser's default referrer policy is restrictive), includes a direct “Watch on YouTube” link, and opens YouTube directly when the file is viewed over `file://`.
 
 ## Project layout
 
@@ -47,7 +47,7 @@ Any static server works. Hash routes do not need server rewrites.
 Everything editable lives inside `index.html`, near the top of the closing `<script>`:
 
 - `PROFILE` — email and GitHub URL.
-- `VIDEO` — currently set to the YouTube video resume. Set `type` to `"youtube"` or `"mp4"` with a matching `url`. YouTube links play through a click-to-load privacy-enhanced embed; MP4 paths use the native player with the portrait as poster. Leave `url` empty to show the static poster.
+- `VIDEO` — currently set to the YouTube video resume. Set `type` to `"youtube"` or `"mp4"` with a matching `url`. YouTube links play through a click-to-load privacy-enhanced embed with an explicit referrer policy; MP4 paths use the native player with the portrait as poster. Leave `url` empty to show the static poster.
 - `PROJECTS` — project cards and detail views (title, category, summary, cover, stack, links, overview, challenges, improvements).
 - `POSTS` — essays as blocks: `p`, `h2`, `code`, `list`, `note`. Inline `` `code` `` becomes `<code>`.
 - `MODELS` / `SCENARIOS` — illustrative Routing Room catalog and prompt scenarios.

@@ -6,6 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1"
     />
+    <meta
+      name="referrer"
+      content="strict-origin-when-cross-origin"
+    />
     <title>Shahadat Himel — Full-Stack Software Engineer</title>
     <meta
       name="description"
@@ -1567,6 +1571,24 @@
         font-size: 12px;
         line-height: 1.55;
         color: var(--muted);
+      }
+      .video-watch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 14px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--line-strong);
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+        transition:
+          color 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .video-watch:hover {
+        color: var(--accent);
+        border-color: var(--accent);
       }
 
       /* ============================================================
@@ -3482,6 +3504,15 @@
                     </span>
                   </li>
                 </ol>
+                <a
+                  class="video-watch"
+                  id="video-watch"
+                  href="https://www.youtube.com/watch?v=_Y8b5sBj6Zc"
+                  target="_blank"
+                  rel="noopener"
+                  >Watch on YouTube <span aria-hidden="true">↗</span
+                  ><span class="sr-only"> (opens in a new tab)</span></a
+                >
               </div>
             </div>
           </div>
@@ -5146,6 +5177,8 @@
         /* ---------- Video resume (config-driven) ---------- */
         function initVideo() {
           var media = $("#video-media");
+          var watch = $("#video-watch");
+          if (watch) watch.hidden = true;
           if (!media || typeof VIDEO === "undefined" || !VIDEO.url) return;
           if (VIDEO.type !== "mp4" && VIDEO.type !== "youtube") return;
 
@@ -5166,28 +5199,47 @@
               /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/,
             );
             var videoId = match ? match[1] : VIDEO.url;
+            var watchUrl =
+              "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+            if (watch) {
+              watch.href = watchUrl;
+              watch.hidden = false;
+            }
             var poster = $("#video-poster");
             if (!poster) return;
             var oldPlay = poster.querySelector(".vp-play");
             if (oldPlay) oldPlay.remove();
-            var button = document.createElement("button");
-            button.type = "button";
-            button.className = "video-play-btn";
-            button.setAttribute("aria-label", "Play video resume");
-            button.innerHTML =
+            var isFile = window.location.protocol === "file:";
+            var control = document.createElement(isFile ? "a" : "button");
+            control.className = "video-play-btn";
+            var icon =
               '<span class="vp-play" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M4.5 2.8v10.4L13 8 4.5 2.8Z"/></svg></span>';
-            poster.appendChild(button);
-            button.addEventListener("click", function () {
-              media.innerHTML =
-                '<iframe src="https://www.youtube-nocookie.com/embed/' +
-                encodeURIComponent(videoId) +
-                "?autoplay=1&rel=0" +
-                '" title="' +
-                esc(VIDEO.title) +
-                '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-              var frame = media.querySelector("iframe");
-              if (frame) frame.focus();
-            });
+            if (isFile) {
+              control.href = watchUrl;
+              control.target = "_blank";
+              control.rel = "noopener";
+              control.setAttribute(
+                "aria-label",
+                "Watch video resume on YouTube (opens in a new tab)",
+              );
+              control.innerHTML = icon;
+            } else {
+              control.type = "button";
+              control.setAttribute("aria-label", "Play video resume");
+              control.innerHTML = icon;
+              control.addEventListener("click", function () {
+                media.innerHTML =
+                  '<iframe src="https://www.youtube-nocookie.com/embed/' +
+                  encodeURIComponent(videoId) +
+                  "?autoplay=1&rel=0" +
+                  '" title="' +
+                  esc(VIDEO.title) +
+                  '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+                var frame = media.querySelector("iframe");
+                if (frame) frame.focus();
+              });
+            }
+            poster.appendChild(control);
           }
         }
 
