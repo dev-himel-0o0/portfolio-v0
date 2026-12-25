@@ -1,4 +1,121 @@
-/* 8. How I Ship with AI — build ledger */
+/* 8. How I Ship with AI — plain-language summary + detailed ledger */
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+}
+.workflow-step {
+  min-height: 176px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+.workflow-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.workflow-step h3 {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.workflow-step p {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.workflow-details {
+  margin-top: 26px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+.workflow-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s var(--ease);
+}
+.workflow-details > summary::-webkit-details-marker {
+  display: none;
+}
+.workflow-details > summary:hover {
+  background: var(--surface);
+}
+.workflow-details-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.workflow-details-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.workflow-details-copy > span {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.workflow-details-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.workflow-details[open] .workflow-details-icon {
+  transform: rotate(180deg);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.workflow-details[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.workflow-details-body {
+  padding: 16px;
+}
+.workflow-details-body > .loop-panel {
+  margin-top: 0;
+}
+.workflow-details[open] .workflow-details-body {
+  animation: workflow-details-in 0.28s var(--ease) both;
+}
+@keyframes workflow-details-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .loop-panel {
   margin-top: 36px;
   overflow: hidden;
@@ -427,7 +544,7 @@ html:not(.js) .loop-grid {
 }
 .proof-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 10px;
   border-top: 1px solid var(--line);
 }

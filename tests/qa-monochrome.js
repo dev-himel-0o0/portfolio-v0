@@ -56,6 +56,12 @@ function hexIsGray(h) {
   async function open(opts = {}) {
     const context = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 800 }, colorScheme: opts.colorScheme || 'light' });
     const page = await context.newPage();
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        const details = document.getElementById('workflow-details');
+        if (details) details.open = true;
+      });
+    });
     const errors = [];
     page.on('console', m => { if (m.type() === 'error') errors.push('[console] ' + m.text()); });
     page.on('pageerror', e => errors.push('[pageerror] ' + e.message));
@@ -222,6 +228,7 @@ function hexIsGray(h) {
     const ctx = await b2.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
     await p.goto(BASE + (hash || ''), { waitUntil: 'networkidle' });
+    await p.locator('#workflow-details').evaluate(details => { details.open = true; });
     await p.waitForTimeout(250);
     if (extra) await extra(p);
     await p.waitForTimeout(250);

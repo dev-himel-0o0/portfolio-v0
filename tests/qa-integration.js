@@ -67,13 +67,16 @@ async function videoVariant(browser, replacement, extraRoute) {
         fallback: document.querySelector('#loop-stage').textContent.includes('Interactive ledger needs JavaScript'),
         fallbackGates: document.querySelectorAll('#loop-stage .loop-fallback-list li').length,
         fallbackVisible: document.querySelector('.loop-fallback').getClientRects().length > 0,
-        railHidden: getComputedStyle(document.querySelector('.loop-rail')).display === 'none',
+        railHidden: document.querySelector('.loop-rail').getClientRects().length === 0,
+        workflowSteps: document.querySelectorAll('.workflow-step').length,
+        detailsClosed: !document.querySelector('#workflow-details').open,
+        detailsSummaryVisible: vis('#workflow-details > summary'),
         detailsEmpty: document.querySelector('#detail-view').children.length === 0,
         sw: document.documentElement.scrollWidth, iw: innerWidth,
         heroH1: vis('#hero-title'), imgs: Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)
       };
     });
-    check(`no-js ${label}: home fully readable without reveal hiding`, !nojs.htmlClass.includes('js') && nojs.sectionsVisible && nojs.revealsHidden === 0 && nojs.fallback && nojs.fallbackGates === 7 && nojs.fallbackVisible && nojs.railHidden && nojs.heroH1 && nojs.imgs, nojs);
+    check(`no-js ${label}: clear workflow summary; detailed ledger stays optional`, !nojs.htmlClass.includes('js') && nojs.sectionsVisible && nojs.revealsHidden === 0 && nojs.workflowSteps === 4 && nojs.detailsClosed && nojs.detailsSummaryVisible && nojs.fallback && nojs.fallbackGates === 7 && nojs.detailsClosed && nojs.detailsSummaryVisible && nojs.railHidden && nojs.heroH1 && nojs.imgs, nojs);
     check(`no-js ${label}: no overflow, no errors`, nojs.sw <= nojs.iw && errors.length === 0, { nojs, errors });
     await context.close();
   }
@@ -186,6 +189,9 @@ async function videoVariant(browser, replacement, extraRoute) {
         contact,
         socials: Array.from(document.querySelectorAll('.socials > *')).map(el => ({ tag: el.tagName, text: norm(el.textContent), href: el.getAttribute('href'), target: el.target, rel: el.getAttribute('rel') })),
         footerLinks: document.querySelectorAll('.site-footer a').length,
+        footerTopHref: document.querySelector('.site-footer .footer-top')?.getAttribute('href'),
+        floatingTopHref: document.querySelector('.back-to-top')?.getAttribute('href'),
+        floatingTopLabel: document.querySelector('.back-to-top')?.getAttribute('aria-label'),
         footerCopy: norm(document.querySelector('.footer-build') && document.querySelector('.footer-build').innerText),
         footerEmojiLabels: Array.from(document.querySelectorAll('.footer-build [role="img"]')).map(el => el.getAttribute('aria-label')),
         videoHeading: norm(document.querySelector('#video-title') && document.querySelector('#video-title').textContent),
@@ -195,7 +201,15 @@ async function videoVariant(browser, replacement, extraRoute) {
         workflowEyebrow: norm(document.querySelector('#workflow .eyebrow') && document.querySelector('#workflow .eyebrow').textContent),
         workflowTitle: norm(document.querySelector('#workflow-title') && document.querySelector('#workflow-title').textContent),
         workflowSub: norm(document.querySelector('#workflow .sec-sub') && document.querySelector('#workflow .sec-sub').textContent),
+        sectionTitlesAndSubs: Array.from(document.querySelectorAll('#home-view > section.section')).map(section => ({
+          id: section.id,
+          title: norm(section.querySelector('.sec-head .sec-title')?.textContent),
+          subtitle: norm(section.querySelector('.sec-head .sec-sub')?.textContent)
+        })),
         workflowAside: norm(document.querySelector('#workflow .sec-aside') && document.querySelector('#workflow .sec-aside').textContent),
+        workflowSteps: Array.from(document.querySelectorAll('.workflow-step')).map(step => norm(step.textContent)),
+        workflowDetailsOpen: document.querySelector('#workflow-details').open,
+        workflowDetailsSummary: norm(document.querySelector('#workflow-details > summary').textContent),
         proofHeading: norm(document.querySelector('#workflow-proof .eyebrow') && document.querySelector('#workflow-proof .eyebrow').textContent),
         proofStats: Array.from(document.querySelectorAll('#workflow-proof .stat')).map(el => ({ num: norm(el.querySelector('.stat-num')?.textContent), label: norm(el.querySelector('.stat-label')?.textContent) })),
         navLabels: Array.from(document.querySelectorAll('.nav-desktop .nav-link, #mobile-menu .mobile-link')).map(a => ({ text: norm(a.textContent), href: a.getAttribute('href'), nav: a.getAttribute('data-nav') })),
@@ -211,19 +225,30 @@ async function videoVariant(browser, replacement, extraRoute) {
           const card = document.querySelector('.project-card');
           const media = document.querySelector('.video-media');
           const reveal = document.querySelector('#work .sec-head');
+          const videoGrid = document.querySelector('.video-grid');
+          const videoMedia = document.querySelector('.video-media').getBoundingClientRect();
+          const videoSide = document.querySelector('.video-side').getBoundingClientRect();
+          const postList = document.querySelector('.post-list');
+          const postCard = document.querySelector('.post-row');
           return {
             scroll: getComputedStyle(document.documentElement).scrollBehavior,
             easing: getComputedStyle(document.documentElement).getPropertyValue('--ease').trim(),
             cardRadius: getComputedStyle(card).borderRadius,
             mediaRadius: getComputedStyle(media).borderRadius,
             cardTransition: getComputedStyle(card).transitionDuration,
-            revealTransition: getComputedStyle(reveal).transitionDuration
+            revealTransition: getComputedStyle(reveal).transitionDuration,
+            videoAlign: getComputedStyle(videoGrid).alignItems,
+            videoCenterDelta: Math.abs((videoMedia.top + videoMedia.height / 2) - (videoSide.top + videoSide.height / 2)),
+            writingDisplay: getComputedStyle(postList).display,
+            writingCardCount: postList.querySelectorAll('.post-row').length,
+            writingCardRadius: getComputedStyle(postCard).borderRadius,
+            writingCardTransition: getComputedStyle(postCard).transitionDuration
           };
         })()
       };
     });
     check('content: zero placeholders / inert shells / old prompts anywhere on home', content.placeholders === 0 && content.inert === 0 && content.placeholderTitles === 0 && !content.oldPrompts, { placeholders: content.placeholders, inert: content.inert, titles: content.placeholderTitles, oldPrompts: content.oldPrompts });
-    check('design: skill icons, shared radii/easing, smooth scroll + reveals', content.skillIconCount === 25 && content.missingSkillIcons.length === 0 && content.oldSkillGlyphs === 0 && content.design.scroll === 'smooth' && !!content.design.easing && content.design.cardRadius === '16px' && content.design.mediaRadius === '20px' && content.design.cardTransition.includes('0.3s') && content.design.revealTransition.includes('0.42s'), { icons: content.skillIconCount, missing: content.missingSkillIcons, oldGlyphs: content.oldSkillGlyphs, design: content.design });
+    check('design: skills, radii, motion, centered video, writing cards, simple AI workflow', content.skillIconCount === 25 && content.missingSkillIcons.length === 0 && content.oldSkillGlyphs === 0 && content.design.scroll === 'smooth' && !!content.design.easing && content.design.cardRadius === '16px' && content.design.mediaRadius === '20px' && content.design.cardTransition.includes('0.3s') && content.design.revealTransition.includes('0.58s') && content.design.videoAlign === 'center' && content.design.videoCenterDelta <= 1 && content.design.writingDisplay === 'grid' && content.design.writingCardCount === 2 && content.design.writingCardRadius === '20px' && content.design.writingCardTransition.includes('0.3s') && content.workflowSteps.length === 4 && !content.workflowDetailsOpen && /examples from real projects/.test(content.workflowDetailsSummary), { icons: content.skillIconCount, missing: content.missingSkillIcons, oldGlyphs: content.oldSkillGlyphs, workflowSteps: content.workflowSteps, workflowDetailsOpen: content.workflowDetailsOpen, design: content.design });
     check('content: concise about story + hobbies, prose full width', /coding competitions/i.test(content.aboutText) && /project showcases/.test(content.aboutText) && /traveling/.test(content.aboutText) && /cooking/.test(content.aboutText) && !/friendly guy/.test(content.aboutText) && content.offClock === 'Traveling · Cooking · Building useful things' && content.aboutMaxWidth === 'none' && Math.abs(content.aboutWidth - content.aboutWrapWidth) <= 1, { text: content.aboutText, offClock: content.offClock, width: content.aboutWidth, wrap: content.aboutWrapWidth, max: content.aboutMaxWidth });
     const techno = content.exp.find(e => /TechnoNext/.test(e.org));
     const dheo = content.exp.find(e => /DHEO/.test(e.org));
@@ -231,12 +256,13 @@ async function videoVariant(browser, replacement, extraRoute) {
     check('content: experience + education dates, DHEO internship, CSE degree', techno && techno.period === 'Mar 2022 – Jul 2026' && dheo && dheo.period === 'Aug – Oct 2021' && dheo.role === 'Software Engineering Intern' && /Delivery service company/.test(dheo.org) && dheo.points.length === 3 && /delivery operations/.test(dheo.points[0]) && /REST API endpoints/.test(dheo.points[1]) && /code reviews/.test(dheo.points[2]) && edu && edu.period === '2015 – 2019' && /Computer Science & Engineering \(CSE\)/.test(edu.org) && !/Completed|Ongoing/.test(JSON.stringify(content.exp)), content.exp);
     const normPhone = s => (s || '').replace(/\u00a0/g, ' ').replace(/\u2011/g, '-').replace(/\s+/g, ' ').trim();
     check('content: contact phone, WhatsApp, LinkedIn final links', content.contact.Phone && content.contact.Phone.href === 'tel:+8801600601199' && normPhone(content.contact.Phone.text) === '+880 1600-601199' && content.contact.WhatsApp && content.contact.WhatsApp.href === 'https://wa.me/8801600601199' && content.contact.WhatsApp.target === '_blank' && /noopener/.test(content.contact.WhatsApp.rel || '') && normPhone(content.contact.WhatsApp.text).startsWith('+880 1600-601199') && content.contact.LinkedIn && content.contact.LinkedIn.href === 'https://www.linkedin.com/in/dev-himel/' && content.contact.LinkedIn.target === '_blank' && /noopener/.test(content.contact.LinkedIn.rel || ''), content.contact);
-    check('content: LinkedIn in hero/contact; footer links removed', content.socials.length === 3 && content.socials.every(s => s.tag === 'A') && content.socials.some(s => s.tag === 'A' && s.href === 'https://www.linkedin.com/in/dev-himel/' && s.target === '_blank' && /noopener/.test(s.rel || '')) && content.footerLinks === 0 && /Built with.*🖤.*&.*🍵/.test(content.footerCopy) && content.footerEmojiLabels.join(',') === 'love,tea', { socials: content.socials, footerLinks: content.footerLinks, footerCopy: content.footerCopy, footerEmojiLabels: content.footerEmojiLabels });
-    check('content: video heading final, poster has no Coming soon copy', content.videoHeading === 'In my own words.' && content.videoPosterText.includes('Video resume') && !/Coming soon|timestamps/.test(content.videoPosterText), { videoHeading: content.videoHeading, videoPosterText: content.videoPosterText });
+    check('content: LinkedIn in hero/contact; floating Back to top replaces footer link', content.socials.length === 3 && content.socials.every(s => s.tag === 'A') && content.socials.some(s => s.tag === 'A' && s.href === 'https://www.linkedin.com/in/dev-himel/' && s.target === '_blank' && /noopener/.test(s.rel || '')) && content.footerLinks === 0 && !content.footerTopHref && content.floatingTopHref === '#top' && content.floatingTopLabel === 'Back to top' && /Built with.*🖤/.test(content.footerCopy) && content.footerEmojiLabels.includes('love'), { socials: content.socials, footerLinks: content.footerLinks, footerTopHref: content.footerTopHref, floatingTopHref: content.floatingTopHref, floatingTopLabel: content.floatingTopLabel, footerCopy: content.footerCopy, footerEmojiLabels: content.footerEmojiLabels });
+    check('content: video heading + poster have no Coming soon copy', content.videoHeading === 'In My Own Words' && content.videoPosterText.includes('Video resume') && !/Coming soon|timestamps/.test(content.videoPosterText), { videoHeading: content.videoHeading, videoPosterText: content.videoPosterText });
     check('content: AI-native positioning in hero + intro, factories only in supporting copy', content.heroRole === 'AI-Native Full-Stack Software Engineer' && /use AI agents/.test(content.heroIntro) && /strict types, real tests/.test(content.heroIntro) && !content.factoryLeaks, { heroRole: content.heroRole, intro: content.heroIntro, factoryLeaks: content.factoryLeaks });
-    check('content: concise How I Ship with AI framing', content.workflowEyebrow === '02 / How I build with AI' && content.workflowTitle === 'How I Ship with AI.' && /Agents draft/.test(content.workflowSub) && /I set the rules/.test(content.workflowSub) && /own each release/.test(content.workflowSub) && /See what shipped/.test(content.workflowAside), { eyebrow: content.workflowEyebrow, title: content.workflowTitle, sub: content.workflowSub, aside: content.workflowAside });
+    check('content: every section has a clear, concise subtitle', content.sectionTitlesAndSubs.length === 8 && content.sectionTitlesAndSubs.every(section => section.title.length > 0 && section.title.length <= 32 && section.subtitle.length >= 20 && section.subtitle.length <= 130), content.sectionTitlesAndSubs);
+    check('content: plain-language AI workflow summary', content.workflowEyebrow === '02 / Working with AI' && content.workflowTitle === 'How I Ship with AI' && /AI helps me draft/.test(content.workflowSub) && /approve every release/.test(content.workflowSub) && /See the results/.test(content.workflowAside) && /Set the goal/.test(content.workflowSteps[0]) && /Draft with AI/.test(content.workflowSteps[1]) && /Check the work/.test(content.workflowSteps[2]) && /Approve and improve/.test(content.workflowSteps[3]) && !content.workflowDetailsOpen, { eyebrow: content.workflowEyebrow, title: content.workflowTitle, sub: content.workflowSub, steps: content.workflowSteps, detailsOpen: content.workflowDetailsOpen, aside: content.workflowAside });
     check('content: nav uses Workflow (#workflow) in desktop + mobile; no Lab left', content.navLabels.filter(n => n.href === '#workflow' && n.nav === 'workflow' && /^Workflow/.test(n.text)).length === 2 && content.navLabels.filter(n => n.href === '#lab' || n.nav === 'lab' || /\bLab\b/.test(n.text)).length === 0, content.navLabels);
-    check('content: proof strip heading + existing stats retained', content.proofHeading === 'Shipped through this loop' && content.proofStats.length === 4 && content.proofStats.map(s => s.num).join(',') === '160k+,70k+,90k+,2', content.proofStats);
+    check('content: plain-language workflow results remain factual', content.proofHeading === 'Tools already in use' && content.proofStats.length === 2 && content.proofStats.map(s => s.num).join(',') === '160k+,2' && /downloads across my VS Code tools/.test(content.proofStats[0].label) && /developer tools published/.test(content.proofStats[1].label), content.proofStats);
     const essayTokens = {};
     for (const slug of ['what-70000-installs-taught-me', 'no-silent-paid-fallback']) {
       await page.goto('about:blank');
@@ -346,6 +372,8 @@ async function videoVariant(browser, replacement, extraRoute) {
     check('a11y: decorative SVGs hidden + images have alt', a11y.svgsNoHidden === 0 && a11y.imgsNoAlt === 0, { svgs: a11y.svgsNoHidden, imgs: a11y.imgsNoAlt });
     check('a11y: portrait alt meaningful, covers decorative', a11y.imgAlt.find(i => i.src === 'portrait.webp' && i.alt === 'Portrait of Shahadat Himel') && a11y.imgAlt.filter(i => i.src.endsWith('.webp') && i.src !== 'portrait.webp').every(i => i.alt === ''), a11y.imgAlt);
     check('a11y: landmarks + skip target + external hints', a11y.landmarks.header === 1 && a11y.landmarks.main === 1 && a11y.landmarks.footer === 1 && a11y.landmarks.nav.includes('Primary') && a11y.landmarks.nav.includes('Mobile') && a11y.skipTarget === '#main' && a11y.extWithoutHint === 0, a11y.landmarks);
+    // The full ledger is intentionally collapsed by default; open it for its ARIA checks.
+    await page.locator('#workflow-details > summary').click();
     // ARIA roles / names via Playwright locators
     const tabs = await page.getByRole('tab').count();
     const namedTabs = (await Promise.all(['Frame', 'Context', 'Generate', 'Test', 'Review', 'Ship', 'Maintain'].map(name => page.getByRole('tab', { name: new RegExp(name + '$') }).count()))).reduce((a, b) => a + b, 0);

@@ -663,8 +663,12 @@
                   class="sec-title"
                   id="work-title"
                 >
-                  Production features and developer tools
+                  My Top Picks
                 </h2>
+                <p class="sec-sub">
+                  A selection of production software, APIs, and developer tools
+                  I’ve built.
+                </p>
               </div>
               <a
                 class="text-link sec-aside"
@@ -855,7 +859,7 @@
             >
               <div>
                 <p class="eyebrow">
-                  <span class="eyebrow-index">02</span> / How I build with AI
+                  <span class="eyebrow-index">02</span> / Working with AI
                 </p>
                 <h2
                   class="sec-title"
@@ -863,11 +867,15 @@
                 >
                   How I Ship with AI
                 </h2>
+                <p class="sec-sub">
+                  AI helps me draft. I set the direction, check the work, and
+                  approve every release.
+                </p>
               </div>
               <a
                 class="text-link sec-aside"
                 href="#workflow-proof"
-                >See what shipped
+                >See the results
                 <span
                   class="arrow"
                   aria-hidden="true"
@@ -876,243 +884,287 @@
               >
             </div>
 
-            <div
-              class="loop-panel"
-              data-reveal
-            >
-              <div class="loop-top">
-                <span class="loop-path">delivery-loop / 7 gates</span>
-                <span class="loop-legend"
-                  >AGENT DRAFTS
-                  <span
-                    class="loop-legend-sep"
-                    aria-hidden="true"
-                    >·</span
-                  >
-                  <span class="loop-legend-owner">I DECIDE</span></span
-                >
-              </div>
-
-              <div class="loop-grid">
-                <div
-                  class="loop-rail"
-                  role="tablist"
-                  aria-label="Shipping workflow gates"
-                  aria-orientation="vertical"
-                >
-                  <button
-                    class="loop-tab"
-                    id="loop-tab-frame"
-                    type="button"
-                    role="tab"
-                    aria-selected="true"
-                    aria-controls="loop-stage"
-                    data-loop="frame"
-                    tabindex="0"
-                  >
-                    <span class="loop-tab-num">01</span>
-                    <span class="loop-tab-label">Frame</span>
-                  </button>
-                  <button
-                    class="loop-tab"
-                    id="loop-tab-context"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="loop-stage"
-                    data-loop="context"
-                    tabindex="-1"
-                  >
-                    <span class="loop-tab-num">02</span>
-                    <span class="loop-tab-label">Context</span>
-                  </button>
-                  <button
-                    class="loop-tab"
-                    id="loop-tab-generate"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="loop-stage"
-                    data-loop="generate"
-                    tabindex="-1"
-                  >
-                    <span class="loop-tab-num">03</span>
-                    <span class="loop-tab-label">Generate</span>
-                  </button>
-                  <button
-                    class="loop-tab"
-                    id="loop-tab-test"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="loop-stage"
-                    data-loop="test"
-                    tabindex="-1"
-                  >
-                    <span class="loop-tab-num">04</span>
-                    <span class="loop-tab-label">Test</span>
-                  </button>
-                  <button
-                    class="loop-tab"
-                    id="loop-tab-review"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="loop-stage"
-                    data-loop="review"
-                    tabindex="-1"
-                  >
-                    <span class="loop-tab-num">05</span>
-                    <span class="loop-tab-label">Review</span>
-                  </button>
-                  <button
-                    class="loop-tab"
-                    id="loop-tab-ship"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="loop-stage"
-                    data-loop="ship"
-                    tabindex="-1"
-                  >
-                    <span class="loop-tab-num">06</span>
-                    <span class="loop-tab-label">Ship</span>
-                  </button>
-                  <button
-                    class="loop-tab"
-                    id="loop-tab-maintain"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="loop-stage"
-                    data-loop="maintain"
-                    tabindex="-1"
-                  >
-                    <span class="loop-tab-num">07</span>
-                    <span class="loop-tab-label">Maintain</span>
-                  </button>
-
-                  <p class="loop-rail-note">
-                    <strong>↺ 07 feeds 01</strong>Each release sharpens the next
-                    brief.
-                  </p>
-                </div>
-
-                <div
-                  class="loop-stage"
-                  id="loop-stage"
-                  role="tabpanel"
-                  aria-labelledby="loop-tab-frame"
-                >
-                  <div class="loop-fallback">
-                    <p>
-                      Interactive ledger needs JavaScript. The seven gates, in
-                      order:
-                    </p>
-                    <ol class="loop-fallback-list">
-                      <li>
-                        <strong>01 Frame</strong> — write the product goal, hard
-                        limits, and owner-vs-agent rule first.
-                      </li>
-                      <li>
-                        <strong>02 Context</strong> — give agents the repo’s
-                        real commands and written constraints.
-                      </li>
-                      <li>
-                        <strong>03 Generate</strong> — make the safe path
-                        explicit in code; missing pricing is ineligible.
-                      </li>
-                      <li>
-                        <strong>04 Test</strong> — prove the refusal cases, not
-                        only the happy path.
-                      </li>
-                      <li>
-                        <strong>05 Review</strong> — check the diff against the
-                        project’s own rules.
-                      </li>
-                      <li>
-                        <strong>06 Ship</strong> — wire build, tests, typecheck,
-                        lint, VSIX, and OIDC publishing before release.
-                      </li>
-                      <li>
-                        <strong>07 Maintain</strong> — turn each shipped bug
-                        into a regression test and a sharper rule, then return
-                        to Frame.
-                      </li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-
-              <div class="loop-foot">
-                <p>
-                  Checks scale with risk. Auth and user data always get the full
-                  loop.
-                </p>
-                <span class="loop-foot-links">
-                  <a
-                    href="https://github.com/dev-himel-0o0/opencode-efficient-agent"
-                    target="_blank"
-                    rel="noopener"
-                    >opencode-efficient-agent
-                    <span
-                      class="arrow"
-                      aria-hidden="true"
-                      >↗</span
-                    ><span class="sr-only"> (opens in a new tab)</span></a
-                  >
-                  <a
-                    href="https://github.com/dev-himel-0o0/remove-console-log"
-                    target="_blank"
-                    rel="noopener"
-                    >remove-console-log
-                    <span
-                      class="arrow"
-                      aria-hidden="true"
-                      >↗</span
-                    ><span class="sr-only"> (opens in a new tab)</span></a
-                  >
-                </span>
-              </div>
+            <div class="workflow-steps">
+              <article
+                class="workflow-step"
+                data-reveal
+              >
+                <span class="workflow-step-num">01</span>
+                <h3>Set the goal</h3>
+                <p>I define the problem and what a good result looks like.</p>
+              </article>
+              <article
+                class="workflow-step"
+                data-reveal
+              >
+                <span class="workflow-step-num">02</span>
+                <h3>Draft with AI</h3>
+                <p>AI helps turn the plan into a first version.</p>
+              </article>
+              <article
+                class="workflow-step"
+                data-reveal
+              >
+                <span class="workflow-step-num">03</span>
+                <h3>Check the work</h3>
+                <p>I review it, fix problems, and test it carefully.</p>
+              </article>
+              <article
+                class="workflow-step"
+                data-reveal
+              >
+                <span class="workflow-step-num">04</span>
+                <h3>Approve and improve</h3>
+                <p>I decide what ships, then improve it from real feedback.</p>
+              </article>
             </div>
-
-            <p
-              class="sr-only"
-              id="loop-status"
-              role="status"
-              aria-live="polite"
-            ></p>
 
             <div
               class="proof-strip"
               id="workflow-proof"
+              data-reveal
             >
-              <p class="eyebrow">Shipped through this loop</p>
+              <p class="eyebrow">Tools already in use</p>
               <div class="proof-grid">
                 <div class="stat">
                   <span class="stat-num">160k+</span>
                   <span class="stat-label"
-                    >combined VS Code Marketplace installs</span
-                  >
-                </div>
-                <div class="stat">
-                  <span class="stat-num">70k+</span>
-                  <span class="stat-label">Remove Console Log installs</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-num">90k+</span>
-                  <span class="stat-label"
-                    >Web Dev Extension Pack installs</span
+                    >downloads across my VS Code tools</span
                   >
                 </div>
                 <div class="stat">
                   <span class="stat-num">2</span>
-                  <span class="stat-label"
-                    >npm packages: opencode-efficient-agent, dev-xcg</span
-                  >
+                  <span class="stat-label">developer tools published</span>
                 </div>
               </div>
             </div>
+
+            <details
+              class="workflow-details"
+              id="workflow-details"
+              data-reveal
+            >
+              <summary>
+                <span class="workflow-details-copy">
+                  <strong>Explore the full process</strong>
+                  <span>Seven steps and examples from real projects</span>
+                </span>
+                <span
+                  class="workflow-details-icon"
+                  aria-hidden="true"
+                  >⌄</span
+                >
+              </summary>
+              <div class="workflow-details-body">
+                <div
+                  class="loop-panel"
+                  data-reveal
+                >
+                  <div class="loop-top">
+                    <span class="loop-path">delivery-loop / 7 gates</span>
+                    <span class="loop-legend"
+                      >AGENT DRAFTS
+                      <span
+                        class="loop-legend-sep"
+                        aria-hidden="true"
+                        >·</span
+                      >
+                      <span class="loop-legend-owner">I DECIDE</span></span
+                    >
+                  </div>
+
+                  <div class="loop-grid">
+                    <div
+                      class="loop-rail"
+                      role="tablist"
+                      aria-label="Shipping workflow gates"
+                      aria-orientation="vertical"
+                    >
+                      <button
+                        class="loop-tab"
+                        id="loop-tab-frame"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="loop-stage"
+                        data-loop="frame"
+                        tabindex="0"
+                      >
+                        <span class="loop-tab-num">01</span>
+                        <span class="loop-tab-label">Frame</span>
+                      </button>
+                      <button
+                        class="loop-tab"
+                        id="loop-tab-context"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="loop-stage"
+                        data-loop="context"
+                        tabindex="-1"
+                      >
+                        <span class="loop-tab-num">02</span>
+                        <span class="loop-tab-label">Context</span>
+                      </button>
+                      <button
+                        class="loop-tab"
+                        id="loop-tab-generate"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="loop-stage"
+                        data-loop="generate"
+                        tabindex="-1"
+                      >
+                        <span class="loop-tab-num">03</span>
+                        <span class="loop-tab-label">Generate</span>
+                      </button>
+                      <button
+                        class="loop-tab"
+                        id="loop-tab-test"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="loop-stage"
+                        data-loop="test"
+                        tabindex="-1"
+                      >
+                        <span class="loop-tab-num">04</span>
+                        <span class="loop-tab-label">Test</span>
+                      </button>
+                      <button
+                        class="loop-tab"
+                        id="loop-tab-review"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="loop-stage"
+                        data-loop="review"
+                        tabindex="-1"
+                      >
+                        <span class="loop-tab-num">05</span>
+                        <span class="loop-tab-label">Review</span>
+                      </button>
+                      <button
+                        class="loop-tab"
+                        id="loop-tab-ship"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="loop-stage"
+                        data-loop="ship"
+                        tabindex="-1"
+                      >
+                        <span class="loop-tab-num">06</span>
+                        <span class="loop-tab-label">Ship</span>
+                      </button>
+                      <button
+                        class="loop-tab"
+                        id="loop-tab-maintain"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="loop-stage"
+                        data-loop="maintain"
+                        tabindex="-1"
+                      >
+                        <span class="loop-tab-num">07</span>
+                        <span class="loop-tab-label">Maintain</span>
+                      </button>
+
+                      <p class="loop-rail-note">
+                        <strong>↺ 07 feeds 01</strong>Each release sharpens the
+                        next brief.
+                      </p>
+                    </div>
+
+                    <div
+                      class="loop-stage"
+                      id="loop-stage"
+                      role="tabpanel"
+                      aria-labelledby="loop-tab-frame"
+                    >
+                      <div class="loop-fallback">
+                        <p>
+                          Interactive ledger needs JavaScript. The seven gates,
+                          in order:
+                        </p>
+                        <ol class="loop-fallback-list">
+                          <li>
+                            <strong>01 Frame</strong> — write the product goal,
+                            hard limits, and owner-vs-agent rule first.
+                          </li>
+                          <li>
+                            <strong>02 Context</strong> — give agents the repo’s
+                            real commands and written constraints.
+                          </li>
+                          <li>
+                            <strong>03 Generate</strong> — make the safe path
+                            explicit in code; missing pricing is ineligible.
+                          </li>
+                          <li>
+                            <strong>04 Test</strong> — prove the refusal cases,
+                            not only the happy path.
+                          </li>
+                          <li>
+                            <strong>05 Review</strong> — check the diff against
+                            the project’s own rules.
+                          </li>
+                          <li>
+                            <strong>06 Ship</strong> — wire build, tests,
+                            typecheck, lint, VSIX, and OIDC publishing before
+                            release.
+                          </li>
+                          <li>
+                            <strong>07 Maintain</strong> — turn each shipped bug
+                            into a regression test and a sharper rule, then
+                            return to Frame.
+                          </li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="loop-foot">
+                    <p>
+                      Checks scale with risk. Auth and user data always get the
+                      full loop.
+                    </p>
+                    <span class="loop-foot-links">
+                      <a
+                        href="https://github.com/dev-himel-0o0/opencode-efficient-agent"
+                        target="_blank"
+                        rel="noopener"
+                        >opencode-efficient-agent
+                        <span
+                          class="arrow"
+                          aria-hidden="true"
+                          >↗</span
+                        ><span class="sr-only"> (opens in a new tab)</span></a
+                      >
+                      <a
+                        href="https://github.com/dev-himel-0o0/remove-console-log"
+                        target="_blank"
+                        rel="noopener"
+                        >remove-console-log
+                        <span
+                          class="arrow"
+                          aria-hidden="true"
+                          >↗</span
+                        ><span class="sr-only"> (opens in a new tab)</span></a
+                      >
+                    </span>
+                  </div>
+                </div>
+
+                <p
+                  class="sr-only"
+                  id="loop-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </details>
           </div>
         </section>
         <section
@@ -1133,8 +1185,12 @@
                   class="sec-title"
                   id="about-title"
                 >
-                  A bit about me
+                  A Bit About Me
                 </h2>
+                <p class="sec-sub">
+                  Full-stack engineer in Dhaka, focused on reliable products and
+                  useful developer tools.
+                </p>
               </div>
             </div>
 
@@ -1205,8 +1261,12 @@
                   class="sec-title"
                   id="video-title"
                 >
-                  In my own words
+                  In My Own Words
                 </h2>
+                <p class="sec-sub">
+                  A brief introduction to my background, approach, and the work
+                  I care about.
+                </p>
               </div>
             </div>
 
@@ -1316,8 +1376,12 @@
                   class="sec-title"
                   id="experience-title"
                 >
-                  Where I’ve worked & studied
+                  Where I’ve Worked &amp; Studied
                 </h2>
+                <p class="sec-sub">
+                  My work in product engineering and delivery operations, plus
+                  my computer science degree.
+                </p>
               </div>
             </div>
 
@@ -1410,8 +1474,12 @@
                   class="sec-title"
                   id="skills-title"
                 >
-                  Tools I use to build and ship
+                  Technical Skills
                 </h2>
+                <p class="sec-sub">
+                  The technologies behind my production software and developer
+                  tools.
+                </p>
               </div>
             </div>
 
@@ -2164,8 +2232,12 @@
                   class="sec-title"
                   id="writing-title"
                 >
-                  Notes from building and shipping software
+                  Recent Writings
                 </h2>
+                <p class="sec-sub">
+                  Short essays on building trustworthy tools and using AI
+                  responsibly.
+                </p>
               </div>
               <span class="eyebrow sec-aside">2 essays</span>
             </div>
@@ -2177,28 +2249,28 @@
                 data-reveal
                 aria-label="Read essay: What 70,000 installs taught me about building tools people keep"
               >
-                <div>
-                  <h3 class="post-title">
-                    What 70,000 installs taught me about building tools people
-                    keep
-                  </h3>
-                  <p class="post-excerpt">
-                    70,000 installs look like a simple find-and-delete. The hard
-                    part was making every removal safe enough to trust with real
-                    code.
-                  </p>
-                  <p class="post-meta">
-                    <span>Dec 2026</span><span aria-hidden="true">·</span
-                    ><span>5 min read</span><span aria-hidden="true">·</span
-                    ><span>Developer Tools</span
-                    ><span aria-hidden="true">·</span><span>Open Source</span>
-                  </p>
-                </div>
-                <span
-                  class="arrow post-row-arrow"
-                  aria-hidden="true"
-                  >→</span
-                >
+                <span class="post-card-top">
+                  <span class="post-category">Developer Tools</span>
+                  <span
+                    class="post-row-arrow arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  >
+                </span>
+                <h3 class="post-title">
+                  What 70,000 installs taught me about building tools people
+                  keep
+                </h3>
+                <p class="post-excerpt">
+                  70,000 installs look like a simple find-and-delete. The hard
+                  part was making every removal safe enough to trust with real
+                  code.
+                </p>
+                <p class="post-meta">
+                  <span>Dec 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span>5 min read</span>
+                </p>
               </a>
 
               <a
@@ -2207,26 +2279,26 @@
                 data-reveal
                 aria-label="Read essay: Why my coding agent isn’t allowed to pick a paid model"
               >
-                <div>
-                  <h3 class="post-title">
-                    Why my coding agent isn’t allowed to pick a paid model
-                  </h3>
-                  <p class="post-excerpt">
-                    My coding agent routes to free models only — and refuses the
-                    task rather than quietly falling back to a paid one.
-                  </p>
-                  <p class="post-meta">
-                    <span>Dec 2026</span><span aria-hidden="true">·</span
-                    ><span>4 min read</span><span aria-hidden="true">·</span
-                    ><span>AI Engineering</span><span aria-hidden="true">·</span
-                    ><span>Open Source</span>
-                  </p>
-                </div>
-                <span
-                  class="arrow post-row-arrow"
-                  aria-hidden="true"
-                  >→</span
-                >
+                <span class="post-card-top">
+                  <span class="post-category">AI Engineering</span>
+                  <span
+                    class="post-row-arrow arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  >
+                </span>
+                <h3 class="post-title">
+                  Why my coding agent isn’t allowed to pick a paid model
+                </h3>
+                <p class="post-excerpt">
+                  My coding agent routes to free models only — and refuses the
+                  task rather than quietly falling back to a paid one.
+                </p>
+                <p class="post-meta">
+                  <span>Dec 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span>4 min read</span>
+                </p>
               </a>
             </div>
           </div>
@@ -2250,8 +2322,12 @@
                   class="sec-title"
                   id="contact-title"
                 >
-                  Open to thoughtful roles and projects
+                  Get in Touch
                 </h2>
+                <p class="sec-sub">
+                  Have a full-stack role or useful project in mind? I’d be glad
+                  to talk.
+                </p>
               </div>
             </div>
 
@@ -2428,6 +2504,39 @@
         </div>
       </div>
     </footer>
+
+    <a
+      class="back-to-top"
+      href="#top"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle
+          class="back-to-top-track"
+          cx="24"
+          cy="24"
+          r="20"
+        />
+        <circle
+          class="back-to-top-progress"
+          cx="24"
+          cy="24"
+          r="20"
+          stroke-dasharray="125.66"
+          stroke-dashoffset="125.66"
+        />
+        <path
+          class="back-to-top-arrow"
+          d="M24 31V17m-6 6 6-6 6 6"
+        />
+      </svg>
+    </a>
 
     <script src="js/utils.js"></script>
     <script src="js/data-site.js"></script>

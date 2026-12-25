@@ -17,6 +17,12 @@ async function open(browser, opts = {}) {
   });
   if (opts.permissions) await context.grantPermissions(opts.permissions, { origin: BASE });
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const details = document.getElementById("workflow-details");
+      if (details) details.open = true;
+    });
+  });
   const errors = [];
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push('[' + m.type() + '] ' + m.text()); });
   page.on('pageerror', e => errors.push('[pageerror] ' + e.message));
@@ -26,7 +32,12 @@ async function open(browser, opts = {}) {
 }
 async function direct(page, url) { await page.goto('about:blank'); await page.goto(url, { waitUntil: 'networkidle' }); }
 async function settleScroll(page) {
-  await page.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); let last = -1; for (let i = 0; i < 40; i++) { if (window.scrollY === last) break; last = window.scrollY; await sleep(50); } });
+  await page.waitForTimeout(50);
+  await page.waitForFunction(() => {
+    const detail = document.querySelector('#detail-view');
+    return !detail || !detail.classList.contains('is-exiting-back');
+  }, null, { timeout: 1500 }).catch(() => {});
+  await page.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, 50)); let last = -1; for (let i = 0; i < 40; i++) { if (window.scrollY === last) break; last = window.scrollY; await sleep(50); } });
   await page.waitForTimeout(120);
 }
 
@@ -261,7 +272,7 @@ const POSTS = [
     await page.locator('#workflow .sec-aside').click();
     await settleScroll(page);
     const proof = await page.evaluate(() => ({ hash: location.hash, top: Math.round(document.getElementById('workflow-proof').getBoundingClientRect().top), selected: Array.from(document.querySelectorAll('.loop-tab[aria-selected="true"]')).map(t => t.getAttribute('data-loop')), stats: Array.from(document.querySelectorAll('#workflow-proof .stat')).map(s => s.textContent.replace(/\s+/g, ' ').trim()) }));
-    check('workflow: "See what shipped" anchor reaches proof strip and keeps gate state', proof.hash === '#workflow-proof' && Math.abs(proof.top - 64) <= 6 && proof.selected.join(',') === 'review' && proof.stats.length === 4 && /160k\+/.test(proof.stats[0]) && /70k\+/.test(proof.stats[1]), proof);
+    check('workflow: "See the results" anchor reaches proof strip and keeps gate state', proof.hash === '#workflow-proof' && Math.abs(proof.top - 64) <= 6 && proof.selected.join(',') === 'review' && proof.stats.length === 2 && /160k\+/.test(proof.stats[0]) && /developer tools published/.test(proof.stats[1]), proof);
 
     // Desktop screenshots for visual review
     await page.locator('#workflow .loop-panel').scrollIntoViewIfNeeded();
@@ -470,7 +481,7 @@ const POSTS = [
     const opened = await page.evaluate(() => ({ hash: location.hash, detail: !document.querySelector('#detail-view').hidden, y: window.scrollY, h1focus: document.activeElement === document.querySelector('#detail-view h1') }));
     check('flow: card click opens detail at top', opened.hash === '#/work/opencode-efficient-agent' && opened.detail && opened.y === 0 && opened.h1focus && before > 200, { before, opened });
     await page.goBack();
-    await page.waitForTimeout(500);
+    await settleScroll(page);
     const restored = await page.evaluate(() => ({ hash: location.hash, home: !document.querySelector('#home-view').hidden, detailHidden: document.querySelector('#detail-view').hidden, y: window.scrollY, focus: document.activeElement.className, href: document.activeElement.getAttribute && document.activeElement.getAttribute('href'), title: document.title }));
     check('flow: browser Back restores home scroll and focus', restored.home && restored.detailHidden && restored.hash === '' && Math.abs(restored.y - before) <= 2 && restored.focus.includes('project-card') && restored.href === '#/work/opencode-efficient-agent' && restored.title === 'Shahadat Himel — AI-Native Full-Stack Software Engineer', { before, restored });
     // keyboard Enter on card
@@ -522,7 +533,7 @@ const POSTS = [
     check('flow: keyboard Enter opens focused essay', await page.evaluate(() => location.hash === '#/writing/no-silent-paid-fallback' && !document.querySelector('#detail-view').hidden));
     // back button
     await page.goBack();
-    await page.waitForTimeout(300);
+    await settleScroll(page);
     check('flow: browser Back from essay returns home', await page.evaluate(() => !document.querySelector('#home-view').hidden && document.querySelector('#detail-view').hidden));
     check('flow: no errors', errors.length === 0, errors);
     await context.close();

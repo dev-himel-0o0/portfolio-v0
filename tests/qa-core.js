@@ -118,6 +118,7 @@ async function settleScroll(page) {
   {
     const { context, page, errors } = await open(browser, { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
     await page.goto(BASE, { waitUntil: 'networkidle' });
+    await page.locator('#workflow-details').evaluate(details => { details.open = true; });
     const sizes = await page.evaluate(() => {
       const sels = ['.menu-btn', '.theme-toggle', '.social-btn', '.hero-actions .btn-primary', '.copy-btn', '.loop-tab'];
       return sels.map(sel => { const el = document.querySelector(sel); const r = el.getBoundingClientRect(); return { sel, w: Math.round(r.width), h: Math.round(r.height) }; });
@@ -222,12 +223,49 @@ async function settleScroll(page) {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.waitForTimeout(350);
     check('scrollspy: clears at top', (await active()).length === 0, await active());
-    // Click nav link (native smooth scroll)
+    // Click a nav link and verify the site-managed smooth scroll settles.
+    const scrollTarget = await page.evaluate(() => {
+      const target = document.getElementById('skills');
+      return target.getBoundingClientRect().top + window.scrollY - 64;
+    });
+    const scrollStart = await page.evaluate(() => window.scrollY);
     await page.locator('.nav-desktop [data-nav="skills"]').click();
+    await page.waitForTimeout(120);
+    const scrollMid = await page.evaluate(() => window.scrollY);
+    check('scroll: in-page navigation animates smoothly instead of jumping', scrollMid > scrollStart && scrollMid < scrollTarget, { scrollStart, scrollMid, scrollTarget });
     await settleScroll(page);
     const clicked = await page.evaluate(() => ({ hash: location.hash, top: Math.round(document.getElementById('skills').getBoundingClientRect().top), active: Array.from(document.querySelectorAll('[aria-current="location"]')).map(a => a.getAttribute('data-nav')) }));
     check('scrollspy: nav click lands below header + marks active', clicked.hash === '#skills' && Math.abs(clicked.top - 64) <= 6 && clicked.active.includes('skills'), clicked);
     check('scrollspy: no errors', errors.length === 0, errors);
+    await context.close();
+  }
+
+  /* ---------------- 6. Floating scroll-progress control ---------------- */
+  {
+    const { context, page, errors } = await open(browser, { viewport: { width: 375, height: 812 } });
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(350);
+    const link = page.locator('.back-to-top');
+    const initial = await page.evaluate(() => ({
+      href: document.querySelector('.back-to-top').getAttribute('href'),
+      label: document.querySelector('.back-to-top').getAttribute('aria-label'),
+      hidden: getComputedStyle(document.querySelector('.back-to-top')).visibility === 'hidden',
+      offset: Number(document.querySelector('.back-to-top-progress').style.strokeDashoffset)
+    }));
+    check('back-to-top: accessible link starts hidden at page top with empty ring', initial.href === '#top' && initial.label === 'Back to top' && initial.hidden && initial.offset > 125, initial);
+    await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }));
+    await page.waitForFunction(() => document.querySelector('.back-to-top').classList.contains('is-visible'));
+    const progress = await page.evaluate(() => ({
+      visible: getComputedStyle(document.querySelector('.back-to-top')).visibility === 'visible',
+      offset: Number(document.querySelector('.back-to-top-progress').style.strokeDashoffset),
+      scrollY: window.scrollY
+    }));
+    check('back-to-top: appears after scrolling and ring tracks progress', progress.visible && progress.scrollY > 320 && progress.offset >= 0 && progress.offset < initial.offset, progress);
+    await link.click();
+    await settleScroll(page);
+    const returned = await page.evaluate(() => ({ hash: location.hash, y: window.scrollY, visible: document.querySelector('.back-to-top').classList.contains('is-visible') }));
+    check('back-to-top: link returns to the page top', returned.hash === '#top' && returned.y <= 1 && !returned.visible, returned);
+    check('back-to-top: no errors', errors.length === 0, errors);
     await context.close();
   }
 

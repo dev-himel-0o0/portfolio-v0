@@ -6,6 +6,9 @@ const BASE = 'http://127.0.0.1:4173/';
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
     await page.goto(BASE + (hash || ''), { waitUntil: 'networkidle' });
+    if (scrollSel && scrollSel.includes('.loop-panel')) {
+      await page.locator('#workflow-details').evaluate(details => { details.open = true; });
+    }
     await page.waitForTimeout(350);
     if (scrollSel === 'bottom') await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     else if (scrollSel) { await page.locator(scrollSel).first().scrollIntoViewIfNeeded(); await page.waitForTimeout(250); }
@@ -34,6 +37,8 @@ const BASE = 'http://127.0.0.1:4173/';
   await grab('dark-1280-load-fold', 1280, 800, 'dark', '', null);
   await grab('dark-1280-workflow', 1280, 800, 'dark', '', '#workflow .loop-panel');
   await grab('dark-375-top', 375, 812, 'dark', '', null);
+  await grab('writing-1280', 1280, 800, 'light', '', '#writing');
+  await grab('writing-375', 375, 812, 'light', '', '#writing');
   await grab('essay-375-top', 375, 812, 'light', '#/writing/what-70000-installs-taught-me', null);
   await grab('essay-375-code', 375, 812, 'light', '#/writing/what-70000-installs-taught-me', '.code-block');
   await grab('detail-375-top', 375, 812, 'light', '#/work/dev-xcg', null);

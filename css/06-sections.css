@@ -1,4 +1,7 @@
 /* 6. Section scaffolding */
+#top {
+  scroll-margin-top: 64px;
+}
 .section {
   padding-block: clamp(56px, 9vw, 96px);
   border-top: 1px solid var(--line);

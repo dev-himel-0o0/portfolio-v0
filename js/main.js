@@ -8,9 +8,11 @@
   initReveals();
   initTheme();
   initMenu();
+  initBackToTop();
   initScrollSpy();
   initCopyEmail();
   initLoop();
   initVideo();
   initRouter();
+  initSmoothAnchors();
 })();

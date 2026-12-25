@@ -9,7 +9,7 @@
   display: flex;
   flex-direction: column;
   padding: 12px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
   transition:
     background-color 0.2s var(--ease),
@@ -20,7 +20,7 @@
 .project-card:focus-visible {
   transform: translateY(-2px);
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--line-strong);
 }
 .project-cover {
   aspect-ratio: 8 / 5;

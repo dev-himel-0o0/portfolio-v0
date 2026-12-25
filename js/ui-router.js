@@ -77,7 +77,70 @@ function initRouter() {
     view.addEventListener("animationend", finish);
     view.__enterTimer = window.setTimeout(function () {
       finish();
-    }, 500);
+    }, 800);
+  }
+  function clearDetailExitStyles() {
+    if (detailView.__exitTimer) window.clearTimeout(detailView.__exitTimer);
+    if (detailView.__exitEnd)
+      detailView.removeEventListener("animationend", detailView.__exitEnd);
+    detailView.classList.remove("is-exiting-back");
+    [
+      "position",
+      "inset",
+      "z-index",
+      "width",
+      "height",
+      "overflow-y",
+      "overscroll-behavior",
+      "background",
+    ].forEach(function (property) {
+      detailView.style.removeProperty(property);
+    });
+    detailView.hidden = true;
+    detailView.__exitTimer = null;
+    detailView.__exitEnd = null;
+  }
+  function finishDetailExit() {
+    if (detailView.__exitEnd) detailView.__exitEnd();
+  }
+  function prepareDetailExit() {
+    if (detailView.__enterTimer) window.clearTimeout(detailView.__enterTimer);
+    if (detailView.__enterEnd)
+      detailView.removeEventListener("animationend", detailView.__enterEnd);
+    detailView.classList.remove("is-entering");
+    detailView.__enterTimer = null;
+    detailView.__enterEnd = null;
+
+    var detailScrollY = window.scrollY;
+    detailView.hidden = false;
+    detailView.style.position = "fixed";
+    detailView.style.inset = "0";
+    detailView.style.zIndex = "80";
+    detailView.style.width = "100%";
+    detailView.style.height = "100vh";
+    detailView.style.height = "100dvh";
+    detailView.style.overflowY = "auto";
+    detailView.style.overscrollBehavior = "contain";
+    detailView.style.background = "var(--bg)";
+    detailView.scrollTop = detailScrollY;
+  }
+  function animateDetailExit() {
+    if (prefersReduced()) {
+      clearDetailExitStyles();
+      return;
+    }
+    var finished = false;
+    function finish(event) {
+      if (event && event.target !== detailView) return;
+      if (finished) return;
+      finished = true;
+      clearDetailExitStyles();
+    }
+    detailView.__exitEnd = finish;
+    detailView.addEventListener("animationend", finish);
+    void detailView.offsetWidth;
+    detailView.classList.add("is-exiting-back");
+    detailView.__exitTimer = window.setTimeout(finish, 800);
   }
   function chipList(items) {
     return items
@@ -286,6 +349,7 @@ function initRouter() {
   }
 
   function showDetail(renderFn, animate) {
+    finishDetailExit();
     if (homeVisible) homeScrollY = window.scrollY;
     setHomeVisible(false);
     renderFn();
@@ -305,14 +369,24 @@ function initRouter() {
       return;
     }
 
-    setHomeVisible(true);
+    var slideOut = animate && !prefersReduced();
+    if (slideOut) prepareDetailExit();
+    homeView.hidden = false;
+    detailView.hidden = !slideOut;
+    homeVisible = true;
+    window.__homeVisible = true;
     setMeta(defaultTitle, defaultDesc);
     if (window.__resetLoop) window.__resetLoop();
 
-    if (targetId === "main") {
-      focusEl($("#main"));
+    function finishHomeNavigation() {
       if (window.__syncNav) window.__syncNav();
-      if (animate) animateView(homeView);
+      if (slideOut) animateDetailExit();
+    }
+
+    if (targetId === "main") {
+      jumpTo(0);
+      focusEl($("#main"));
+      finishHomeNavigation();
       return;
     }
 
@@ -320,18 +394,14 @@ function initRouter() {
       var target = document.getElementById(targetId);
       if (target) {
         window.requestAnimationFrame(function () {
-          target.scrollIntoView({
-            block: "start",
-            behavior: "instant",
-          });
+          target.scrollIntoView({ block: "start", behavior: "instant" });
           var heading = target.querySelector("h1, h2, h3");
           if (heading) {
             if (!heading.hasAttribute("tabindex"))
               heading.setAttribute("tabindex", "-1");
             focusEl(heading);
           }
-          if (window.__syncNav) window.__syncNav();
-          if (animate) animateView(homeView);
+          finishHomeNavigation();
         });
         return;
       }
@@ -348,8 +418,7 @@ function initRouter() {
           : $("#main"),
       );
     }
-    if (window.__syncNav) window.__syncNav();
-    if (animate) animateView(homeView);
+    finishHomeNavigation();
   }
 
   function route() {

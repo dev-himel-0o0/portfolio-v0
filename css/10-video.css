@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 32px;
-  align-items: start;
+  align-items: center;
   margin-top: 36px;
 }
 .video-media {

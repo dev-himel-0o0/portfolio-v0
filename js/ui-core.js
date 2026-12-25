@@ -64,6 +64,25 @@ function initReveals() {
     window.__revealsReady = true;
     return;
   }
+  items.forEach(function (el) {
+    if (!el.parentElement) return;
+    var siblings = Array.prototype.filter.call(
+      el.parentElement.children,
+      function (sibling) {
+        return sibling.hasAttribute("data-reveal");
+      },
+    );
+    var index = siblings.indexOf(el);
+    var delay = Math.min(index * 65, 195);
+    if (!delay) return;
+    el.style.setProperty("--reveal-delay", delay + "ms");
+    function clearDelay(event) {
+      if (event.propertyName !== "opacity") return;
+      el.style.removeProperty("--reveal-delay");
+      el.removeEventListener("transitionend", clearDelay);
+    }
+    el.addEventListener("transitionend", clearDelay);
+  });
   var observer = new IntersectionObserver(
     function (entries, obs) {
       entries.forEach(function (entry) {
@@ -145,6 +164,134 @@ function initMenu() {
       button.getAttribute("aria-expanded") === "true"
     )
       setOpen(false, false);
+  });
+}
+
+/* ---------- Scroll progress + back to top ---------- */
+function initBackToTop() {
+  var link = $(".back-to-top");
+  var progress = link && $(".back-to-top-progress", link);
+  if (!link || !progress) return;
+
+  var circumference = 2 * Math.PI * 20;
+  var scheduled = false;
+  function update() {
+    var maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    var fraction = maxScroll
+      ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
+      : 0;
+    progress.style.strokeDashoffset = String(circumference * (1 - fraction));
+    link.classList.toggle("is-visible", window.scrollY > 320);
+  }
+  function scheduleUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(function () {
+      scheduled = false;
+      update();
+    });
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+}
+
+/* ---------- Consistent in-page scrolling ---------- */
+function initSmoothAnchors() {
+  var frame = 0;
+
+  function cancelScroll() {
+    if (!frame) return;
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function cancelForKey(event) {
+    if (
+      [
+        "ArrowDown",
+        "ArrowUp",
+        "PageDown",
+        "PageUp",
+        "Home",
+        "End",
+        " ",
+      ].includes(event.key)
+    )
+      cancelScroll();
+  }
+  window.addEventListener("wheel", cancelScroll, { passive: true });
+  window.addEventListener("touchstart", cancelScroll, { passive: true });
+  window.addEventListener("keydown", cancelForKey);
+  window.addEventListener("popstate", cancelScroll);
+  window.addEventListener("hashchange", cancelScroll);
+
+  document.addEventListener("click", function (event) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    var link = event.target.closest
+      ? event.target.closest('a[href^="#"]')
+      : null;
+    if (!link || link.classList.contains("skip-link")) return;
+    var hash = link.getAttribute("href");
+    if (!hash || hash === "#" || hash.indexOf("#/") === 0) return;
+    if (window.__homeVisible === false) return;
+
+    var target;
+    try {
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (error) {
+      return;
+    }
+    if (!target) return;
+
+    event.preventDefault();
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+
+    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    var destination = Math.max(
+      0,
+      target.getBoundingClientRect().top + window.scrollY - margin,
+    );
+    cancelScroll();
+    var start = window.scrollY;
+    var distance = destination - start;
+    if (prefersReduced() || Math.abs(distance) < 1) {
+      window.scrollTo({ top: destination, left: 0, behavior: "instant" });
+      if (window.__syncNav) window.__syncNav();
+      return;
+    }
+
+    var duration = Math.min(780, Math.max(420, Math.abs(distance) * 0.38));
+    var started = window.performance.now();
+    function step(now) {
+      var progress = Math.min(1, (now - started) / duration);
+      var eased =
+        progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      window.scrollTo({
+        top: start + distance * eased,
+        left: 0,
+        behavior: "instant",
+      });
+      if (progress < 1) frame = window.requestAnimationFrame(step);
+      else {
+        frame = 0;
+        if (window.__syncNav) window.__syncNav();
+      }
+    }
+    frame = window.requestAnimationFrame(step);
   });
 }
 

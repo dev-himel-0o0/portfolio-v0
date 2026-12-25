@@ -267,29 +267,41 @@
   margin-top: 22px;
 }
 
-/* View transitions (subtle fade + lift on route changes) */
-#home-view.is-entering,
+/* Detail view rises from the bottom; on Back it slides down to reveal home. */
 #detail-view.is-entering {
-  animation: view-enter 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: view-enter 0.52s var(--ease) both;
+}
+#detail-view.is-exiting-back {
+  animation: view-exit-down 0.52s var(--ease) both;
 }
 @keyframes view-enter {
   from {
-    opacity: 0;
-    transform: translateY(6px);
+    opacity: 0.98;
+    transform: translateY(100vh);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+@keyframes view-exit-down {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0.98;
+    transform: translateY(100%);
+  }
+}
 
-/* Reveal (only when JS is active): subtle fade + lift on section entry */
+/* Reveal (only when JS is active): a clear but restrained fade + lift */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(14px);
   transition:
-    opacity 0.42s var(--ease),
-    transform 0.42s var(--ease);
+    opacity 0.58s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.58s var(--ease) var(--reveal-delay, 0ms);
 }
 .js [data-reveal].is-revealed {
   opacity: 1;
@@ -297,14 +309,15 @@
 }
 .js .project-card[data-reveal] {
   transition:
-    opacity 0.42s var(--ease),
-    transform 0.3s var(--ease),
+    opacity 0.58s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.3s var(--ease) var(--reveal-delay, 0ms),
     background-color 0.2s var(--ease),
     border-color 0.2s var(--ease);
 }
 .js .post-row[data-reveal] {
   transition:
-    opacity 0.42s var(--ease),
-    transform 0.3s var(--ease),
-    background-color 0.2s var(--ease);
+    opacity 0.58s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.3s var(--ease) var(--reveal-delay, 0ms),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
