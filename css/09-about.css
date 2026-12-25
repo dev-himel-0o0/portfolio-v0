@@ -1,0 +1,34 @@
+/* 9. About */
+.about-prose {
+  margin-top: 28px;
+}
+.about-prose p + p {
+  margin-top: 1em;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.fact {
+  padding: 16px 24px 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fact:nth-child(even) {
+  padding-right: 0;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.fact dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fact dd {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.65;
+}

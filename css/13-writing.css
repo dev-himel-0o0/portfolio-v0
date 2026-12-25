@@ -1,0 +1,55 @@
+/* 13. Writing */
+.post-list {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.post-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  align-items: center;
+  margin: 0 -12px;
+  padding: 20px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.15s ease;
+}
+.post-row:hover,
+.post-row:focus-visible {
+  background: var(--surface);
+}
+.post-row:hover .post-title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.post-row:hover .arrow {
+  transform: translateX(3px);
+}
+.post-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.post-excerpt {
+  max-width: 60ch;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.post-row-arrow {
+  align-self: center;
+  font-size: 15px;
+  color: var(--muted);
+}

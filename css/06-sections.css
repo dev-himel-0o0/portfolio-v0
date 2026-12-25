@@ -1,0 +1,30 @@
+/* 6. Section scaffolding */
+.section {
+  padding-block: clamp(56px, 9vw, 96px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 64px;
+}
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.sec-title {
+  margin-top: 10px;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.sec-sub {
+  max-width: 60ch;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.sec-aside {
+  padding-bottom: 4px;
+}

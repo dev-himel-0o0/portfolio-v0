@@ -1,0 +1,59 @@
+/* 11. Experience & education */
+.xp-block {
+  margin-top: 32px;
+}
+.xp-block + .xp-block {
+  margin-top: 40px;
+}
+.xp-block-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.xp-list {
+  margin-top: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.xp-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.xp-role {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.xp-org {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.xp-period {
+  padding-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: right;
+}
+.xp-points {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding-left: 18px;
+}
+.xp-points li {
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.xp-points li + li {
+  margin-top: 4px;
+}
+.xp-points li::marker {
+  color: var(--accent);
+}

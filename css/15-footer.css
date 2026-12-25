@@ -1,0 +1,42 @@
+/* 15. Footer */
+.site-footer {
+  padding: 26px 0 38px;
+  border-top: 1px solid var(--line);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.footer-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.footer-brand {
+  font-weight: 500;
+  color: var(--ink);
+}
+.footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.footer-right a {
+  transition: color 0.15s ease;
+}
+.footer-right a:hover {
+  color: var(--ink);
+}
+.footer-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

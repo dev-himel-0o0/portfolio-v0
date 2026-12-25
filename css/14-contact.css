@@ -1,0 +1,108 @@
+/* 14. Contact */
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 28px;
+}
+.email-link {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.email-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.copy-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.copy-btn:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+.copy-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.copy-btn .icon-check {
+  display: none;
+}
+.copy-btn.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.copy-btn.is-copied .icon-copy {
+  display: none;
+}
+.copy-btn.is-copied .icon-check {
+  display: block;
+}
+.copy-status {
+  min-width: 52px;
+  font-size: 12px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.copy-status.is-visible {
+  opacity: 1;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.contact-item {
+  min-width: 0;
+  padding: 15px 24px 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact-item:nth-child(even) {
+  padding-right: 0;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.contact-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact-value {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.contact-value a {
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--line-strong);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.contact-value a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}

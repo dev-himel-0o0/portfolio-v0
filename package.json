@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-v0",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio for Shahadat Himel — static site, no framework, no build step. Dev dependencies only power the local QA suites in tests/ and the render tool in tools/.",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "qa": "npm run qa:core && npm run qa:integration && npm run qa:workflow && npm run qa:monochrome && npm run qa:motion && npm run qa:visual",
+    "qa:core": "node tests/qa-core.js",
+    "qa:integration": "node tests/qa-integration.js",
+    "qa:workflow": "node tests/qa-workflow.js",
+    "qa:monochrome": "node tests/qa-monochrome.js",
+    "qa:motion": "node tests/qa-motion.js",
+    "qa:visual": "node tests/qa-visual.js",
+    "validate:html": "html-validate --config tests/htmlvalidate.json index.html",
+    "render:assets": "node tools/render-assets.js"
+  },
+  "devDependencies": {
+    "html-validate": "^9.7.2",
+    "playwright-core": "^1.66.1"
+  }
+}

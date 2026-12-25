@@ -1,37 +1,59 @@
 # portfolio-v0
 
-Personal portfolio for **Shahadat Himel**, AI-Native Full-Stack Software Engineer — a text-first, single-file site with a small data-driven layer for project details, essays, and an interactive build-workflow ledger.
+Personal portfolio for **Shahadat Himel**, AI-Native Full-Stack Software
+Engineer — a monochrome, dependency-free static site: plain HTML, CSS, and
+vanilla JavaScript served as-is. No framework, no build step.
 
-**Live preview:** https://dev-himel-0o0.github.io/portfolio-v0/
+**Live:** https://dev-himel-0o0.github.io/portfolio-v0/
 
-## What's inside
-
-- One self-contained `index.html` — inline CSS and vanilla JavaScript, no build step, no framework, and no external requests on load.
-- Local `assets/` — self-hosted JetBrains Mono (SIL OFL), monochrome portrait, resume PDF, favicon, Open Graph cover, and illustrated project covers (WebP + editable SVG sources).
-- Sections: hero, selected work, **How I Ship with AI** (interactive seven-gate ledger with real receipts from `opencode-efficient-agent` and `remove-console-log`), about, video resume, experience & education, skills, writing, and contact.
-- Hash-routed detail views inside the same file:
-  - `#/work/<slug>` — project overview, stack, live/source links, challenges, and next improvements.
-  - `#/writing/<slug>` — full essays built from structured content blocks.
-  - Unknown routes render an in-page 404.
-- Monochrome light and dark themes — neutral grays only, pure black ink in light mode and off-white on charcoal in dark mode, no accent hue (saved in `localStorage`, respects `prefers-color-scheme`). Keyboard-accessible mobile menu, scrollspy, copy-email button, and reduced-motion support.
-- Minimal monochrome page loader (wordmark + hairline progress, theme-aware, load-driven with a hard failsafe) and subtle fade/lift transitions on router view changes — both skipped or calmed under `prefers-reduced-motion`, and the loader stays hidden without JavaScript.
-- Video resume is configured as a click-to-load, privacy-enhanced YouTube embed (`youtube-nocookie.com`). The iframe is only created after the visitor presses play. The embed explicitly sends the page origin as its referrer (avoiding YouTube error 153 when a browser's default referrer policy is restrictive), includes a direct “Watch on YouTube” link, and opens YouTube directly when the file is viewed over `file://`.
-
-## Project layout
+## Structure
 
 ```
-index.html                  # the whole site
-assets/
-  Shahadat_Himel_Resume.pdf
-  portrait.webp
-  favicon.svg
-  og-cover.png
-  fonts/jetbrains-mono-latin-var.woff2
-  fonts/OFL.txt
-  projects/*.webp           # rendered covers used by the site
-  projects/*.svg            # editable cover sources
-.nojekyll                   # serve assets as-is on GitHub Pages
+index.html                  # the single page: head meta, header, home sections, footer
+css/                        # 18 stylesheets; numbers = cascade order (never reorder)
+  01-tokens.css             # font + light/dark design tokens (the only place for colors)
+  02-base.css               # reset & base elements
+  03-components.css         # buttons, chips, forms, shared pieces
+  04..15-*.css              # one file per section (header, hero, work, workflow, about,
+                            #   video, experience, skills, writing, contact, footer)
+  16-detail.css             # project/essay/404 detail views
+  17-responsive.css         # media queries for all sections
+  18-reduced-motion.css     # prefers-reduced-motion overrides
+js/                         # plain scripts, loaded in order at the end of <body>
+  utils.js                  # shared helpers ($, $$, esc, fmt, prefersReduced)
+  data-site.js              # PROFILE + VIDEO config
+  data-projects.js          # PROJECTS (cards + detail views)
+  data-posts.js             # POSTS (essays)
+  data-workflow.js          # LOOP (seven-gate "How I Ship with AI" ledger)
+  ui-core.js                # loader, reveals, theme, menu, scrollspy, copy email
+  ui-workflow.js            # ledger interactions
+  ui-video.js               # click-to-load video resume
+  ui-router.js              # hash router + detail page templates
+  main.js                   # init calls (loaded last)
+assets/                     # portrait, OG cover, favicon, resume PDF, fonts, project covers
+tests/                      # Playwright QA suites + html-validate config
+tools/                      # OG/cover render script + SVG sources
+AGENTS.md                   # concise guide for AI coding agents working in this repo
 ```
+
+## How the page works
+
+- One HTML page. `#/work/<slug>`, `#/writing/<slug>`, and unknown `#/...`
+  routes render detail views in-page via `js/ui-router.js` (in-page 404).
+- Content is data-driven: `PROJECTS`, `POSTS`, and `LOOP` in `js/data-*.js`
+  drive the cards, detail pages, and the interactive **How I Ship with AI**
+  ledger with pinned GitHub receipts.
+- Monochrome light/dark themes (saved in `localStorage`, respects
+  `prefers-color-scheme`), keyboard-accessible mobile menu, scrollspy,
+  copy-email button, reduced-motion support, and a minimal page loader that
+  stays hidden without JavaScript.
+- The video resume is a click-to-load, privacy-enhanced `youtube-nocookie.com`
+  embed: the iframe is created only after pressing play, and it sends the page
+  origin as referrer (avoiding YouTube error 153 under strict referrer
+  policies). Set `VIDEO` in `js/data-site.js` to switch to an MP4 or a static
+  poster.
+- All CSS, JS, fonts, and images are same-origin files; nothing third-party
+  loads until you press play.
 
 ## Preview locally
 
@@ -40,16 +62,35 @@ python3 -m http.server 4173
 # open http://127.0.0.1:4173/
 ```
 
-Any static server works. Hash routes do not need server rewrites.
+Any static server works. Hash routes need no server rewrites.
 
 ## Editing content
 
-Everything editable lives inside `index.html`, near the top of the closing `<script>`:
+- Static section copy (hero, about, experience, contact, footer) → the
+  matching `<section>` in `index.html`.
+- `PROFILE` (email, GitHub) and `VIDEO` → `js/data-site.js`.
+- Projects → `js/data-projects.js`; essays → `js/data-posts.js` (block types:
+  `p`, `h2`, `code`, `list`, `note`; `` `inline code` `` becomes `<code>`).
+- Workflow ledger gates → `js/data-workflow.js`.
+- Colors/spacing/type → `css/01-tokens.css` (neutral grays only).
+- One section's styling → `css/NN-<section>.css`; breakpoints →
+  `css/17-responsive.css`.
 
-- `PROFILE` — email and GitHub URL.
-- `VIDEO` — currently set to the YouTube video resume. Set `type` to `"youtube"` or `"mp4"` with a matching `url`. YouTube links play through a click-to-load privacy-enhanced embed with an explicit referrer policy; MP4 paths use the native player with the portrait as poster. Leave `url` empty to show the static poster.
-- `PROJECTS` — project cards and detail views (title, category, summary, cover, stack, links, overview, challenges, improvements).
-- `POSTS` — essays as blocks: `p`, `h2`, `code`, `list`, `note`. Inline `` `code` `` becomes `<code>`.
-- `LOOP` — the seven-gate How I Ship with AI ledger (stage copy, agent/owner moves, and pinned GitHub receipts).
+The resume PDF at `assets/Shahadat_Himel_Resume.pdf` is final for this
+submission — do not edit it.
 
-Static home copy (hero, about, experience, contact, footer) lives in the HTML above the script. Contact details, experience dates, and education are final for this submission. The resume PDF at `assets/Shahadat_Himel_Resume.pdf` is a one-page A4 PDF kept in sync with the site content.
+## QA
+
+`npm install` once, then with the local server running:
+
+```bash
+node tests/qa-core.js
+node tests/qa-integration.js
+node tests/qa-workflow.js
+node tests/qa-monochrome.js
+node tests/qa-motion.js
+node tests/qa-visual.js
+npx html-validate --config tests/htmlvalidate.json index.html
+```
+
+Working in this repo with an AI agent? Have it read `AGENTS.md` first.

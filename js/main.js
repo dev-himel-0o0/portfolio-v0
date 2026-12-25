@@ -1,0 +1,16 @@
+/* Init sequence — file order matters; this script is loaded last. */
+(function () {
+  "use strict";
+
+  document.documentElement.classList.add("js");
+
+  initLoader();
+  initReveals();
+  initTheme();
+  initMenu();
+  initScrollSpy();
+  initCopyEmail();
+  initLoop();
+  initVideo();
+  initRouter();
+})();
