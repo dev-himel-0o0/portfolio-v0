@@ -136,7 +136,12 @@
           "addressLocality": "Dhaka",
           "addressCountry": "BD"
         },
-        "sameAs": ["https://github.com/dev-himel-0o0"],
+        "email": "mailto:dev.himel.0@gmail.com",
+        "telephone": "+8801600601199",
+        "sameAs": [
+          "https://github.com/dev-himel-0o0",
+          "https://www.linkedin.com/in/dev-himel/"
+        ],
         "knowsAbout": [
           "TypeScript",
           "PostgreSQL",
@@ -524,26 +529,6 @@
         border-style: dashed;
         background: transparent;
         color: var(--muted);
-      }
-
-      .placeholder {
-        color: var(--muted);
-        border-bottom: 1px dotted var(--accent);
-        padding-bottom: 1px;
-        cursor: help;
-        overflow-wrap: anywhere;
-      }
-      .is-placeholder {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 12px;
-        border: 1px dashed var(--line-strong);
-        border-radius: 999px;
-        font-size: 12px;
-        line-height: 1.5;
-        color: var(--muted);
-        cursor: not-allowed;
       }
 
       .theme-toggle .icon-sun {
@@ -1385,7 +1370,6 @@
        9. About
        ============================================================ */
       .about-prose {
-        max-width: 68ch;
         margin-top: 28px;
       }
       .about-prose p + p {
@@ -1490,27 +1474,6 @@
         line-height: 1.5;
         color: var(--muted);
       }
-      .vp-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 10px;
-        padding: 3px 10px;
-        border: 1px solid var(--line-strong);
-        border-radius: 999px;
-        background: var(--card);
-        font-size: 10.5px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-      }
-      .vp-pill::before {
-        content: "";
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--accent);
-      }
       .vp-photo {
         flex: none;
         width: clamp(64px, 11vw, 104px);
@@ -1541,10 +1504,12 @@
       .video-play-btn {
         position: absolute;
         inset: 0;
-        display: grid;
-        place-items: center;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
         width: 100%;
         height: 100%;
+        padding: 0 0 clamp(10px, 2vw, 16px);
         border: 0;
         background: transparent;
         cursor: pointer;
@@ -1552,8 +1517,8 @@
       .video-play-btn .vp-play {
         position: static;
         transform: none;
-        width: 56px;
-        height: 56px;
+        width: 48px;
+        height: 48px;
         opacity: 0.95;
         background: var(--card);
         color: var(--ink);
@@ -1601,12 +1566,6 @@
         margin-top: 1px;
         font-size: 12px;
         line-height: 1.55;
-        color: var(--muted);
-      }
-      .video-note {
-        margin-top: 12px;
-        font-size: 11.5px;
-        line-height: 1.6;
         color: var(--muted);
       }
 
@@ -1670,16 +1629,6 @@
       }
       .xp-points li::marker {
         color: var(--accent);
-      }
-      .xp-extra {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 4px 10px;
-        grid-column: 1 / -1;
-        margin-top: 2px;
-        font-size: 12.5px;
-        color: var(--muted);
       }
 
       /* ============================================================
@@ -2435,13 +2384,17 @@
           gap: 10px;
           padding: 14px 14px 38px;
         }
-        .vp-pill {
-          margin-top: 6px;
-        }
         .vp-play {
           bottom: 6px;
           width: 28px;
           height: 28px;
+        }
+        .video-play-btn {
+          padding-bottom: 6px;
+        }
+        .video-play-btn .vp-play {
+          width: 44px;
+          height: 44px;
         }
         .detail-actions {
           flex-direction: column;
@@ -2871,10 +2824,11 @@
                     >↗</span
                   ><span class="sr-only"> (opens in a new tab)</span>
                 </a>
-                <span
-                  class="social-btn is-placeholder"
-                  aria-disabled="true"
-                  title="Placeholder — LinkedIn URL pending"
+                <a
+                  class="social-btn"
+                  href="https://www.linkedin.com/in/dev-himel/"
+                  target="_blank"
+                  rel="noopener"
                 >
                   <svg
                     viewBox="0 0 16 16"
@@ -2886,7 +2840,12 @@
                     />
                   </svg>
                   LinkedIn
-                </span>
+                  <span
+                    class="arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  ><span class="sr-only"> (opens in a new tab)</span>
+                </a>
                 <a
                   class="social-btn"
                   href="mailto:dev.himel.0@gmail.com"
@@ -3370,13 +3329,11 @@
             >
               <p>
                 I’m Shahadat, a full-stack software engineer based in Dhaka. My
-                path into software started with
-                <span
-                  class="placeholder"
-                  title="Placeholder — your real story goes here"
-                  >[how you got into programming]</span
-                >, and today I spend most days building production web
-                applications with TypeScript and PostgreSQL.
+                path into software started at university while I was studying
+                computer science — I took part in coding competitions, project
+                showcases, and campus tech events, and kept building from there.
+                Today I spend most days building production web applications
+                with TypeScript and PostgreSQL.
               </p>
               <p>
                 I like the unglamorous parts of software: APIs that don’t
@@ -3387,27 +3344,10 @@
                 developers.
               </p>
               <p>
-                Outside of code, I’m usually
-                <span
-                  class="placeholder"
-                  title="Placeholder — replace with a real hobby"
-                  >[Hobby 1]</span
-                >,
-                <span
-                  class="placeholder"
-                  title="Placeholder — replace with a real hobby"
-                  >[Hobby 2]</span
-                >, or
-                <span
-                  class="placeholder"
-                  title="Placeholder — replace with a real hobby"
-                  >[Hobby 3]</span
-                >.
-                <span
-                  class="placeholder"
-                  title="Placeholder — add a short personal line"
-                  >[One line about what those interests say about you]</span
-                >
+                Outside of work, I’m usually traveling, cooking, or coding and
+                building something meaningful and useful for people. I’m a
+                friendly guy — I enjoy meeting new people and hearing how they
+                think about their work.
               </p>
             </div>
 
@@ -3434,25 +3374,7 @@
               </div>
               <div class="fact">
                 <dt>Off the clock</dt>
-                <dd>
-                  <span
-                    class="placeholder"
-                    title="Placeholder — replace with a real hobby"
-                    >[Hobby 1]</span
-                  >
-                  ·
-                  <span
-                    class="placeholder"
-                    title="Placeholder — replace with a real hobby"
-                    >[Hobby 2]</span
-                  >
-                  ·
-                  <span
-                    class="placeholder"
-                    title="Placeholder — replace with a real hobby"
-                    >[Hobby 3]</span
-                  >
-                </dd>
+                <dd>Traveling · Cooking · Building useful things</dd>
               </div>
             </dl>
           </div>
@@ -3476,11 +3398,10 @@
                   class="sec-title"
                   id="video-title"
                 >
-                  Two minutes, in my own words.
+                  In my own words.
                 </h2>
                 <p class="sec-sub">
-                  Who I am, the journey so far, and what I’m learning next — in
-                  under two minutes.
+                  Who I am, the journey so far, and what I’m learning next.
                 </p>
               </div>
             </div>
@@ -3499,14 +3420,9 @@
                 >
                   <div class="vp-inner">
                     <div class="vp-copy">
-                      <span class="vp-kicker">Video resume · ~2 min</span>
+                      <span class="vp-kicker">Video resume</span>
                       <strong class="vp-name">Shahadat Himel</strong>
                       <span class="vp-role">Full-Stack Software Engineer</span>
-                      <span
-                        class="vp-pill"
-                        id="vp-pill"
-                        >Coming soon</span
-                      >
                     </div>
                     <img
                       class="vp-photo"
@@ -3566,13 +3482,6 @@
                     </span>
                   </li>
                 </ol>
-                <p
-                  class="video-note"
-                  id="video-note"
-                >
-                  Planned chapters — timestamps will be added with the final
-                  video.
-                </p>
               </div>
             </div>
           </div>
@@ -3612,13 +3521,7 @@
                     <h3 class="xp-role">Software Engineer</h3>
                     <p class="xp-org">TechnoNext · Dhaka, Bangladesh</p>
                   </div>
-                  <p class="xp-period">
-                    <span
-                      class="placeholder"
-                      title="Placeholder — add start and end dates"
-                      >[Start] – [End]</span
-                    >
-                  </p>
+                  <p class="xp-period">Mar 2022 – Jul 2026</p>
                   <ul class="xp-points">
                     <li>
                       Built and maintained customer-facing features for the
@@ -3635,6 +3538,30 @@
                     </li>
                   </ul>
                 </article>
+                <article class="xp-item">
+                  <div>
+                    <h3 class="xp-role">Software Engineering Intern</h3>
+                    <p class="xp-org">DHEO · Delivery service company</p>
+                  </div>
+                  <p class="xp-period">Aug – Oct 2021</p>
+                  <ul class="xp-points">
+                    <li>
+                      Assisted in developing internal web features for delivery
+                      operations, including order tracking and merchant/courier
+                      dashboards.
+                    </li>
+                    <li>
+                      Wrote and tested REST API endpoints and database queries
+                      to support shipment status updates and operational
+                      reporting.
+                    </li>
+                    <li>
+                      Fixed reported bugs and added tests alongside senior
+                      engineers, participating in code reviews and team
+                      stand-ups.
+                    </li>
+                  </ul>
+                </article>
               </div>
             </div>
 
@@ -3647,28 +3574,11 @@
                 <article class="xp-item">
                   <div>
                     <h3 class="xp-role">University of Asia Pacific</h3>
-                    <p class="xp-org">Computer Science &amp; Engineering</p>
+                    <p class="xp-org">
+                      Computer Science &amp; Engineering (CSE)
+                    </p>
                   </div>
-                  <p class="xp-period">
-                    <span
-                      class="placeholder"
-                      title="Placeholder — add start and graduation year"
-                      >[Start] – [Graduation Year]</span
-                    >
-                  </p>
-                  <p class="xp-extra">
-                    <span
-                      class="placeholder"
-                      title="Placeholder — add exact degree name"
-                      >[Degree]</span
-                    >
-                    <span aria-hidden="true">·</span>
-                    <span
-                      class="placeholder"
-                      title="Placeholder — completed or ongoing"
-                      >[Completed / Ongoing]</span
-                    >
-                  </p>
+                  <p class="xp-period">2015 – 2019</p>
                 </article>
               </div>
             </div>
@@ -4220,31 +4130,38 @@
               <div class="contact-item">
                 <p class="contact-label">Phone</p>
                 <p class="contact-value">
-                  <span
-                    class="placeholder"
-                    title="Placeholder — add your phone number"
-                    >+880 1XXX-XXXXXX</span
-                  >
+                  <a href="tel:+8801600601199">+880&nbsp;1600&#8209;601199</a>
                 </p>
               </div>
               <div class="contact-item">
                 <p class="contact-label">WhatsApp</p>
                 <p class="contact-value">
-                  <span
-                    class="placeholder"
-                    title="Placeholder — optional; add a number or remove this row"
-                    >+880 1XXX-XXXXXX</span
+                  <a
+                    href="https://wa.me/8801600601199"
+                    target="_blank"
+                    rel="noopener"
+                    >+880&nbsp;1600&#8209;601199
+                    <span
+                      class="arrow"
+                      aria-hidden="true"
+                      >↗</span
+                    ><span class="sr-only"> (opens in a new tab)</span></a
                   >
                 </p>
               </div>
               <div class="contact-item">
                 <p class="contact-label">LinkedIn</p>
                 <p class="contact-value">
-                  <span
-                    class="is-placeholder"
-                    aria-disabled="true"
-                    title="Placeholder — LinkedIn URL pending"
-                    >[LinkedIn URL]</span
+                  <a
+                    href="https://www.linkedin.com/in/dev-himel/"
+                    target="_blank"
+                    rel="noopener"
+                    >linkedin.com/in/dev-himel
+                    <span
+                      class="arrow"
+                      aria-hidden="true"
+                      >↗</span
+                    ><span class="sr-only"> (opens in a new tab)</span></a
                   >
                 </p>
               </div>
@@ -4301,11 +4218,12 @@
             >GitHub <span aria-hidden="true">↗</span
             ><span class="sr-only"> (opens in a new tab)</span></a
           >
-          <span
-            class="is-placeholder"
-            aria-disabled="true"
-            title="Placeholder — LinkedIn URL pending"
-            >LinkedIn</span
+          <a
+            href="https://www.linkedin.com/in/dev-himel/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn <span aria-hidden="true">↗</span
+            ><span class="sr-only"> (opens in a new tab)</span></a
           >
           <a href="mailto:dev.himel.0@gmail.com">Email</a>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
@@ -4322,12 +4240,10 @@
         github: "https://github.com/dev-himel-0o0",
       };
 
-      /* Video resume: leave url empty to show the "Coming soon" poster.
-       When ready, use { type: "youtube", url: "https://www.youtube.com/watch?v=VIDEO_ID" }
-       or { type: "mp4", url: "assets/video-resume.mp4" }. */
+      /* Video resume: set type "youtube" or "mp4" with a URL. */
       const VIDEO = {
-        type: "",
-        url: "",
+        type: "youtube",
+        url: "https://youtu.be/_Y8b5sBj6Zc?si=_4ps_ra1PuZqSpIw",
         title: "Video resume — Shahadat Himel",
       };
 
@@ -4505,7 +4421,7 @@
             },
             {
               type: "p",
-              text: "Every install is someone letting a small script edit source code they ship. [Add what first prompted you to build it]",
+              text: "Every install is someone letting a small script edit source code they ship. The hard part is trust.",
             },
             { type: "h2", text: "A one-line problem with sharp edges" },
             {
@@ -4564,7 +4480,7 @@
             },
             {
               type: "p",
-              text: "[Add what you learned from reviews, issues, or feedback — or remove this paragraph if you have nothing specific to share.]",
+              text: "The feedback that mattered most was not requests for more features but edge cases: a call in an unusual position, a file with a syntax shape I had not tested, a report that made me revisit an assumption. Each one became a regression test, and the tool became a little narrower and more predictable as a result.",
             },
             { type: "h2", text: "What 70,000 installs actually taught me" },
             {
@@ -4573,7 +4489,7 @@
             },
             {
               type: "p",
-              text: "I still think the best developer tools are small — not small in ambition, but small in the number of ways they can surprise you. [Add a specific piece of feedback or a moment that changed how you maintain the extension.]",
+              text: "I still think the best developer tools are small — not small in ambition, but small in the number of ways they can surprise you.",
             },
             {
               type: "p",
@@ -4593,10 +4509,6 @@
             {
               type: "p",
               text: "Coding agents are most useful when you stop thinking about which model is answering. You write a prompt, the agent uses a model, and you get on with the task. That is also where the risk is. Some jobs — fixing a race condition, untangling a failing test — deserve a strong model. Others — drafting a release note, summarising a spec — are handled perfectly well by a free one. Doing that trade-off by hand every time is tedious, and forgetting once can mean a long session quietly runs on a paid model.",
-            },
-            {
-              type: "p",
-              text: "[Add the real moment that made you build Efficient]",
             },
             { type: "h2", text: "The rule I started with" },
             {
@@ -4800,8 +4712,7 @@
           });
         }
 
-        /* Escapes text, turns `inline code` into <code>, and marks [bracketed]
-         spots as visible placeholders for the review build. */
+        /* Escapes text and turns `inline code` into <code>. */
         function fmt(text) {
           var escaped = esc(text);
           return escaped
@@ -4814,10 +4725,7 @@
               ) {
                 return "<code>" + part.slice(1, -1) + "</code>";
               }
-              return part.replace(
-                /\[([^\]]+)\]/g,
-                '<span class="placeholder" title="Placeholder — replace with your own words">[$1]</span>',
-              );
+              return part;
             })
             .join("");
         }
@@ -5240,8 +5148,6 @@
           var media = $("#video-media");
           if (!media || typeof VIDEO === "undefined" || !VIDEO.url) return;
           if (VIDEO.type !== "mp4" && VIDEO.type !== "youtube") return;
-          var note = $("#video-note");
-          if (note) note.hidden = true;
 
           if (VIDEO.type === "mp4") {
             media.innerHTML =
@@ -5264,8 +5170,6 @@
             if (!poster) return;
             var oldPlay = poster.querySelector(".vp-play");
             if (oldPlay) oldPlay.remove();
-            var pill = $("#vp-pill");
-            if (pill) pill.remove();
             var button = document.createElement("button");
             button.type = "button";
             button.className = "video-play-btn";
