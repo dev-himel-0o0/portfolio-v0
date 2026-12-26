@@ -1,96 +1,142 @@
-# portfolio-v0
+# Shahadat Himel — Portfolio
 
-Personal portfolio for **Shahadat Himel**, Full-Stack Software Engineer — a
-monochrome, dependency-free static site: plain HTML, CSS, and vanilla
-JavaScript served as-is. No framework, no build step.
+A professional portfolio for **Shahadat Himel**, a full-stack software engineer based in Dhaka, Bangladesh.
 
-**Live:** https://dev-himel-0o0.github.io/portfolio-v0/
+The site presents selected production work, engineering experience, technical skills, writing, a video resume, and a transparent view of how I use AI coding agents—without turning the process into the headline.
 
-## Structure
+**Live portfolio:** https://dev-himel-0o0.github.io/portfolio-v0/
 
+[View the portfolio](https://dev-himel-0o0.github.io/portfolio-v0/) · [Resume](assets/Shahadat_Himel_Resume.pdf) · [GitHub](https://github.com/dev-himel-0o0) · [LinkedIn](https://www.linkedin.com/in/dev-himel/)
+
+## What this portfolio showcases
+
+- **Full-stack engineering:** production software, REST APIs, databases, developer tools, and maintainable frontend architecture.
+- **Selected work:** four project case studies covering AI routing, event ticketing, a VS Code extension, and a developer CLI.
+- **Technical depth:** TypeScript, Express, PostgreSQL, Node.js, JavaScript, VS Code APIs, testing, and delivery workflows.
+- **Human, auditable process:** a seven-gate workflow ledger with pinned public commits and repository receipts.
+- **Professional context:** work history, education, technical skills, essays, video resume, and direct contact options.
+
+## Selected projects
+
+| Project | Built for | Core stack | Links |
+| --- | --- | --- | --- |
+| [OpenCode Efficient Agent](https://github.com/dev-himel-0o0/opencode-efficient-agent) | Free-model routing for OpenCode | TypeScript, Node.js, OpenCode, npm | [npm](https://www.npmjs.com/package/opencode-efficient-agent) · [Source](https://github.com/dev-himel-0o0/opencode-efficient-agent) |
+| [CrowdPass API](https://github.com/dev-himel-0o0/eventhive-api) | Community event and seat-based ticket booking | TypeScript, Express 5, PostgreSQL, Neon | [Live API](https://eventhive-api-indol.vercel.app/) · [Source](https://github.com/dev-himel-0o0/eventhive-api) |
+| [Remove Console Log](https://github.com/dev-himel-0o0/remove-console-log) | Safe, syntax-aware cleanup in VS Code | JavaScript, Babel Parser, VS Code API, Mocha | [Marketplace](https://marketplace.visualstudio.com/items?itemName=c0der-himel.remove-console-log) · [Source](https://github.com/dev-himel-0o0/remove-console-log) |
+| [dev-xcg](https://github.com/dev-himel-0o0/dev-xcg) | Typed Express module scaffolding | TypeScript, Node.js, npm | [npm](https://www.npmjs.com/package/dev-xcg) · [Source](https://github.com/dev-himel-0o0/dev-xcg) |
+
+## Product and interface features
+
+- Proof-first section order: work, experience, skills, writing, workflow, about, video, and contact.
+- Light-first monochrome design with a persistent dark theme.
+- Keyboard-accessible mobile navigation, scrollspy, skip link, focus states, and reduced-motion support.
+- Hash-based project and essay routes with browser Back support and an in-page 404 view.
+- Interactive seven-gate workflow ledger with keyboard tabs and pinned public evidence.
+- Click-to-load YouTube resume through `youtube-nocookie.com`—no third-party media loads on arrival.
+- Copy-email action, downloadable resume, social links, and a progress-based Back to top control.
+
+## Tech stack
+
+- **Markup:** semantic HTML5
+- **Styles:** CSS custom properties, 18 fixed-cascade stylesheets, responsive layouts
+- **Behavior:** vanilla JavaScript with classic scripts—no framework or runtime dependencies
+- **Testing:** Playwright Core, HTML validation, visual QA, and repository-specific content checks
+- **Hosting:** GitHub Pages
+
+The site is intentionally dependency-free at runtime and works as a static page, including through hash routes and `file://` browsing.
+
+## Project structure
+
+```text
+index.html                  Single page, section markup, metadata, and JSON-LD
+css/                        18 cascade-ordered stylesheets
+  01-tokens.css             Palette and shared design tokens
+  02-base.css               Reset and document defaults
+  03-components.css         Shared controls and elements
+  04..15-*.css              Header through footer sections
+  16-detail.css             Project, essay, and 404 views
+  17-responsive.css         Responsive adaptations
+  18-reduced-motion.css     Reduced-motion overrides
+js/
+  data-site.js              Profile and video configuration
+  data-projects.js          Projects and project detail content
+  data-posts.js             Essays and essay detail content
+  data-workflow.js          Seven-gate workflow ledger
+  ui-*.js                   Theme, navigation, video, workflow, and routing behavior
+  main.js                   Page initialization
+assets/                     Portrait, resume, fonts, favicon, OG image, project covers
+tests/                      HTML, content, integration, router, monochrome, motion, and visual QA
+tools/                      Social-cover rendering tools and source artwork
 ```
-index.html                  # the single page: head meta, header, home sections, footer
-css/                        # 18 stylesheets; numbers = cascade order (never reorder)
-  01-tokens.css             # font + light/dark design tokens (the only place for colors)
-  02-base.css               # reset & base elements
-  03-components.css         # buttons, chips, forms, shared pieces
-  04..15-*.css              # one file per section (header, hero, work, workflow, about,
-                            #   video, experience, skills, writing, contact, footer)
-  16-detail.css             # project/essay/404 detail views
-  17-responsive.css         # media queries for all sections
-  18-reduced-motion.css     # prefers-reduced-motion overrides
-js/                         # plain scripts, loaded in order at the end of <body>
-  utils.js                  # shared helpers ($, $$, esc, fmt, prefersReduced)
-  data-site.js              # PROFILE + VIDEO config
-  data-projects.js          # PROJECTS (cards + detail views)
-  data-posts.js             # POSTS (essays)
-  data-workflow.js          # LOOP (seven-gate "How I Ship with AI" ledger)
-  ui-core.js                # loader, reveals, theme, menu, scrollspy, copy email
-  ui-workflow.js            # ledger interactions
-  ui-video.js               # click-to-load video resume
-  ui-router.js              # hash router + detail page templates
-  main.js                   # init calls (loaded last)
-assets/                     # portrait, OG cover, favicon, resume PDF, fonts, project covers
-tests/                      # Playwright QA suites + html-validate config
-tools/                      # OG/cover render script + SVG sources
-AGENTS.md                   # concise guide for AI coding agents working in this repo
-```
 
-## How the page works
+## Run locally
 
-- One HTML page. `#/work/<slug>`, `#/writing/<slug>`, and unknown `#/...`
-  routes render detail views in-page via `js/ui-router.js` (in-page 404).
-- Content is data-driven: `PROJECTS`, `POSTS`, and `LOOP` in `js/data-*.js`
-  drive the cards, detail pages, and the interactive **How I Ship with AI**
-  ledger with pinned GitHub receipts.
-- Monochrome light/dark themes (saved in `localStorage`, respects
-  `prefers-color-scheme`), keyboard-accessible mobile menu, scrollspy,
-  copy-email button, reduced-motion support, and a minimal page loader that
-  stays hidden without JavaScript.
-- The video resume is a click-to-load, privacy-enhanced `youtube-nocookie.com`
-  embed: the iframe is created only after pressing play, and it sends the page
-  origin as referrer (avoiding YouTube error 153 under strict referrer
-  policies). Set `VIDEO` in `js/data-site.js` to switch to an MP4 or a static
-  poster.
-- All CSS, JS, fonts, and images are same-origin files; nothing third-party
-  loads until you press play.
-
-## Preview locally
+**Prerequisites:** Node.js and Python 3.
 
 ```bash
-python3 -m http.server 4173
-# open http://127.0.0.1:4173/
+npm install
+npm run serve
 ```
 
-Any static server works. Hash routes need no server rewrites.
+Open http://127.0.0.1:4173/.
 
-## Editing content
+Any static server works. Hash routes require no rewrite rules.
 
-- Static section copy (hero, about, experience, contact, footer) → the
-  matching `<section>` in `index.html`.
-- `PROFILE` (email, GitHub) and `VIDEO` → `js/data-site.js`.
-- Projects → `js/data-projects.js`; essays → `js/data-posts.js` (block types:
-  `p`, `h2`, `code`, `list`, `note`; `` `inline code` `` becomes `<code>`).
-- Workflow ledger gates → `js/data-workflow.js`.
-- Colors/spacing/type → `css/01-tokens.css` (neutral grays only).
-- One section's styling → `css/NN-<section>.css`; breakpoints →
-  `css/17-responsive.css`.
+## Quality checks
 
-The resume PDF at `assets/Shahadat_Himel_Resume.pdf` is final for this
-submission — do not edit it.
-
-## QA
-
-`npm install` once, then with the local server running:
+Start the local server, then run:
 
 ```bash
-node tests/qa-core.js
-node tests/qa-integration.js
-node tests/qa-workflow.js
-node tests/qa-monochrome.js
-node tests/qa-motion.js
-node tests/qa-visual.js
-npx html-validate --config tests/htmlvalidate.json index.html
+npm run validate:html
+npm run qa:core
+npm run qa:integration
+npm run qa:workflow
+npm run qa:monochrome
+npm run qa:motion
+npm run qa:visual
 ```
 
-Working in this repo with an AI agent? Have it read `AGENTS.md` first.
+Or run the complete suite:
+
+```bash
+npm run qa
+```
+
+Visual screenshots are written to `/tmp/opencode/test/` and should be reviewed after changes.
+
+## Maintaining content
+
+- **Page copy:** edit the matching section in `index.html`.
+- **Contact and video:** edit `PROFILE` and `VIDEO` in `js/data-site.js`.
+- **Projects:** edit `PROJECTS` in `js/data-projects.js`.
+- **Essays:** edit `POSTS` in `js/data-posts.js`.
+- **Workflow receipts:** edit `LOOP` in `js/data-workflow.js`.
+- **Colors, spacing, and type:** edit `css/01-tokens.css` and the relevant section stylesheet.
+- **Responsive behavior:** edit `css/17-responsive.css`.
+- **Design and product context:** keep `DESIGN.md`, `PRODUCT.md`, and `AGENTS.md` in sync with significant changes.
+
+## Asset and content rules
+
+- Monochrome only: neutral grays, black, and white.
+- No third-party requests on load; YouTube loads only after explicit user action.
+- No fabricated metrics, testimonials, or placeholder copy.
+- Workflow claims must link to real public and pinned evidence.
+- Keep the final resume PDF unchanged: `assets/Shahadat_Himel_Resume.pdf`.
+- Do not hand-edit generated images; use `npm run render:assets` and ImageMagick tooling.
+
+## Deployment
+
+The site is deployed by GitHub Pages from `main`:
+
+https://dev-himel-0o0.github.io/portfolio-v0/
+
+Pushes to `main` trigger deployment. After a deployment, allow roughly one minute for the live site to update before re-running QA against the public URL.
+
+## Contact
+
+- Email: [dev.himel.0@gmail.com](mailto:dev.himel.0@gmail.com)
+- GitHub: https://github.com/dev-himel-0o0
+- LinkedIn: https://www.linkedin.com/in/dev-himel/
+- Location: Dhaka, Bangladesh
+
+For repository-specific implementation guidance, see [AGENTS.md](AGENTS.md).
