@@ -73,7 +73,7 @@
   object-fit: cover;
 }
 .detail-body {
-  max-width: 740px;
+  max-width: 68ch;
   margin-top: 36px;
 }
 .detail-body h2 {

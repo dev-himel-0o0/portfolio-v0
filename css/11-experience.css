@@ -48,6 +48,7 @@
   padding-left: 18px;
 }
 .xp-points li {
+  max-width: 68ch;
   font-size: 13.5px;
   line-height: 1.7;
 }

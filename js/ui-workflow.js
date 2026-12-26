@@ -147,6 +147,20 @@ function initLoop() {
     );
   }
 
+  function bringPanelIntoView() {
+    var panel = stage.closest ? stage.closest(".loop-panel") : null;
+    if (!panel) return;
+    var header = document.querySelector(".site-header");
+    var margin = (header ? header.getBoundingClientRect().height : 0) + 12;
+    var rect = panel.getBoundingClientRect();
+    if (rect.top >= margin && rect.top <= window.innerHeight * 0.4) return;
+    var top = rect.top + window.scrollY - margin;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: prefersReduced() ? "instant" : "smooth",
+    });
+  }
+
   function select(index, moveFocus) {
     var gate = LOOP[index];
     if (!gate) return;
@@ -206,7 +220,10 @@ function initLoop() {
       : null;
     if (!next) return;
     var index = indexById[next.getAttribute("data-loop-next")];
-    if (typeof index === "number") select(index, true);
+    if (typeof index === "number") {
+      select(index, true);
+      bringPanelIntoView();
+    }
   });
 
   window.__resetLoop = function () {

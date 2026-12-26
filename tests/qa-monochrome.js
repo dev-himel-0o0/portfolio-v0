@@ -198,12 +198,16 @@ function hexIsGray(h) {
     await page.goto(BASE, { waitUntil: 'networkidle' });
     const m = await page.evaluate(() => {
       const copy = document.querySelector('.hero-copy').getBoundingClientRect();
+      const role = document.querySelector('.hero-role').getBoundingClientRect();
+      const primary = document.querySelector('.hero-actions .btn-primary').getBoundingClientRect();
       const ph = document.querySelector('.hero-photo');
       const photo = ph.getBoundingClientRect();
       const cs = getComputedStyle(ph);
       return {
         iw: innerWidth, sw: document.documentElement.scrollWidth,
         copy: { x: Math.round(copy.x), y: Math.round(copy.y), w: Math.round(copy.width), h: Math.round(copy.height), bottom: Math.round(copy.bottom) },
+        role: { top: Math.round(role.top), bottom: Math.round(role.bottom) },
+        primary: { top: Math.round(primary.top), bottom: Math.round(primary.bottom) },
         photo: { x: Math.round(photo.x), y: Math.round(photo.y), w: Math.round(photo.width), h: Math.round(photo.height), bottom: Math.round(photo.bottom) },
         natural: [ph.naturalWidth, ph.naturalHeight], loaded: ph.complete && ph.naturalWidth > 0, fit: cs.objectFit, complete: ph.complete
       };
@@ -212,7 +216,8 @@ function hexIsGray(h) {
     check(`hero ${w}x${h}: no horizontal overflow, photo loaded`, m.sw <= m.iw && m.loaded && m.fit === 'cover', m);
     if (stacked) {
       const square = Math.abs(m.photo.w - m.photo.h) <= 1;
-      check(`hero ${w}x${h} (stacked): photo large square above copy (>=280px, not 88px)`, m.photo.bottom <= m.copy.y + 1 && m.photo.w >= 280 && square && m.photo.x === m.copy.x, m);
+      const ctaVisible = m.primary.bottom <= h + 1 || (w <= 320 && m.primary.top <= h + 1);
+      check(`hero ${w}x${h} (stacked): copy leads, compact portrait follows, role + resume CTA immediately visible`, m.copy.bottom <= m.photo.y + 1 && square && m.photo.x === m.copy.x && m.photo.w >= 200 && m.photo.w <= 280 && m.role.bottom <= h + 1 && ctaVisible, m);
     } else {
       const sameH = Math.abs(m.photo.h - m.copy.h) <= 1;
       const sameTop = Math.abs(m.photo.y - m.copy.y) <= 1;
