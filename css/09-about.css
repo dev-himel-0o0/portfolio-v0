@@ -2,9 +2,6 @@
 .about-prose {
   margin-top: 28px;
 }
-.about-prose p {
-  max-width: 68ch;
-}
 .about-prose p + p {
   margin-top: 1em;
 }

@@ -163,6 +163,8 @@ async function videoVariant(browser, replacement, extraRoute) {
       const about = document.querySelector('#about .about-prose');
       const aboutWrap = about.closest('.wrap');
       const aboutCS = getComputedStyle(about);
+      const aboutText = about.querySelector('p');
+      const footerCS = getComputedStyle(document.querySelector('.site-footer'));
       const exp = Array.from(document.querySelectorAll('#experience .xp-item')).map(el => ({
         role: norm(el.querySelector('.xp-role') && el.querySelector('.xp-role').textContent),
         org: norm(el.querySelector('.xp-org') && el.querySelector('.xp-org').textContent),
@@ -181,9 +183,14 @@ async function videoVariant(browser, replacement, extraRoute) {
         placeholderTitles: document.querySelectorAll('[title*="Placeholder"]').length,
         oldPrompts: /\[(Add |Hobby|Start|Degree|Completed|how you got|One line|LinkedIn URL)|Coming soon|1XXX-XXXXXX|Placeholder —/.test(text),
         aboutText: norm(about && about.textContent),
+        aboutWordCount: norm(about && about.textContent).split(/\s+/).length,
         aboutWidth: Math.round(about.getBoundingClientRect().width),
         aboutWrapWidth: Math.round(aboutWrap.getBoundingClientRect().width),
         aboutMaxWidth: aboutCS.maxWidth,
+        aboutTextWidth: Math.round(aboutText.getBoundingClientRect().width),
+        aboutTextMaxWidth: getComputedStyle(aboutText).maxWidth,
+        footerPaddingTop: footerCS.paddingTop,
+        footerPaddingBottom: footerCS.paddingBottom,
         offClock: norm(Array.from(document.querySelectorAll('#about .fact')).find(f => norm(f.querySelector('dt') && f.querySelector('dt').textContent) === 'Off the clock')?.querySelector('dd')?.textContent),
         exp,
         contact,
@@ -253,7 +260,8 @@ async function videoVariant(browser, replacement, extraRoute) {
     });
     check('content: zero placeholders / inert shells / old prompts anywhere on home', content.placeholders === 0 && content.inert === 0 && content.placeholderTitles === 0 && !content.oldPrompts, { placeholders: content.placeholders, inert: content.inert, titles: content.placeholderTitles, oldPrompts: content.oldPrompts });
     check('design: skills, radii, motion, centered video, writing cards, simple AI workflow', content.skillIconCount === 25 && content.missingSkillIcons.length === 0 && content.oldSkillGlyphs === 0 && content.design.scroll === 'smooth' && !!content.design.easing && content.design.cardRadius === '16px' && content.design.mediaRadius === '20px' && content.design.cardTransition.includes('0.3s') && content.design.revealTransition.includes('0.58s') && content.design.videoAlign === 'center' && content.design.videoCenterDelta <= 1 && content.design.writingDisplay === 'grid' && content.design.writingCardCount === 3 && content.design.writingCardRadius === '20px' && content.design.writingCardTransition.includes('0.3s') && content.workflowSteps.length === 4 && !content.workflowDetailsOpen && /examples from real projects/.test(content.workflowDetailsSummary), { icons: content.skillIconCount, missing: content.missingSkillIcons, oldGlyphs: content.oldSkillGlyphs, workflowSteps: content.workflowSteps, workflowDetailsOpen: content.workflowDetailsOpen, design: content.design });
-    check('content: detailed about story, journey, hobbies + past-tense TechnoNext', /first year at university/i.test(content.aboutText) && /coding competitions/i.test(content.aboutText) && /ICPC/.test(content.aboutText) && /NCPC/.test(content.aboutText) && /project showcases/.test(content.aboutText) && /internship at DHEO/.test(content.aboutText) && /At TechnoNext, I built/.test(content.aboutText) && !/At TechnoNext, I build\b/.test(content.aboutText) && /Since then/.test(content.aboutText) && /traveling/.test(content.aboutText) && /cooking/.test(content.aboutText) && /curious by habit/.test(content.aboutText) && content.aboutText.split(/\s+/).length >= 180 && !/friendly guy/.test(content.aboutText) && content.offClock === 'Traveling · Cooking · Building useful things' && content.aboutMaxWidth === 'none' && Math.abs(content.aboutWidth - content.aboutWrapWidth) <= 1, { text: content.aboutText, offClock: content.offClock, width: content.aboutWidth, wrap: content.aboutWrapWidth, max: content.aboutMaxWidth });
+    check('content: concise about keeps career arc, engineering values, and personality', /first year at university/i.test(content.aboutText) && /ICPC/.test(content.aboutText) && /NCPC/.test(content.aboutText) && /hackathons/i.test(content.aboutText) && /DHEO/.test(content.aboutText) && /four years at TechnoNext/.test(content.aboutText) && /Cartup features/.test(content.aboutText) && /open-source tools/.test(content.aboutText) && /small tool people trust/.test(content.aboutText) && /good question early/.test(content.aboutText) && /curious by habit/.test(content.aboutText) && /small thrill/.test(content.aboutText) && content.aboutWordCount <= 140 && !/friendly guy/.test(content.aboutText) && content.offClock === 'Traveling · Cooking · Building useful things' && content.aboutMaxWidth === 'none' && content.aboutTextMaxWidth === 'none' && Math.abs(content.aboutWidth - content.aboutWrapWidth) <= 1 && Math.abs(content.aboutTextWidth - content.aboutWrapWidth) <= 1, { text: content.aboutText, words: content.aboutWordCount, offClock: content.offClock, width: content.aboutWidth, textWidth: content.aboutTextWidth, wrap: content.aboutWrapWidth, max: content.aboutTextMaxWidth });
+    check('layout: footer top and bottom padding are equal', content.footerPaddingTop === content.footerPaddingBottom, { top: content.footerPaddingTop, bottom: content.footerPaddingBottom });
     const techno = content.exp.find(e => /TechnoNext/.test(e.org));
     const dheo = content.exp.find(e => /DHEO/.test(e.org));
     const edu = content.exp.find(e => /University of Asia Pacific/.test(e.role));

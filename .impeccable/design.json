@@ -439,7 +439,7 @@
       "Do keep the type system to self-hosted JetBrains Mono with weights 400–600 and the established scale (hero `clamp(2rem, 5vw, 2.85rem)`, section `clamp(1.45rem, 3vw, 1.9rem)`, body `15px/1.7`).",
       "Do separate sections, rows, and card feet with 1px `--line` hairlines and `clamp(56px, 9vw, 96px)` vertical section padding.",
       "Do use `--radius-pill` for buttons, chips, and round icon controls; `16px` for cards and panels; and `24px` for portraits.",
-      "Do cap reading measures at 52–68ch (60ch introductions, 52ch card summaries, 64ch detail summaries, 68ch essays, 740px project bodies).",
+      "Do cap reading measures at 52–68ch (60ch introductions, 52ch card summaries, 64ch detail summaries, and 68ch experience bullets, essays, and project bodies); keep the concise About narrative full-column.",
       "Do drive transitions with `--ease` (`cubic-bezier(0.22, 0.61, 0.36, 1)`) at 0.2–0.4s for interactions and 0.58s for reveals, keeping the `prefers-reduced-motion` overrides in `css/18-reduced-motion.css`.",
       "Do keep light-first defaults (`#ffffff` `theme-color`) and a complete `data-theme=\"dark\"` inversion for every color token.",
       "Do preserve the shared focus ring (`2px solid var(--accent)`, `3px` offset) and 44px touch targets under `(pointer: coarse)`.",
@@ -462,6 +462,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "e81564f126c901c58f383dab6624cc754912bd8a64171d0ce8367c509880a324"
+    "digest": "eb6eb8f530736f7294c0556b996d8b0d88a75740ae032d87a6d4a77c9efb3539"
   }
 }

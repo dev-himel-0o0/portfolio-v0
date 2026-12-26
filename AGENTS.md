@@ -80,4 +80,4 @@ node tests/qa-visual.js      # writes screenshots to /tmp/opencode/test/ — rev
 
 To re-check the live site after a deploy, copy a suite and change its `BASE`
 const to `https://dev-himel-0o0.github.io/portfolio-v0/` (and pin `ROOT` to
-this checkout). Expect 145 + 53 + 155 + 82 + 37 = 472 checks to pass.
+this checkout). Expect 145 + 54 + 155 + 82 + 37 = 473 checks to pass.
