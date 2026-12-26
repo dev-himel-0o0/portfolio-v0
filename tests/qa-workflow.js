@@ -49,7 +49,8 @@ const PROJECTS = [
 ];
 const POSTS = [
   { slug: 'what-70000-installs-taught-me', title: 'What 70,000 installs taught me about building tools people keep', readTime: '5 min read', codes: 3, placeholders: 0, lists: 1 },
-  { slug: 'no-silent-paid-fallback', title: 'Why my coding agent isn’t allowed to pick a paid model', readTime: '4 min read', codes: 1, placeholders: 0, lists: 0 }
+  { slug: 'no-silent-paid-fallback', title: 'Why my coding agent isn’t allowed to pick a paid model', readTime: '4 min read', codes: 1, placeholders: 0, lists: 0 },
+  { slug: 'from-first-programming-class-to-first-internship', title: 'From my first programming class to my first internship', readTime: '4 min read', codes: 0, placeholders: 0, lists: 1 }
 ];
 
 (async () => {
@@ -444,7 +445,7 @@ const POSTS = [
           active: Array.from(document.querySelectorAll('[aria-current="location"]')).map(a => a.getAttribute('data-nav')), scrollY: window.scrollY, h1Count: Array.from(document.querySelectorAll('h1')).filter(h => h.getClientRects().length > 0).length
         };
       });
-      const other = POSTS.find(x => x.slug !== p.slug);
+      const other = POSTS[(POSTS.findIndex(x => x.slug === p.slug) + 1) % POSTS.length];
       check(`post ${p.slug}: view + title/meta + focus`, d.homeHidden && !d.detailHidden && d.title === p.title + ' — Shahadat Himel' && d.meta.length > 30 && d.h1 === p.title && d.h1Focus && d.h1Count === 1 && d.scrollY === 0, d);
       check(`post ${p.slug}: meta line + content structure`, d.metaLine.includes('Dec 2026') && d.metaLine.includes(p.readTime) && d.paras >= 8 && d.h2s === 4 && d.codes === p.codes && d.lists === p.lists, d);
       check(`post ${p.slug}: no placeholders, no raw markdown`, d.placeholders === 0 && !d.rawBackticks && !d.rawBrackets, d);

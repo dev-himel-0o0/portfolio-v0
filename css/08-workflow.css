@@ -21,7 +21,7 @@
   padding: 0 7px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -150,7 +150,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   background: var(--card);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -208,7 +208,7 @@
   height: 24px;
   border: 1px solid currentColor;
   border-radius: 50%;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -221,7 +221,7 @@
   margin-top: auto;
   padding: 16px 8px 2px;
   border-top: 1px solid var(--line);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.65;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -253,7 +253,7 @@
   }
 }
 .loop-kicker {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -277,7 +277,7 @@
 .loop-pov strong {
   display: inline-block;
   margin-right: 6px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -304,7 +304,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -364,7 +364,7 @@
 }
 .loop-receipt-label {
   min-width: 0;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.5;
@@ -376,7 +376,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.5;
 }
 .loop-receipt-links a {
@@ -409,7 +409,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   background: var(--surface);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.65;
   color: var(--ink);
 }
@@ -442,7 +442,7 @@
   margin-top: 10px;
   padding-top: 9px;
   border-top: 1px solid var(--line);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.65;
   color: var(--muted);
 }
@@ -471,7 +471,7 @@
   border: 1px solid var(--ink);
   border-radius: var(--radius-xs);
   background: var(--ink);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -514,7 +514,7 @@ html:not(.js) .loop-grid {
   padding: 12px 20px;
   border-top: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -569,7 +569,7 @@ html:not(.js) .loop-grid {
 .stat-label {
   display: block;
   margin-top: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--muted);
 }

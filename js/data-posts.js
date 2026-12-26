@@ -1,4 +1,4 @@
-/* Editable content — POSTS (essays). Block types: p, h2, code, list, note. */
+/* Editable content — POSTS (essays and stories). Block types: p, h2, code, list, note. */
 const POSTS = [
   {
     slug: "what-70000-installs-taught-me",
@@ -151,6 +151,73 @@ const POSTS = [
       {
         type: "p",
         text: "Efficient is open source and installs with `opencode plugin add opencode-efficient-agent` on Node 20 or newer. If you try it and it blocks a task you expected to work, I would like to hear about it. And if it ever spends your money without being asked, that is a bug.",
+      },
+    ],
+  },
+  {
+    slug: "from-first-programming-class-to-first-internship",
+    title: "From my first programming class to my first internship",
+    date: "Dec 2026",
+    readTime: "4 min read",
+    tags: ["Career", "Personal Story"],
+    excerpt:
+      "My path into software wasn’t a straight line. It started with one class in my first year at university, then contests, hackathons, project showcases, and an internship that turned coursework into work.",
+    body: [
+      {
+        type: "p",
+        text: "People sometimes assume I always knew I wanted to be a software engineer. I didn’t. My first year at university introduced me to programming, and I only knew one thing afterward: I loved it. That was enough to start.",
+      },
+      { type: "h2", text: "A class that changed the plan" },
+      {
+        type: "p",
+        text: "Before that class, code looked like something other people understood. Then I wrote my first small programs, watched them run, and realized the computer would do exactly what I told it to — no more, no less. That was frustrating for about five minutes and addictive after that.",
+      },
+      {
+        type: "p",
+        text: "I was not the person in the room who already had a five-year plan. I was the person who stayed a little longer to make one more thing work. Looking back, that habit mattered more than any single topic I studied.",
+      },
+      { type: "h2", text: "Competitions, hackathons, and demos" },
+      {
+        type: "p",
+        text: "The more I learned, the more I wanted to test it. I started participating in coding competitions, including ICPC and NCPC, along with hackathons and project showcases. I did not enter them expecting a trophy. What I gained was a way of working that has stayed with me since.",
+      },
+      {
+        type: "p",
+        text: "Contests put a clock on your thinking. They force you to read a problem carefully, split it into parts, test an idea quickly, and move on when it doesn’t hold. Sometimes the most useful moment is realizing your first approach is wrong while there is still time to change it.",
+      },
+      {
+        type: "p",
+        text: "Hackathons and project showcases taught me something different: software is not finished when it runs on your laptop. Someone else has to open it, use it, and ask for the next thing. Explaining my work to other people — and hearing where it confused them — was often more valuable than the demo itself.",
+      },
+      { type: "h2", text: "The internship that made it real" },
+      {
+        type: "p",
+        text: "I graduated in 2019, and my first internship came in 2021 at DHEO, a delivery service company. I joined as a Software Engineering Intern, and for three months I worked on internal web features for delivery operations: order tracking and dashboards for merchants and couriers.",
+      },
+      {
+        type: "p",
+        text: "It was my first time seeing code leave a classroom and become part of someone’s workday. I wrote and tested REST API endpoints and database queries for shipment reporting, fixed reported bugs, and added tests alongside senior engineers. I sat in code reviews and stand-ups and learned how much of engineering happens in the space between people, not just in the editor.",
+      },
+      {
+        type: "p",
+        text: "One lesson from that internship stayed with me: a small fix that makes someone’s daily work less annoying is just as real as a large feature. Reliability is built from those small things.",
+      },
+      { type: "h2", text: "What I would tell my first-year self" },
+      {
+        type: "list",
+        items: [
+          "Follow the part you enjoy. Curiosity is a better compass than a plan you made before you knew anything.",
+          "Finish things and show them to people — a contest, a hackathon demo, an internship application. Feedback only happens after something exists.",
+          "Ask questions earlier. The people around you are part of the learning, not a distraction from it.",
+        ],
+      },
+      {
+        type: "p",
+        text: "After DHEO, I joined TechnoNext as a Software Engineer in 2022. For four years I built customer-facing features for the Cartup e-commerce platform and dashboards for Admin, Sellers, Logistics, and Accounting teams. I arrived there with the foundation I had started building in my first year and in that internship: keep learning, test your work, and do not be afraid to change your approach.",
+      },
+      {
+        type: "p",
+        text: "From a first-year programming class to my first internship was not a straight line, and that turned out to be fine. The through-line was never a perfect plan. It was curiosity, a willingness to keep showing up, and the luck of finding work I genuinely like doing. That is still what pushes me to build developer tools and learn new ways of engineering today.",
       },
     ],
   },

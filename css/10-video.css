@@ -50,7 +50,7 @@
   min-width: 0;
 }
 .vp-kicker {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -63,7 +63,7 @@
   letter-spacing: -0.025em;
 }
 .vp-role {
-  font-size: clamp(11px, 1.4vw, 13px);
+  font-size: clamp(12px, 1.4vw, 13px);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -140,7 +140,7 @@
 }
 .chapter-num {
   flex: none;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--accent);
