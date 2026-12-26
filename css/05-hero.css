@@ -70,6 +70,9 @@
   max-width: 60ch;
   margin-top: 18px;
 }
+.hero-intro strong {
+  font-weight: 600;
+}
 .proof {
   display: flex;
   flex-wrap: wrap;
@@ -124,14 +127,16 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   font-size: 12px;
-  color: var(--ink);
+  color: var(--muted);
   transition:
     background-color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 }
 .social-btn:hover {
   border-color: var(--line-strong);
   background: var(--surface);
+  color: var(--ink);
 }
 .social-btn svg {
   width: 15px;

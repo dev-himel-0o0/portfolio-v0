@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-Personal developer portfolio for Shahadat Himel, an AI-native full-stack software engineer based in Dhaka, Bangladesh (UTC+6). It presents his professional identity, selected projects, AI-assisted shipping workflow, background, video resume, experience and education, technical skills, writing, and contact details in one place.
+Personal developer portfolio for Shahadat Himel, a full-stack software engineer based in Dhaka, Bangladesh (UTC+6). It presents his professional identity, selected projects, experience and education, technical skills, writing, AI-assisted shipping workflow, background, video resume, and contact details in one place.
 
 Success means communicating professional identity clearly, showcasing projects, technical expertise, and experience, demonstrating the ability to build real-world software, and making it easy for visitors to explore the work and get in touch.
 
@@ -32,8 +32,8 @@ Full-stack software engineer who ships reliable web software and developer tools
 
 ## Capabilities and Constraints
 
-- **Sections and routes:** single home page with `#top`, `#work`, `#workflow`, `#about`, `#video`, `#experience`, `#skills`, `#writing`, and `#contact`; detail views for four projects and three essays; in-page 404.
-- **Interactive behavior:** light/dark theme toggle persisted in `localStorage` and honoring `prefers-color-scheme`; keyboard-accessible mobile menu; scrollspy; copy-email button with live status; reduced-motion support; page loader hidden without JavaScript; click-to-load video resume; seven-gate workflow ledger with tabs and pinned receipts; back-to-top progress ring.
+- **Sections and routes:** single home page ordered `#top`, `#work`, `#experience`, `#skills`, `#writing`, `#workflow`, `#about`, `#video`, `#contact`; detail views for four projects and three essays; in-page 404.
+- **Interactive behavior:** light/dark theme toggle persisted in `localStorage` and honoring `prefers-color-scheme`; keyboard-accessible mobile menu grouped into Proof, Process & background, and Connect; scrollspy; copy-email button with live status; reduced-motion support; page loader hidden without JavaScript; click-to-load video resume; seven-gate workflow ledger with tabs grouped into Plan/Build/Release phases and pinned receipts; back-to-top progress ring.
 - **Content model:** `PROFILE` and `VIDEO` in `js/data-site.js`; `PROJECTS` in `js/data-projects.js`; `POSTS` in `js/data-posts.js`; `LOOP` in `js/data-workflow.js`; static section copy in `index.html`; colors/spacing/type tokens in `css/01-tokens.css`; section styles in `css/02..18-*.css` in fixed cascade order; classic scripts loaded in order at the end of `<body>`.
 - **Technical constraints:** zero runtime dependencies; no ES modules; no third-party requests on load. YouTube loads only after an explicit click via `youtube-nocookie.com`, preserving `referrerpolicy` to avoid YouTube error 153.
 - **Content and asset constraints:** never edit `assets/Shahadat_Himel_Resume.pdf`; no fabricated metrics or placeholder content; every workflow receipt must link a real, pinned, publicly reachable file; do not hand-edit generated binaries (`assets/og-cover.png`, `assets/projects/*.webp`) — regenerate with `tools/render-assets.js` and ImageMagick.
@@ -42,7 +42,7 @@ Full-stack software engineer who ships reliable web software and developer tools
 
 ## Brand Commitments
 
-- **Name and role:** Shahadat Himel — AI-native full-stack software engineer; portfolio voice is plain-spoken, honest about unknowns, curious, and focused on dependable software over cleverness.
+- **Name and role:** Shahadat Himel — full-stack software engineer; portfolio voice is plain-spoken, honest about unknowns, curious, and focused on dependable software over cleverness.
 - **Monochrome visual direction:** white, black, and neutral grays only; no hues anywhere (checked by `tests/qa-monochrome.js`).
 - **Feel and craft:** editorial, minimal, sophisticated, and technically distinctive — strong typography, intentional whitespace, precise alignment, and clear visual hierarchy.
 - **Avoid:** generic AI-generated aesthetics, excessive cards, unnecessary gradients, and decorative animations.

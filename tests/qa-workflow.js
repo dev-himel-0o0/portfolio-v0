@@ -160,6 +160,7 @@ const POSTS = [
       text: norm(stage.textContent),
       rawBackticks: stage.textContent.includes('`'),
       activeId: document.activeElement && document.activeElement.id,
+      railOrder: Array.from(document.querySelectorAll('.loop-rail > .loop-phase, .loop-rail > .loop-tab')).map(el => el.classList.contains('loop-phase') ? 'phase:' + norm(el.textContent) : 'tab:' + el.getAttribute('data-loop')),
       panelText: norm(document.querySelector('.loop-panel').textContent)
     };
   }
@@ -175,6 +176,7 @@ const POSTS = [
     await page.goto(BASE, { waitUntil: 'networkidle' });
     const initial = await page.evaluate(ledgerState);
     check('workflow: seven tabs Frame..Maintain, roles, controls, roving tabindex', JSON.stringify(initial.tabLabels) === JSON.stringify(GATES.map(g => g.label)) && JSON.stringify(initial.tabNums) === JSON.stringify(GATES.map(g => g.num)) && initial.tabRoles.every(r => r === 'tab') && initial.tabControls.every(c => c === 'loop-stage') && JSON.stringify(initial.tabIndexes) === JSON.stringify([0, -1, -1, -1, -1, -1, -1]), initial);
+    check('workflow: seven gates grouped into Plan/Build/Release phases', JSON.stringify(initial.railOrder) === JSON.stringify(['phase:Plan', 'tab:frame', 'tab:context', 'phase:Build', 'tab:generate', 'tab:test', 'tab:review', 'phase:Release', 'tab:ship', 'tab:maintain']), initial.railOrder);
     check('workflow: initial state is Gate 01 Frame with linked tabpanel', initial.selectedIds.join(',') === 'loop-tab-frame' && initial.stageRole === 'tabpanel' && initial.stageLabelledBy === 'loop-tab-frame' && initial.stageKicker === 'Gate 01 / 07' && initial.stageTitle === 'Frame the build.' && !initial.rawBackticks && initial.dupIds.length === 0, initial);
     check('workflow: initial Frame content, quote, AI/owner moves, gate line', /PROJECT_CONTEXT\.md/.test(initial.receiptLabel) && /owner makes architecture and engineering decisions/i.test(initial.quote) && initial.moves.length === 2 && initial.moves[0].label === 'AI’s move' && !initial.moves[0].owner && initial.moves[1].label === 'My move' && initial.moves[1].owner && initial.gateLabel === 'Gate' && /written goal, hard limits/i.test(initial.gateText) && initial.quote.length > 80 && initial.pov.startsWith('Point of view'), initial);
     check('workflow: initial receipt link + next control + live status', initial.links.length === 1 && initial.links[0].href === GATES[0].links[0] && initial.links[0].target === '_blank' && /noopener/.test(initial.links[0].rel || '') && /on GitHub \(opens in a new tab\)/.test(initial.links[0].hint || '') && initial.nextLabel === 'Next gate' && initial.nextAria === 'Next gate: 02 Context' && initial.nextTarget === 'context' && initial.status === 'Gate 01 of 07: Frame. Frame the build.' && initial.statusRole === 'status' && initial.statusLive === 'polite', initial);
@@ -289,14 +291,14 @@ const POSTS = [
     await page.waitForTimeout(350);
     await page.screenshot({ path: '/tmp/opencode/test/review-workflow-desktop-review.png' });
 
-    // Open a project detail from home, then return via Workflow nav: ledger resets to Frame
+    // Open a project detail from home, then return to Workflow: ledger resets to Frame
     await page.locator('.project-card').first().scrollIntoViewIfNeeded();
     await settleScroll(page);
     await page.locator('.project-card').first().click();
     await page.waitForTimeout(300);
     const onDetail = await page.evaluate(() => ({ homeHidden: document.querySelector('#home-view').hidden, h1: document.querySelector('#detail-view h1').textContent }));
     check('workflow: project card opens detail', onDetail.homeHidden && onDetail.h1 === 'OpenCode Efficient Agent', onDetail);
-    await page.locator('.nav-desktop [data-nav="workflow"]').click();
+    await page.evaluate(() => { location.hash = '#workflow'; });
     await settleScroll(page);
     const reset = await stateWith(page, () => ({ hash: location.hash, homeHidden: document.querySelector('#home-view').hidden, workflowTop: Math.round(document.getElementById('workflow').getBoundingClientRect().top) }));
     check('workflow: returning from detail resets ledger to Frame and lands on #workflow', reset.hash === '#workflow' && !reset.homeHidden && reset.state.selectedData.join(',') === 'frame' && reset.state.stageTitle === GATES[0].title && reset.state.tabIndexes.join(',') === '0,-1,-1,-1,-1,-1,-1' && reset.state.status === 'Gate 01 of 07: Frame. Frame the build.' && Math.abs(reset.workflowTop - 64) <= 6, { hash: reset.hash, top: reset.workflowTop, selected: reset.state.selectedData, status: reset.state.status });
@@ -462,7 +464,7 @@ const POSTS = [
     await page.locator('#detail-view .btn').click();
     await settleScroll(page);
     const backHome = await page.evaluate(() => ({ homeHidden: document.querySelector('#home-view').hidden, detailHidden: document.querySelector('#detail-view').hidden, hash: location.hash, y: window.scrollY, title: document.title, focus: document.activeElement.id }));
-    check('404: Back home restores home, resets title', !backHome.homeHidden && backHome.detailHidden && backHome.hash === '#top' && backHome.y === 0 && backHome.title === 'Shahadat Himel — AI-Native Full-Stack Software Engineer' && backHome.focus === 'main', backHome);
+    check('404: Back home restores home, resets title', !backHome.homeHidden && backHome.detailHidden && backHome.hash === '#top' && backHome.y === 0 && backHome.title === 'Shahadat Himel — Full-Stack Software Engineer' && backHome.focus === 'main', backHome);
     check('router: no console errors on detail/essay/404 routes', errors.length === 0, errors);
     await context.close();
   }
@@ -484,17 +486,17 @@ const POSTS = [
     await page.goBack();
     await settleScroll(page);
     const restored = await page.evaluate(() => ({ hash: location.hash, home: !document.querySelector('#home-view').hidden, detailHidden: document.querySelector('#detail-view').hidden, y: window.scrollY, focus: document.activeElement.className, href: document.activeElement.getAttribute && document.activeElement.getAttribute('href'), title: document.title }));
-    check('flow: browser Back restores home scroll and focus', restored.home && restored.detailHidden && restored.hash === '' && Math.abs(restored.y - before) <= 2 && restored.focus.includes('project-card') && restored.href === '#/work/opencode-efficient-agent' && restored.title === 'Shahadat Himel — AI-Native Full-Stack Software Engineer', { before, restored });
+    check('flow: browser Back restores home scroll and focus', restored.home && restored.detailHidden && restored.hash === '' && Math.abs(restored.y - before) <= 2 && restored.focus.includes('project-card') && restored.href === '#/work/opencode-efficient-agent' && restored.title === 'Shahadat Himel — Full-Stack Software Engineer', { before, restored });
     // keyboard Enter on card
     await page.locator('.project-card').nth(1).focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(300);
     check('flow: keyboard Enter opens focused project card', await page.evaluate(() => location.hash === '#/work/crowdpass-api' && document.querySelector('#detail-view h1').textContent === 'CrowdPass API'));
     // cross-view section link from detail
-    await page.locator('.nav-desktop [data-nav="about"]').click();
+    await page.locator('.nav-desktop [data-nav="skills"]').click();
     await settleScroll(page);
-    const about = await page.evaluate(() => ({ home: !document.querySelector('#home-view').hidden, hash: location.hash, top: Math.round(document.getElementById('about').getBoundingClientRect().top), focus: document.activeElement.id, active: Array.from(document.querySelectorAll('[aria-current="location"]')).map(a => a.getAttribute('data-nav')) }));
-    check('flow: header section link from detail returns home + scrolls + focuses heading', about.home && about.hash === '#about' && Math.abs(about.top - 64) <= 6 && about.focus === 'about-title' && about.active.includes('about'), about);
+    const skills = await page.evaluate(() => ({ home: !document.querySelector('#home-view').hidden, hash: location.hash, top: Math.round(document.getElementById('skills').getBoundingClientRect().top), focus: document.activeElement.id, active: Array.from(document.querySelectorAll('[aria-current="location"]')).map(a => a.getAttribute('data-nav')) }));
+    check('flow: header section link from detail returns home + scrolls + focuses heading', skills.home && skills.hash === '#skills' && Math.abs(skills.top - 64) <= 6 && skills.focus === 'skills-title' && skills.active.includes('skills'), skills);
     // detail CTA to contact from another project
     await page.locator('.project-card').nth(0).click();
     await page.waitForTimeout(250);

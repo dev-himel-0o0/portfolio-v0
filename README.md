@@ -1,8 +1,8 @@
 # portfolio-v0
 
-Personal portfolio for **Shahadat Himel**, AI-Native Full-Stack Software
-Engineer — a monochrome, dependency-free static site: plain HTML, CSS, and
-vanilla JavaScript served as-is. No framework, no build step.
+Personal portfolio for **Shahadat Himel**, Full-Stack Software Engineer — a
+monochrome, dependency-free static site: plain HTML, CSS, and vanilla
+JavaScript served as-is. No framework, no build step.
 
 **Live:** https://dev-himel-0o0.github.io/portfolio-v0/
 

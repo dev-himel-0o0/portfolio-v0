@@ -798,7 +798,7 @@ async function settleScroll(page) {
     );
 
     // Detail -> home section link
-    await page.locator('.nav-desktop [data-nav="about"]').click();
+    await page.locator('.nav-desktop [data-nav="skills"]').click();
     await page.waitForFunction(
       () => {
         const home = document.getElementById("home-view");
@@ -825,7 +825,7 @@ async function settleScroll(page) {
       "transition detail->home: detail slides down to reveal home",
       enterHome.exiting &&
         enterHome.anim === "view-exit-down" &&
-        enterHome.hash === "#about" &&
+        enterHome.hash === "#skills" &&
         !enterHome.detailHidden &&
         enterHome.homeVisible &&
         enterHome.sw <= enterHome.iw,
@@ -849,7 +849,7 @@ async function settleScroll(page) {
         opacity: cs.opacity,
         transform: cs.transform,
         top: Math.round(
-          document.getElementById("about").getBoundingClientRect().top,
+          document.getElementById("skills").getBoundingClientRect().top,
         ),
         focus: document.activeElement.id,
         active: Array.from(
@@ -864,8 +864,8 @@ async function settleScroll(page) {
         settledHome.opacity === "1" &&
         settledHome.transform === "none" &&
         Math.abs(settledHome.top - 64) <= 6 &&
-        settledHome.focus === "about-title" &&
-        settledHome.active.includes("about"),
+        settledHome.focus === "skills-title" &&
+        settledHome.active.includes("skills"),
       settledHome,
     );
 
@@ -934,8 +934,7 @@ async function settleScroll(page) {
         Math.abs(back.y - beforeY) <= 2 &&
         back.focus.includes("project-card") &&
         back.href === "#/work/opencode-efficient-agent" &&
-        back.title ===
-          "Shahadat Himel — AI-Native Full-Stack Software Engineer",
+        back.title === "Shahadat Himel — Full-Stack Software Engineer",
       { beforeY, back },
     );
 
@@ -1012,8 +1011,7 @@ async function settleScroll(page) {
         backHome.hash === "#top" &&
         backHome.y === 0 &&
         backHome.focus === "main" &&
-        backHome.title ===
-          "Shahadat Himel — AI-Native Full-Stack Software Engineer",
+        backHome.title === "Shahadat Himel — Full-Stack Software Engineer",
       backHome,
     );
 

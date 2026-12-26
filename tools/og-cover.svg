@@ -20,7 +20,7 @@
 
     <!-- Name + role -->
     <text x="78" y="232" font-size="88" font-weight="700" letter-spacing="-4" fill="#000000">Shahadat Himel</text>
-    <text x="80" y="300" font-size="30" font-weight="500" fill="#000000">AI-Native Full-Stack Software Engineer</text>
+    <text x="80" y="300" font-size="30" font-weight="500" fill="#000000">Full-Stack Software Engineer</text>
     <text x="80" y="352" font-size="20" fill="#666666">Reliable web software, developer tools &amp; practical AI.</text>
 
     <!-- Proof strip -->

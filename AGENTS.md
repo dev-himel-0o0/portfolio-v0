@@ -9,8 +9,8 @@ Deployed by GitHub Pages from `main`: https://dev-himel-0o0.github.io/portfolio-
 
 - `index.html` — the one page. Contains: `<head>` meta + 18 stylesheet links + an
   inline theme script (FOUC guard — keep it inline) + JSON-LD; then header, home
-  sections (`#work`, `#workflow`, `#about`, `#video`, `#experience`, `#skills`,
-  `#writing`, `#contact`), footer, and `<script src>` tags at the end of `<body>`.
+  sections (`#work`, `#experience`, `#skills`, `#writing`, `#workflow`, `#about`,
+  `#video`, `#contact`), footer, and `<script src>` tags at the end of `<body>`.
 - `css/01..18-*.css` — one file per stylesheet section. **Numbers = cascade
   order; never reorder the links.** `01-tokens.css` holds every color/spacing
   variable; `17-responsive.css` holds the media queries; `18-reduced-motion.css`
@@ -80,4 +80,4 @@ node tests/qa-visual.js      # writes screenshots to /tmp/opencode/test/ — rev
 
 To re-check the live site after a deploy, copy a suite and change its `BASE`
 const to `https://dev-himel-0o0.github.io/portfolio-v0/` (and pin `ROOT` to
-this checkout). Expect 145 + 51 + 154 + 82 + 37 = 469 checks to pass.
+this checkout). Expect 145 + 53 + 155 + 82 + 37 = 472 checks to pass.

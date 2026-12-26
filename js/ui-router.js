@@ -301,7 +301,7 @@ function initRouter() {
     detailView.innerHTML =
       '<article class="detail post">' +
       '<div class="detail-wrap">' +
-      '<div class="detail-top"><a class="back-link" href="#writing">← All writing</a><span>07 / Writing</span></div>' +
+      '<div class="detail-top"><a class="back-link" href="#writing">← All writing</a><span>04 / Writing</span></div>' +
       '<header class="detail-head post-head">' +
       '<p class="post-meta">' +
       meta +

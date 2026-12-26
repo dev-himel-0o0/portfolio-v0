@@ -41,6 +41,20 @@
     border-bottom: 1px solid var(--line);
     scrollbar-width: thin;
   }
+  .loop-phase {
+    flex: none;
+    align-self: center;
+    padding: 0 4px 0 6px;
+    border-top: 0;
+    white-space: nowrap;
+  }
+  .loop-phase:not(:first-child) {
+    margin-top: 0;
+    margin-left: 4px;
+    padding-left: 10px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
   .loop-tab {
     flex: none;
     width: auto;
