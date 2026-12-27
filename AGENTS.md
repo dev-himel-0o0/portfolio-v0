@@ -46,6 +46,11 @@ Deployed by GitHub Pages from `main`: https://dev-himel-0o0.github.io/portfolio-
 
 ## Hard rules
 
+- **Never commit or push without explicit permission.** Do not run `git commit`,
+  `git push`, or any command that rewrites or publishes history unless the user
+  explicitly asks for that command in the current request. Being asked to
+  implement changes, finishing code, or passing tests is never permission to
+  commit or push. Leave all changes uncommitted for review.
 - **Monochrome only** — neutral grays, black, white. No hues anywhere;
   `tests/qa-monochrome.js` checks computed styles and image pixels.
 - Light-first theming: keep `#ffffff` light `theme-color` meta, the dark toggle,
