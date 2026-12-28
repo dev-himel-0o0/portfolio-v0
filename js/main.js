@@ -11,6 +11,7 @@
   initHeaderScroll();
   initBackToTop();
   initRipples();
+  initHeroPhoto();
   initScrollSpy();
   initCopyEmail();
   initLoop();

@@ -335,3 +335,262 @@ function initRipples() {
     reverseRipple(host, null, null);
   });
 }
+
+/* ---------- Hero portrait hover transform (optical iris + depth) ---------- */
+function initHeroPhoto() {
+  var frame = $(".hero-media");
+  if (!frame) return;
+  var base = frame.querySelector(".hero-photo");
+  var altWrap = frame.querySelector(".hero-photo-alt-wrap");
+  var alt = frame.querySelector(".hero-photo-alt");
+  if (!base || !altWrap || !alt) return;
+
+  var active = false;
+  var lastPointerType = "";
+  var origin = { x: 50, y: 50 };
+  var swapControls = [];
+  var tiltControls = null;
+  var settleId = 0;
+
+  var IN_DURATION = 0.72;
+  var OUT_DURATION = 0.52;
+  var BASE_IN_DURATION = 0.56;
+  var BASE_OUT_DURATION = 0.52;
+  var MAX_TILT = 3.5;
+  var MAX_SHIFT = 5;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function pointerOrigin(event) {
+    var rect = frame.getBoundingClientRect();
+    if (!rect.width || !rect.height || event.clientX == null) {
+      return { x: 50, y: 50 };
+    }
+    return {
+      x: Math.round(clamp(((event.clientX - rect.left) / rect.width) * 100, 15, 85)),
+      y: Math.round(clamp(((event.clientY - rect.top) / rect.height) * 100, 15, 85)),
+    };
+  }
+
+  function stopList(list) {
+    list.forEach(function (controls) {
+      if (controls && controls.stop) {
+        try {
+          controls.stop();
+        } catch (error) {}
+      }
+    });
+    list.length = 0;
+  }
+
+  function stopTilt() {
+    if (tiltControls && tiltControls.stop) {
+      try {
+        tiltControls.stop();
+      } catch (error) {}
+    }
+    tiltControls = null;
+  }
+
+  function clearInline(el) {
+    motionClear(el);
+    el.style.clipPath = "";
+    el.style.filter = "";
+  }
+
+  function clearInlineSoon(el) {
+    clearInline(el);
+    window.requestAnimationFrame(function () {
+      if (active) return;
+      clearInline(el);
+    });
+  }
+
+  function applyInstant(next) {
+    active = next;
+    frame.classList.toggle("is-swapped", next);
+    stopList(swapControls);
+    stopTilt();
+    clearInline(base);
+    clearInline(altWrap);
+    clearInline(alt);
+  }
+
+  function currentRotate(el) {
+    var t = window.getComputedStyle(el).transform;
+    var m = t && t.match(/^matrix\(([^)]+)\)$/);
+    if (!m) return 0;
+    var parts = m[1].split(",");
+    var deg =
+      (Math.atan2(parseFloat(parts[1]), parseFloat(parts[0])) * 180) / Math.PI;
+    return Number(deg.toFixed(2));
+  }
+
+  function showCollage(nextOrigin) {
+    if (active) return;
+    if (!motionAvailable() || prefersReduced()) {
+      applyInstant(true);
+      return;
+    }
+
+    var token = ++settleId;
+    var wasHidden =
+      parseFloat(window.getComputedStyle(altWrap).opacity || "0") <= 0.02;
+    var baseRotFrom = wasHidden ? 0 : currentRotate(base);
+    var altRotFrom = wasHidden ? -2 : currentRotate(altWrap);
+    active = true;
+    origin = nextOrigin || origin;
+    frame.classList.add("is-swapped");
+    stopList(swapControls);
+
+    var openClip = "circle(145% at " + origin.x + "% " + origin.y + "%)";
+    var baseControls = motionAnimate(
+      base,
+      {
+        opacity: wasHidden ? [1, 0] : 0,
+        scale: wasHidden ? [1, 0.92] : 0.92,
+        y: wasHidden ? [0, -10] : -10,
+        rotate: [baseRotFrom, 1.2],
+        filter: wasHidden ? ["blur(0px)", "blur(6px)"] : "blur(6px)",
+      },
+      { duration: BASE_IN_DURATION, ease: MOTION_VIEW_EASE },
+    );
+    var altControls = motionAnimate(
+      altWrap,
+      {
+        opacity: wasHidden ? [0, 1] : 1,
+        scale: wasHidden ? [1.03, 1] : 1,
+        y: wasHidden ? [10, 0] : 0,
+        rotate: [altRotFrom, 0],
+        filter: wasHidden ? ["blur(6px)", "blur(0px)"] : "blur(0px)",
+        clipPath: wasHidden
+          ? ["circle(0% at " + origin.x + "% " + origin.y + "%)", openClip]
+          : openClip,
+      },
+      { duration: IN_DURATION, ease: MOTION_VIEW_EASE },
+    );
+    if (baseControls) swapControls.push(baseControls);
+    if (altControls) swapControls.push(altControls);
+
+    if (altControls && altControls.finished) {
+      altControls.finished.then(
+        function () {
+          if (token !== settleId || !active) return;
+          altWrap.style.clipPath = "circle(145% at 50% 50%)";
+          altWrap.style.filter = "none";
+        },
+        function () {},
+      );
+    }
+  }
+
+  function showPortrait(exitOrigin) {
+    if (!active) return;
+    if (!motionAvailable() || prefersReduced()) {
+      applyInstant(false);
+      return;
+    }
+
+    var token = ++settleId;
+    var baseRotFrom = currentRotate(base);
+    var altRotFrom = currentRotate(altWrap);
+    active = false;
+    origin = exitOrigin || origin;
+    frame.classList.remove("is-swapped");
+    stopList(swapControls);
+    stopTilt();
+
+    var closeClip = "circle(0% at " + origin.x + "% " + origin.y + "%)";
+    var baseControls = motionAnimate(
+      base,
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        rotate: [baseRotFrom, 0],
+        filter: "blur(0px)",
+      },
+      { duration: BASE_OUT_DURATION, ease: MOTION_VIEW_EASE },
+    );
+    var altControls = motionAnimate(
+      altWrap,
+      {
+        opacity: 0,
+        scale: 1.03,
+        y: 10,
+        rotate: [altRotFrom, -2],
+        filter: "blur(6px)",
+        clipPath: closeClip,
+      },
+      { duration: OUT_DURATION, ease: MOTION_VIEW_EASE },
+    );
+    var resetTilt = motionAnimate(
+      alt,
+      { x: 0, y: 0, rotateX: 0, rotateY: 0 },
+      { duration: OUT_DURATION, ease: MOTION_VIEW_EASE },
+    );
+    if (baseControls) swapControls.push(baseControls);
+    if (altControls) swapControls.push(altControls);
+    if (resetTilt) tiltControls = resetTilt;
+
+    if (altControls && altControls.finished) {
+      altControls.finished.then(
+        function () {
+          if (token !== settleId || active) return;
+          clearInlineSoon(base);
+          clearInlineSoon(altWrap);
+          clearInlineSoon(alt);
+        },
+        function () {},
+      );
+    }
+  }
+
+  function nudgeTilt(event) {
+    if (!active || !motionAvailable() || prefersReduced()) return;
+    var rect = frame.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var nx = clamp((event.clientX - rect.left) / rect.width, 0, 1) * 2 - 1;
+    var ny = clamp((event.clientY - rect.top) / rect.height, 0, 1) * 2 - 1;
+    stopTilt();
+    tiltControls = motionAnimate(
+      alt,
+      {
+        x: Number((nx * MAX_SHIFT).toFixed(2)),
+        y: Number((ny * MAX_SHIFT).toFixed(2)),
+        rotateY: Number((nx * MAX_TILT).toFixed(2)),
+        rotateX: Number((-ny * MAX_TILT).toFixed(2)),
+      },
+      { duration: 0.28, ease: MOTION_VIEW_EASE },
+    );
+  }
+
+  frame.addEventListener("pointerenter", function (event) {
+    lastPointerType = event.pointerType || "";
+    if (event.pointerType === "touch") return;
+    showCollage(pointerOrigin(event));
+  });
+
+  frame.addEventListener("pointermove", function (event) {
+    if (event.pointerType === "touch") return;
+    if (!active) return;
+    nudgeTilt(event);
+  });
+
+  frame.addEventListener("pointerleave", function (event) {
+    if (event.pointerType === "touch") return;
+    showPortrait(pointerOrigin(event));
+  });
+
+  frame.addEventListener("pointerdown", function (event) {
+    lastPointerType = event.pointerType || "";
+  });
+
+  frame.addEventListener("click", function (event) {
+    if (lastPointerType !== "touch") return;
+    if (active) showPortrait(pointerOrigin(event));
+    else showCollage(pointerOrigin(event));
+  });
+}

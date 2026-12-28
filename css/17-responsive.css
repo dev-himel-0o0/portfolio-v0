@@ -123,9 +123,11 @@
     display: block;
     text-align: left;
   }
-  .hero-photo {
+  .hero-media {
     order: -1;
     aspect-ratio: 4 / 3;
+  }
+  .hero-photo {
     object-position: 50% 0%;
   }
   .hero h1 {
@@ -177,9 +179,11 @@
   .hero {
     padding-top: 22px;
   }
-  .hero-photo {
+  .hero-media {
     order: -1;
     aspect-ratio: 1 / 1;
+  }
+  .hero-photo {
     object-position: 50% 50%;
   }
   .hero h1 {

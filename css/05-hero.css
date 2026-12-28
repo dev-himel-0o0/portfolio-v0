@@ -15,13 +15,47 @@
   justify-content: center;
   text-align: left;
 }
-.hero-photo {
+.hero-media {
+  position: relative;
   width: 100%;
-  height: auto;
   aspect-ratio: 1 / 1;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  perspective: 900px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  border-radius: var(--radius-xl);
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.hero-photo-alt-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: circle(0% at 50% 50%);
+  transform: translateY(10px) scale(1.03) rotate(-2deg);
+  filter: blur(6px);
+}
+.hero-photo-alt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .hero-loc {
   display: inline-flex;

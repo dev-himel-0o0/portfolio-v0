@@ -26,4 +26,13 @@
     transform: none !important;
     width: 100%;
   }
+  .hero-media.is-swapped .hero-photo {
+    opacity: 0;
+  }
+  .hero-media.is-swapped .hero-photo-alt-wrap {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
 }
