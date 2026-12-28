@@ -18,6 +18,10 @@
     opacity: 1;
     transform: none;
   }
+  .page-loader-reveal {
+    opacity: 1;
+    transform: none;
+  }
   .page-loader-bar {
     transform: none !important;
     width: 100%;

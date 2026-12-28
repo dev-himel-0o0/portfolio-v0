@@ -10,19 +10,64 @@ function initLoader() {
   var started =
     window.performance && performance.now ? performance.now() : Date.now();
   var finished = false;
-  var barLoop = null;
+  var reduced = prefersReduced();
+  var animated = motionAvailable() && !reduced;
   var bar = loader.querySelector(".page-loader-bar");
+  var count = loader.querySelector(".page-loader-count");
+  var inner = loader.querySelector(".page-loader-inner");
+  var reveals = $$(".page-loader-reveal", loader);
+  var chrome = $$(".page-loader-chrome", loader);
+  var progress = 0;
+  var progressControls = null;
+  var entrance = [];
+  var minDisplay = 620;
+  var progressRest = 0.92;
+  var exitFade = 0.44;
+
   function now() {
     return window.performance && performance.now
       ? performance.now()
       : Date.now();
   }
 
-  if (bar && motionAvailable() && !prefersReduced()) {
-    barLoop = motionAnimate(
-      bar,
-      { x: ["-110%", "270%"] },
-      { duration: 1.05, ease: MOTION_BAR_EASE, repeat: Infinity },
+  function renderProgress(value) {
+    progress = Math.max(0, Math.min(1, value));
+    if (bar) bar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+    if (count) {
+      var pct = Math.round(progress * 100);
+      count.textContent = pct < 10 ? "0" + pct : String(pct);
+    }
+  }
+
+  function stopEntrance() {
+    entrance.forEach(function (controls) {
+      if (controls && controls.stop) {
+        try {
+          controls.stop();
+        } catch (error) {}
+      }
+    });
+    entrance = [];
+  }
+
+  loader.classList.add("is-ready");
+  renderProgress(animated ? 0.04 : 1);
+
+  if (animated) {
+    reveals.forEach(function (el, index) {
+      var controls = motionRun(
+        el,
+        { opacity: [0, 1], y: [12, 0] },
+        { duration: 0.44, delay: 0.03 * index, ease: MOTION_EASE },
+      );
+      if (controls) entrance.push(controls);
+    });
+    progressControls = motionTween(
+      0.04,
+      progressRest,
+      0.92,
+      MOTION_BAR_EASE,
+      renderProgress,
     );
   }
 
@@ -34,36 +79,73 @@ function initLoader() {
       window.dispatchEvent(new Event("portfolio:loader-done"));
     } catch (error) {}
   }
+
+  function startLeaving() {
+    loader.classList.add("is-leaving");
+    if (!animated) {
+      done();
+      return;
+    }
+    stopEntrance();
+    if (progressControls && progressControls.stop) {
+      progressControls.stop();
+      progressControls = null;
+    }
+    var complete = null;
+    if (progress < 1) {
+      complete = motionTween(progress, 1, 0.22, MOTION_EASE, renderProgress);
+    }
+    if (inner) {
+      motionAnimate(
+        inner,
+        { opacity: [1, 0], y: [0, -14] },
+        { duration: 0.34, ease: MOTION_EASE },
+      );
+    }
+    chrome.forEach(function (el) {
+      motionAnimate(
+        el,
+        { opacity: [1, 0] },
+        { duration: 0.28, ease: MOTION_EASE },
+      );
+    });
+    var fade = motionAnimate(
+      loader,
+      { opacity: [1, 0] },
+      { duration: exitFade, ease: MOTION_EASE },
+    );
+    if (!fade || !fade.finished) {
+      if (complete && complete.stop) complete.stop();
+      done();
+      return;
+    }
+    var settled = false;
+    function finish() {
+      if (settled) return;
+      settled = true;
+      if (complete && complete.stop) {
+        try {
+          complete.stop();
+        } catch (error) {}
+      }
+      motionClear(loader);
+      if (inner) motionClear(inner);
+      if (bar) motionClear(bar);
+      chrome.forEach(function (el) {
+        motionClear(el);
+      });
+      done();
+    }
+    fade.finished.then(finish, finish);
+    window.setTimeout(finish, 900);
+  }
+
   function hide() {
     if (finished) return;
     finished = true;
     window.clearTimeout(maxTimer);
-    if (barLoop && barLoop.stop) {
-      barLoop.stop();
-      motionClear(bar);
-    }
-    var wait = Math.max(0, (prefersReduced() ? 0 : 320) - (now() - started));
-    window.setTimeout(function () {
-      loader.classList.add("is-leaving");
-      if (prefersReduced() || !motionAvailable()) {
-        done();
-        return;
-      }
-      var fade = motionAnimate(loader, { opacity: [1, 0] }, { duration: 0.28 });
-      if (!fade || !fade.finished) {
-        done();
-        return;
-      }
-      var settled = false;
-      function finish() {
-        if (settled) return;
-        settled = true;
-        motionClear(loader);
-        done();
-      }
-      fade.finished.then(finish, finish);
-      window.setTimeout(finish, 600);
-    }, wait);
+    var wait = Math.max(0, (reduced ? 0 : minDisplay) - (now() - started));
+    window.setTimeout(startLeaving, wait);
   }
 
   var maxTimer = window.setTimeout(hide, 1800);

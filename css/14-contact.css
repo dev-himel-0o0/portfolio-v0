@@ -89,4 +89,5 @@
 }
 .contact-value a {
   display: inline-block;
+  vertical-align: top;
 }

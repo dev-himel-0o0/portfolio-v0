@@ -97,6 +97,16 @@ function motionNumber(from, to, duration, onUpdate) {
   });
 }
 
+/* Animates a single number on a chosen curve (loader progress, counters). */
+function motionTween(from, to, duration, ease, onUpdate) {
+  if (!motionAvailable()) return null;
+  return Motion.animate(from, to, {
+    duration: duration,
+    ease: ease || MOTION_EASE,
+    onUpdate: onUpdate,
+  });
+}
+
 /* Fires once when the element scrolls into view (reveal trigger). */
 function motionInView(el, amount, onEnter) {
   if (!motionAvailable() || !el) return false;
