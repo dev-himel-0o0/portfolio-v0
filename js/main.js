@@ -15,6 +15,7 @@
   initCopyEmail();
   initLoop();
   initVideo();
+  initSkills();
   initRouter();
   initSmoothAnchors();
 })();

@@ -271,7 +271,8 @@
   .social-btn {
     min-height: 44px;
   }
-  .loop-tab {
+  .loop-tab,
+  .skill-option {
     min-height: 44px;
   }
 }

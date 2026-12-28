@@ -20,14 +20,15 @@ wait ~1 min, then re-check the live URL).
 - `js/` — classic scripts sharing globals, loaded in order at the end of `<body>`:
   `vendor/motion.js` (window.Motion, generated) → `utils.js` → `ui-motion.js`
   (Motion manager + ripple feedback) → `data-site.js` (PROFILE, VIDEO) →
-  `data-projects.js` (PROJECTS) → `data-posts.js` (POSTS) → `data-workflow.js`
-  (LOOP) → `ui-core.js` → `ui-workflow.js` → `ui-video.js` → `ui-router.js` →
-  `main.js` (init calls). **No ES modules** — the site must keep working when
+  `data-projects.js` (PROJECTS) → `data-skills.js` (skill/project evidence) →
+  `data-posts.js` (POSTS) → `data-workflow.js` (LOOP) → `ui-core.js` →
+  `ui-workflow.js` → `ui-video.js` → `ui-skills.js` → `ui-router.js` → `main.js`
+  (init calls). **No ES modules** — the site must keep working when
   opened over `file://`. Never hand-edit `js/vendor/motion.js`; rebuild it from
   `tools/motion-entry.js` with `npm run vendor:build`.
 - `assets/` — `portrait.webp` (hero + MP4 poster + OG source), `og-cover.png`,
   `favicon.svg`, `Shahadat_Himel_Resume.pdf`, `fonts/`, `projects/` covers
-  (webp used by the site + svg sources).
+  (webp used by the site + svg sources), and `skills/` local technology logos.
 - `tests/` — Playwright QA suites (see below). `tools/` — OG/cover render script
   (`node tools/render-assets.js`) + `og-cover.svg`/`og-portrait.png` sources,
   plus `motion-entry.js` (the tree-shaken Motion bundle entry).
@@ -43,6 +44,8 @@ wait ~1 min, then re-check the live URL).
 | Contact email / GitHub URL      | `js/data-site.js` (`PROFILE`)             |
 | Video resume source             | `js/data-site.js` (`VIDEO`)               |
 | Add/edit a project              | `js/data-projects.js`                     |
+| Skills and project evidence     | `js/data-skills.js` + `index.html`        |
+| Skill explorer interaction      | `js/ui-skills.js`                         |
 | Add/edit an essay              | `js/data-posts.js`                        |
 | Workflow ledger gates/receipts  | `js/data-workflow.js`                     |
 | Colors, spacing, type           | `css/01-tokens.css`                       |
@@ -113,4 +116,4 @@ node tests/qa-visual.js      # writes screenshots to /tmp/opencode/test/ — rev
 
 To re-check the live site after a deploy, copy a suite and change its `BASE`
 const to `https://dev-himel-0o0.github.io/portfolio-v0/` (and pin `ROOT` to
-this checkout). Expect 147 + 56 + 155 + 82 + 96 = 536 checks to pass.
+this checkout). Expect 147 + 58 + 155 + 82 + 96 = 538 checks to pass.
