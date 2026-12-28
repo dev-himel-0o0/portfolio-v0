@@ -15,12 +15,9 @@
   background: var(--card);
   transition:
     background-color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    transform 0.3s var(--ease);
+    border-color 0.2s var(--ease);
 }
-.post-row:hover,
 .post-row:focus-visible {
-  transform: translateY(-2px);
   border-color: var(--line-strong);
   background: var(--surface);
 }
@@ -49,14 +46,11 @@
   border-radius: var(--radius-pill);
   color: var(--muted);
   transition:
-    transform 0.25s var(--ease),
     color 0.2s var(--ease),
     border-color 0.2s var(--ease),
     background-color 0.2s var(--ease);
 }
-.post-row:hover .post-row-arrow,
 .post-row:focus-visible .post-row-arrow {
-  transform: translate(2px, -2px);
   border-color: var(--line-strong);
   background: var(--card);
   color: var(--ink);
@@ -67,15 +61,6 @@
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s var(--ease);
-}
-.post-row:hover .post-title,
-.post-row:focus-visible .post-title {
-  text-decoration-color: var(--ink);
 }
 .post-excerpt {
   max-width: 52ch;

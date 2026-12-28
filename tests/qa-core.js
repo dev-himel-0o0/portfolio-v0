@@ -41,7 +41,7 @@ async function revealAll(page) {
       await sleep(70);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
-    await sleep(120);
+    await sleep(1600);
   });
 }
 
@@ -173,7 +173,7 @@ async function settleScroll(page) {
     const menu = page.locator('#mobile-menu');
     check('menu: hidden initially', !(await menu.isVisible()) && (await btn.getAttribute('aria-expanded')) === 'false');
     await btn.click();
-    await page.waitForTimeout(220);
+    await page.waitForTimeout(450);
     check('menu: opens + aria-expanded', (await menu.isVisible()) && (await btn.getAttribute('aria-expanded')) === 'true' && (await btn.getAttribute('aria-label')) === 'Close menu');
     const menuMetrics = await page.evaluate(() => {
       const panel = document.querySelector('#mobile-menu'); const r = panel.getBoundingClientRect();
@@ -188,21 +188,28 @@ async function settleScroll(page) {
     check('menu: link closes menu and scrolls to section', afterNav.hash === '#workflow' && afterNav.expanded === 'false' && !afterNav.visible && Math.abs(afterNav.workflowTop - 64) <= 6 && afterNav.active.includes('workflow'), afterNav);
     // Escape closes + returns focus
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await btn.click(); await page.waitForTimeout(100);
+    await btn.click(); await page.waitForTimeout(420);
     await page.keyboard.press('Escape');
-    const esc = await page.evaluate(() => ({ expanded: document.querySelector('.menu-btn').getAttribute('aria-expanded'), focus: document.activeElement.className, visible: getComputedStyle(document.querySelector('#mobile-menu')).display !== 'none' }));
-    check('menu: Escape closes and returns focus', esc.expanded === 'false' && !esc.visible && esc.focus.includes('menu-btn'), esc);
+    const escClosing = await page.evaluate(() => { const m = document.querySelector('#mobile-menu'); const cs = getComputedStyle(m); return { expanded: document.querySelector('.menu-btn').getAttribute('aria-expanded'), focus: document.activeElement.className, closing: m.classList.contains('is-closing'), visible: cs.display !== 'none', pointer: cs.pointerEvents }; });
+    check('menu: Escape starts slide-up close, disables interaction, returns focus', escClosing.expanded === 'false' && escClosing.closing && escClosing.visible && escClosing.pointer === 'none' && escClosing.focus.includes('menu-btn'), escClosing);
+    await page.waitForTimeout(340);
+    const esc = await page.evaluate(() => ({ expanded: document.querySelector('.menu-btn').getAttribute('aria-expanded'), focus: document.activeElement.className, visible: getComputedStyle(document.querySelector('#mobile-menu')).display !== 'none', closing: document.querySelector('#mobile-menu').classList.contains('is-closing') }));
+    check('menu: Escape settles closed and returns focus', esc.expanded === 'false' && !esc.closing && !esc.visible && esc.focus.includes('menu-btn'), esc);
     // outside click closes
-    await btn.click(); await page.waitForTimeout(100);
+    await btn.click(); await page.waitForTimeout(420);
     await page.mouse.click(12, 700);
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(50);
+    const outsideClosing = await page.evaluate(() => ({ expanded: document.querySelector('.menu-btn').getAttribute('aria-expanded'), closing: document.querySelector('#mobile-menu').classList.contains('is-closing'), visible: getComputedStyle(document.querySelector('#mobile-menu')).display !== 'none' }));
+    check('menu: outside click starts slide-up close', outsideClosing.expanded === 'false' && outsideClosing.closing && outsideClosing.visible, outsideClosing);
+    await page.waitForTimeout(320);
     check('menu: outside click closes', (await btn.getAttribute('aria-expanded')) === 'false' && !(await menu.isVisible()));
     // no-scroll-lock: body scroll still moves while open
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await btn.click(); await page.waitForTimeout(80);
+    await btn.click(); await page.waitForTimeout(420);
     await page.mouse.wheel(0, 300); await page.waitForTimeout(200);
     check('menu: page can still scroll while open', await page.evaluate(() => window.scrollY > 0));
     await page.keyboard.press('Escape');
+    await page.waitForTimeout(340);
     check('menu: no errors', errors.length === 0, errors);
     await context.close();
   }

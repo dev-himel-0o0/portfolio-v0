@@ -21,15 +21,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-bottom: 1px solid transparent;
   color: var(--muted);
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.back-link:hover {
-  color: var(--ink);
-  border-color: var(--accent);
 }
 .detail-head {
   max-width: 780px;
@@ -144,29 +136,11 @@
   color: var(--muted);
 }
 .detail-nav a {
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
   color: var(--ink);
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.detail-nav a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 .detail-cta {
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--line-strong);
   font-size: 12.5px;
   color: var(--ink);
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.detail-cta:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 
 /* Essays */
@@ -267,57 +241,16 @@
   margin-top: 22px;
 }
 
-/* Detail view rises from the bottom; on Back it slides down to reveal home. */
-#detail-view.is-entering {
-  animation: view-enter 0.52s var(--ease) both;
-}
-#detail-view.is-exiting-back {
-  animation: view-exit-down 0.52s var(--ease) both;
-}
-@keyframes view-enter {
-  from {
-    opacity: 0.98;
-    transform: translateY(100vh);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes view-exit-down {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-  to {
-    opacity: 0.98;
-    transform: translateY(100%);
-  }
-}
+/* Detail view transitions and section reveals are animated by Motion
+   (js/ui-motion.js + js/vendor/motion.js); these classes are state markers. */
 
-/* Reveal (only when JS is active): a clear but restrained fade + lift */
+/* Reveal (only when JS is active): a gentle upward slide — Motion animates
+   from this lifted resting state; .is-revealed is the end state. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.58s var(--ease) var(--reveal-delay, 0ms),
-    transform 0.58s var(--ease) var(--reveal-delay, 0ms);
+  transform: translateY(28px);
 }
 .js [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
-}
-.js .project-card[data-reveal] {
-  transition:
-    opacity 0.58s var(--ease) var(--reveal-delay, 0ms),
-    transform 0.3s var(--ease) var(--reveal-delay, 0ms),
-    background-color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.js .post-row[data-reveal] {
-  transition:
-    opacity 0.58s var(--ease) var(--reveal-delay, 0ms),
-    transform 0.3s var(--ease) var(--reveal-delay, 0ms),
-    background-color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
 }

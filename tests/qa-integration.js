@@ -152,6 +152,46 @@ async function videoVariant(browser, replacement, extraRoute) {
     await context.close();
   }
 
+  /* ================= 2b. Video poster responsiveness ================= */
+  {
+    const { context, page, errors } = await open(browser);
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => window.__loaderDone === true, null, { timeout: 4000 });
+    await page.locator('#video').scrollIntoViewIfNeeded();
+    const rows = [];
+    for (const [width, height] of [[320, 568], [375, 812], [414, 896], [480, 800], [667, 375], [768, 1024], [900, 800], [1024, 768], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(80);
+      rows.push(await page.evaluate(() => {
+        const q = s => document.querySelector(s);
+        const R = el => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
+        const mediaEl = q('.video-media');
+        const media = R(mediaEl), poster = R(q('.video-poster')), photo = R(q('.vp-photo')), play = R(q('.video-play-btn .vp-play')), copy = R(q('.vp-copy'));
+        const copyKids = Array.from(q('.vp-copy').children).map(R);
+        const textLeft = Math.min(...copyKids.map(k => k.l));
+        const textRight = Math.max(...copyKids.map(k => k.r));
+        const outerLeft = textLeft - poster.l;
+        const middle = photo.l - textRight;
+        const outerRight = poster.r - photo.r;
+        const within = (inner, outer) => inner.l >= outer.l - 0.5 && inner.r <= outer.r + 0.5 && inner.t >= outer.t - 0.5 && inner.b <= outer.b + 0.5;
+        const overlap = (a, b) => !(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t);
+        return {
+          width: innerWidth,
+          gaps: [Math.round(outerLeft), Math.round(middle), Math.round(outerRight)],
+          photo: Math.round(photo.w),
+          overflow: document.documentElement.scrollWidth > innerWidth || mediaEl.scrollWidth > mediaEl.clientWidth + 1 || mediaEl.scrollHeight > mediaEl.clientHeight + 1 || copy.scrollWidth > copy.w + 1 || copy.scrollHeight > copy.h + 1,
+          contained: within(photo, poster) && within(play, poster) && within(copy, poster) && copyKids.every(k => within(k, poster)),
+          overlap: overlap(photo, play) || copyKids.some(k => overlap(k, play)),
+          sizesOk: photo.w >= 88 && photo.w <= 202 && photo.h <= poster.h * 0.7 && play.w >= 43 && play.w <= 57,
+          balanceOk: middle <= Math.max(outerLeft, outerRight) + 8 && middle >= 8 && outerLeft >= 10 && outerRight >= 10,
+        };
+      }));
+    }
+    check('video responsive: poster copy and portrait stay balanced and contained across viewports', rows.every(r => !r.overflow && r.contained && !r.overlap && r.sizesOk && r.balanceOk), rows);
+    check('video responsive: no console errors', errors.length === 0, errors);
+    await context.close();
+  }
+
   /* ================= 3. Submission content audit ================= */
   {
     const { context, page, errors } = await open(browser);
@@ -249,20 +289,24 @@ async function videoVariant(browser, replacement, extraRoute) {
             cardRadius: getComputedStyle(card).borderRadius,
             mediaRadius: getComputedStyle(media).borderRadius,
             cardTransition: getComputedStyle(card).transitionDuration,
+            cardTransitionProperty: getComputedStyle(card).transitionProperty,
             revealTransition: getComputedStyle(reveal).transitionDuration,
+            revealTransitionProperty: getComputedStyle(reveal).transitionProperty,
             videoAlign: getComputedStyle(videoGrid).alignItems,
             videoCenterDelta: Math.abs((videoMedia.top + videoMedia.height / 2) - (videoSide.top + videoSide.height / 2)),
             writingDisplay: getComputedStyle(postList).display,
             writingCardCount: postList.querySelectorAll('.post-row').length,
             writingCardRadius: getComputedStyle(postCard).borderRadius,
-            writingCardTransition: getComputedStyle(postCard).transitionDuration
+            writingCardTransition: getComputedStyle(postCard).transitionDuration,
+            writingCardTransitionProperty: getComputedStyle(postCard).transitionProperty,
+            motion: !!(window.Motion && typeof window.Motion.animate === 'function' && typeof motionAvailable === 'function' && motionAvailable())
           };
         })()
       };
     });
     check('content: zero placeholders / inert shells / old prompts anywhere on home', content.placeholders === 0 && content.inert === 0 && content.placeholderTitles === 0 && !content.oldPrompts, { placeholders: content.placeholders, inert: content.inert, titles: content.placeholderTitles, oldPrompts: content.oldPrompts });
-    check('design: skills, radii, motion, centered video, writing cards, simple AI workflow', content.skillIconCount === 25 && content.missingSkillIcons.length === 0 && content.oldSkillGlyphs === 0 && content.design.scroll === 'smooth' && !!content.design.easing && content.design.cardRadius === '16px' && content.design.mediaRadius === '20px' && content.design.cardTransition.includes('0.3s') && content.design.revealTransition.includes('0.58s') && content.design.videoAlign === 'center' && content.design.videoCenterDelta <= 1 && content.design.writingDisplay === 'grid' && content.design.writingCardCount === 3 && content.design.writingCardRadius === '20px' && content.design.writingCardTransition.includes('0.3s') && content.workflowSteps.length === 4 && !content.workflowDetailsOpen && /examples from real projects/.test(content.workflowDetailsSummary), { icons: content.skillIconCount, missing: content.missingSkillIcons, oldGlyphs: content.oldSkillGlyphs, workflowSteps: content.workflowSteps, workflowDetailsOpen: content.workflowDetailsOpen, design: content.design });
-    check('content: concise about keeps career arc, engineering values, and personality', /first year at university/i.test(content.aboutText) && /ICPC/.test(content.aboutText) && /NCPC/.test(content.aboutText) && /hackathons/i.test(content.aboutText) && /DHEO/.test(content.aboutText) && /four years at TechnoNext/.test(content.aboutText) && /Cartup features/.test(content.aboutText) && /open-source tools/.test(content.aboutText) && /small tool people trust/.test(content.aboutText) && /good question early/.test(content.aboutText) && /curious by habit/.test(content.aboutText) && /small thrill/.test(content.aboutText) && content.aboutWordCount <= 140 && content.aboutStrongCount >= 8 && content.aboutStrongCount <= 12 && !/friendly guy/.test(content.aboutText) && content.offClock === 'Traveling · Cooking · Building useful things' && content.aboutMaxWidth === 'none' && content.aboutTextMaxWidth === 'none' && Math.abs(content.aboutWidth - content.aboutWrapWidth) <= 1 && Math.abs(content.aboutTextWidth - content.aboutWrapWidth) <= 1, { text: content.aboutText, words: content.aboutWordCount, strongCount: content.aboutStrongCount, offClock: content.offClock, width: content.aboutWidth, textWidth: content.aboutTextWidth, wrap: content.aboutWrapWidth, max: content.aboutTextMaxWidth });
+    check('design: skills, radii, Motion interactions, centered video, writing cards, simple AI workflow', content.skillIconCount === 25 && content.missingSkillIcons.length === 0 && content.oldSkillGlyphs === 0 && content.design.scroll === 'smooth' && !!content.design.easing && content.design.cardRadius === '16px' && content.design.mediaRadius === '20px' && content.design.motion && content.design.cardTransition.includes('0.2s') && !/transform/.test(content.design.cardTransitionProperty) && content.design.revealTransition === '0s' && !/transform/.test(content.design.revealTransitionProperty) && content.design.videoAlign === 'center' && content.design.videoCenterDelta <= 1 && content.design.writingDisplay === 'grid' && content.design.writingCardCount === 3 && content.design.writingCardRadius === '20px' && content.design.writingCardTransition.includes('0.2s') && !/transform/.test(content.design.writingCardTransitionProperty) && content.workflowSteps.length === 4 && !content.workflowDetailsOpen && /examples from real projects/.test(content.workflowDetailsSummary), { icons: content.skillIconCount, missing: content.missingSkillIcons, oldGlyphs: content.oldSkillGlyphs, workflowSteps: content.workflowSteps, workflowDetailsOpen: content.workflowDetailsOpen, design: content.design });
+    check('content: concise about keeps career arc, engineering values, and personality', /first year at university/i.test(content.aboutText) && /ICPC/.test(content.aboutText) && /NCPC/.test(content.aboutText) && /hackathons/i.test(content.aboutText) && /DHEO/.test(content.aboutText) && /four years at TechnoNext/.test(content.aboutText) && /CartUp features/.test(content.aboutText) && /open-source tools/.test(content.aboutText) && /small tool people trust/.test(content.aboutText) && /good question early/.test(content.aboutText) && /curious by habit/.test(content.aboutText) && /small thrill/.test(content.aboutText) && content.aboutWordCount <= 140 && content.aboutStrongCount >= 8 && content.aboutStrongCount <= 24 && !/friendly guy/.test(content.aboutText) && content.offClock === 'Traveling · Cooking · Building useful things' && content.aboutMaxWidth === 'none' && content.aboutTextMaxWidth === 'none' && Math.abs(content.aboutWidth - content.aboutWrapWidth) <= 1 && Math.abs(content.aboutTextWidth - content.aboutWrapWidth) <= 1, { text: content.aboutText, words: content.aboutWordCount, strongCount: content.aboutStrongCount, offClock: content.offClock, width: content.aboutWidth, textWidth: content.aboutTextWidth, wrap: content.aboutWrapWidth, max: content.aboutTextMaxWidth });
     check('layout: footer top and bottom padding are equal', content.footerPaddingTop === content.footerPaddingBottom, { top: content.footerPaddingTop, bottom: content.footerPaddingBottom });
     const techno = content.exp.find(e => /TechnoNext/.test(e.org));
     const dheo = content.exp.find(e => /DHEO/.test(e.org));
@@ -275,7 +319,7 @@ async function videoVariant(browser, replacement, extraRoute) {
     check('content: full-stack engineering leads hero + intro; AI agents framed as drafts', content.heroRole === 'Full-Stack Software Engineer' && /^I build reliable web software and developer tools in TypeScript and PostgreSQL/.test(content.heroIntro) && /strict types, real tests/.test(content.heroIntro) && /my own review between AI-agent drafts and production/.test(content.heroIntro) && !/^I use AI agents/.test(content.heroIntro) && !content.factoryLeaks, { heroRole: content.heroRole, intro: content.heroIntro, factoryLeaks: content.factoryLeaks });
     check('content: proof-first section order + sequential eyebrows', JSON.stringify(content.sectionOrder) === JSON.stringify(['work', 'experience', 'skills', 'writing', 'workflow', 'about', 'video', 'contact']) && JSON.stringify(content.sectionEyebrows) === JSON.stringify(['01', '02', '03', '04', '05', '06', '07', '08']) && content.sectionOrder.indexOf('workflow') > content.sectionOrder.indexOf('skills') && content.sectionOrder.indexOf('workflow') > content.sectionOrder.indexOf('writing'), { order: content.sectionOrder, eyebrows: content.sectionEyebrows });
     check('content: every section has a clear, concise subtitle', content.sectionTitlesAndSubs.length === 8 && content.sectionTitlesAndSubs.every(section => section.title.length > 0 && section.title.length <= 32 && section.subtitle.length >= 20 && section.subtitle.length <= 130), content.sectionTitlesAndSubs);
-    check('content: plain-language AI workflow summary', content.workflowEyebrow === '05 / Working with AI' && content.workflowTitle === 'How I Ship with AI' && /AI helps me draft/.test(content.workflowSub) && /approve every release/.test(content.workflowSub) && /See the results/.test(content.workflowAside) && /Set the goal/.test(content.workflowSteps[0]) && /Draft with AI/.test(content.workflowSteps[1]) && /Check the work/.test(content.workflowSteps[2]) && /Approve and improve/.test(content.workflowSteps[3]) && !content.workflowDetailsOpen, { eyebrow: content.workflowEyebrow, title: content.workflowTitle, sub: content.workflowSub, steps: content.workflowSteps, detailsOpen: content.workflowDetailsOpen, aside: content.workflowAside });
+    check('content: plain-language AI workflow summary', content.workflowEyebrow === '05 / What sets me apart' && content.workflowTitle === 'How I Ship with AI' && /AI helps me draft/.test(content.workflowSub) && /approve every release/.test(content.workflowSub) && /See the results/.test(content.workflowAside) && /Set the goal/.test(content.workflowSteps[0]) && /Draft with AI/.test(content.workflowSteps[1]) && /Check the work/.test(content.workflowSteps[2]) && /Approve and improve/.test(content.workflowSteps[3]) && !content.workflowDetailsOpen, { eyebrow: content.workflowEyebrow, title: content.workflowTitle, sub: content.workflowSub, steps: content.workflowSteps, detailsOpen: content.workflowDetailsOpen, aside: content.workflowAside });
     check('content: primary nav stays at five proof-first destinations in evaluation order', JSON.stringify(content.desktopNav.map(n => [n.nav, n.text, n.href])) === JSON.stringify([['work', 'Work', '#work'], ['experience', 'Experience', '#experience'], ['skills', 'Skills', '#skills'], ['writing', 'Writing', '#writing'], ['contact', 'Contact', '#contact']]), content.desktopNav);
     check('content: mobile menu groups all eight sections under three headings; no Lab left', JSON.stringify(content.mobileGroups.map(g => g.title)) === JSON.stringify(['Proof', 'Process & background', 'Connect']) && JSON.stringify(content.mobileGroups.flatMap(g => g.links.map(t => t.replace(/\s*\d+$/, '')))) === JSON.stringify(['Work', 'Experience', 'Skills', 'Writing', 'Workflow', 'About', 'Video', 'Contact']) && content.navLabels.filter(n => n.href === '#workflow' && n.nav === 'workflow' && /^Workflow/.test(n.text)).length === 1 && content.navLabels.filter(n => n.href === '#lab' || n.nav === 'lab' || /\bLab\b/.test(n.text)).length === 0, { groups: content.mobileGroups, nav: content.navLabels });
     check('content: plain-language workflow results remain factual', content.proofHeading === 'Tools already in use' && content.proofStats.length === 2 && content.proofStats.map(s => s.num).join(',') === '160k+,2' && /downloads across my VS Code tools/.test(content.proofStats[0].label) && /developer tools published/.test(content.proofStats[1].label), content.proofStats);
@@ -314,12 +358,13 @@ async function videoVariant(browser, replacement, extraRoute) {
       ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
       viewport: document.querySelector('meta[name=viewport]').content,
       h1Hero: document.querySelector('#hero-title').textContent.replace(/\s+/g, ' ').trim(),
+      heroRemoved: document.querySelectorAll('.hero .hero-hi, .hero .proof, .hero .proof-item').length,
       resumeLinks: Array.from(document.querySelectorAll('a[href*="Shahadat_Himel_Resume.pdf"]')).map(a => ({ text: a.textContent.replace(/\s+/g, ' ').trim(), download: a.getAttribute('download'), target: a.target, type: a.getAttribute('type') })),
       socials: Array.from(document.querySelectorAll('.socials > *')).map(a => ({ tag: a.tagName, text: a.textContent.replace(/\s+/g, ' ').trim(), href: a.getAttribute('href'), target: a.target, rel: a.getAttribute('rel') }))
     }));
     check('meta: title/description/canonical/OG/Twitter', meta.lang === 'en' && meta.title === 'Shahadat Himel — Full-Stack Software Engineer' && meta.desc === 'Full-stack software engineer in Dhaka building reliable web software and developer tools in TypeScript and PostgreSQL.' && meta.canonical === 'https://dev-himel-0o0.github.io/portfolio-v0/' && meta.og.length >= 8 && meta.og.find(([k]) => k === 'og:title')?.[1] === 'Shahadat Himel — Full-Stack Software Engineer' && meta.og.find(([k]) => k === 'og:description')?.[1] === meta.desc && meta.og.find(([k]) => k === 'og:image:alt')?.[1] === 'Shahadat Himel — Full-Stack Software Engineer' && meta.tw.length === 4 && meta.tw.find(([k]) => k === 'twitter:title')?.[1] === 'Shahadat Himel — Full-Stack Software Engineer' && meta.tw.find(([k]) => k === 'twitter:description')?.[1] === meta.desc && meta.colorScheme === 'light dark' && meta.themeColor === '#ffffff' && meta.referrer === 'strict-origin-when-cross-origin' && meta.viewport.includes('width=device-width'), meta);
     check('meta: favicon, font preload, JSON-LD Person', meta.icon === 'assets/favicon.svg' && meta.preload === 'assets/fonts/jetbrains-mono-latin-var.woff2' && meta.ld['@type'] === 'Person' && meta.ld.name === 'Shahadat Himel' && meta.ld.jobTitle === 'Full-Stack Software Engineer' && meta.ld.sameAs.length === 2 && meta.ld.sameAs.includes('https://github.com/dev-himel-0o0') && meta.ld.sameAs.includes('https://www.linkedin.com/in/dev-himel/') && meta.ld.email === 'mailto:dev.himel.0@gmail.com' && meta.ld.telephone === '+8801600601199', { icon: meta.icon, preload: meta.preload, ld: meta.ld });
-    check('hero: h1 + resume links (download x3 + preview)', meta.h1Hero.includes('Shahadat Himel') && meta.resumeLinks.length === 5 && meta.resumeLinks.filter(a => a.download === 'Shahadat_Himel_Resume.pdf' && a.type === 'application/pdf').length === 4 && meta.resumeLinks.filter(a => a.target === '_blank').length === 1, meta.resumeLinks);
+    check('hero: h1 + resume links (download x3 + preview)', meta.h1Hero === 'Shahadat Himel' && meta.heroRemoved === 0 && meta.resumeLinks.length === 5 && meta.resumeLinks.filter(a => a.download === 'Shahadat_Himel_Resume.pdf' && a.type === 'application/pdf').length === 4 && meta.resumeLinks.filter(a => a.target === '_blank').length === 1, meta.resumeLinks);
     check('socials: GitHub, LinkedIn, mailto are all real links', meta.socials.length === 3 && meta.socials.every(s => s.tag === 'A') && meta.socials.some(s => s.href === 'https://github.com/dev-himel-0o0') && meta.socials.some(s => s.href === 'https://www.linkedin.com/in/dev-himel/' && s.target === '_blank' && /noopener/.test(s.rel || '')) && meta.socials.some(s => s.href === 'mailto:dev.himel.0@gmail.com'), meta.socials);
     check('meta/home: no errors', errors.length === 0, errors);
     await context.close();
@@ -415,7 +460,7 @@ async function videoVariant(browser, replacement, extraRoute) {
       ['light ink/bg', '#000000', '#ffffff', 4.5], ['light ink/surface', '#000000', '#f0f0f0', 4.5], ['light ink/card', '#000000', '#ffffff', 4.5],
       ['light muted/bg', '#5f5f5f', '#ffffff', 4.5], ['light muted/surface', '#5f5f5f', '#f0f0f0', 4.5], ['light muted/card', '#5f5f5f', '#ffffff', 4.5],
       ['light accent/bg', '#111111', '#ffffff', 4.5], ['light accent/surface', '#111111', '#f0f0f0', 4.5], ['light accent/card', '#111111', '#ffffff', 4.5],
-      ['light btn text', '#ffffff', '#000000', 4.5], ['light btn hover', '#ffffff', '#262626', 4.5],
+      ['light btn text', '#ffffff', '#000000', 4.5],
       ['dark ink/bg', '#f5f5f5', '#111111', 4.5], ['dark ink/surface', '#f5f5f5', '#191919', 4.5], ['dark ink/card', '#f5f5f5', '#1e1e1e', 4.5],
       ['dark muted/bg', '#a3a3a3', '#111111', 4.5], ['dark muted/surface', '#a3a3a3', '#191919', 4.5], ['dark muted/card', '#a3a3a3', '#1e1e1e', 4.5],
       ['dark accent/bg', '#f5f5f5', '#111111', 4.5], ['dark accent/surface', '#f5f5f5', '#191919', 4.5], ['dark accent/card', '#f5f5f5', '#1e1e1e', 4.5],

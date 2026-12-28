@@ -4,7 +4,6 @@
 }
 .section {
   padding-block: clamp(56px, 9vw, 96px);
-  border-top: 1px solid var(--line);
   scroll-margin-top: 64px;
 }
 .sec-head {

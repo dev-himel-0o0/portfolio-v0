@@ -12,13 +12,8 @@
   color: var(--ink);
   opacity: 1;
   visibility: visible;
-  transition:
-    opacity 0.28s var(--ease),
-    visibility 0.28s var(--ease);
 }
 .js .page-loader.is-leaving {
-  opacity: 0;
-  visibility: hidden;
   pointer-events: none;
 }
 .page-loader-inner {
@@ -51,15 +46,7 @@
   width: 42%;
   border-radius: inherit;
   background: var(--accent);
-  animation: loader-slide 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-@keyframes loader-slide {
-  0% {
-    transform: translateX(-110%);
-  }
-  100% {
-    transform: translateX(270%);
-  }
+  transform: translateX(-110%);
 }
 
 .skip-link {
@@ -92,11 +79,7 @@
   border-radius: var(--radius-pill);
   background: var(--card);
   color: var(--ink);
-  transition:
-    opacity 0.24s var(--ease),
-    transform 0.24s var(--ease),
-    border-color 0.2s var(--ease),
-    background-color 0.2s var(--ease);
+  transition: opacity 0.24s var(--ease);
 }
 .back-to-top svg {
   display: block;
@@ -123,24 +106,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.back-to-top:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-  background: var(--surface);
-}
 .js .back-to-top:not(.is-visible):not(:focus-visible) {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
   pointer-events: none;
 }
 .js .back-to-top.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: none;
-}
-.js .back-to-top.is-visible:hover {
-  transform: translateY(-2px);
 }
 
 .btn {
@@ -156,33 +129,15 @@
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  transition:
-    background-color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    color 0.2s var(--ease),
-    transform 0.2s var(--ease);
-}
-.btn:hover {
-  transform: translateY(-1px);
-}
-.btn:active {
-  transform: translateY(1px);
 }
 .btn-primary {
   background: var(--ink);
   color: var(--bg);
 }
-.btn-primary:hover {
-  background: var(--ink-hover);
-}
 .btn-outline {
   border-color: var(--line-strong);
   background: transparent;
   color: var(--ink);
-}
-.btn-outline:hover {
-  border-color: var(--ink);
-  background: var(--surface);
 }
 .btn-sm {
   min-height: 34px;
@@ -199,14 +154,6 @@
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink);
-  transition:
-    background-color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    color 0.2s var(--ease);
-}
-.btn-icon:hover {
-  border-color: var(--line-strong);
-  background: var(--surface);
 }
 .btn svg,
 .btn-icon svg {
@@ -216,10 +163,6 @@
 
 .arrow {
   display: inline-block;
-  transition: transform 0.2s var(--ease);
-}
-.btn:hover .arrow {
-  transform: translateX(2px);
 }
 
 .text-link {
@@ -228,14 +171,36 @@
   gap: 6px;
   font-size: 12.5px;
   color: var(--muted);
-  border-bottom: 1px solid transparent;
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
 }
-.text-link:hover {
+
+/* Ripple feedback for buttons, links, and disclosure summaries: hover expands
+   the ink; click/activation or pointer leave reverses it. CSS hover styling is
+   intentionally absent and the control itself never moves or scales. The ink
+   is white with difference blending, so it inverts whatever sits beneath it:
+   black buttons become white with black text, while white buttons and links
+   become black with white text. Muted labels lift to the ink tone while their
+   ripple is active so inversion resolves to clean white/black text. */
+:root .ripple-host {
   color: var(--ink);
-  border-color: var(--accent);
+}
+:root .btn-primary.ripple-host,
+:root .skip-link.ripple-host,
+:root .loop-tab[aria-selected="true"].ripple-host {
+  color: var(--bg);
+}
+:where(.ripple-host) {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-ink {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  border-radius: 50%;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -295,4 +260,11 @@
     color 0.22s var(--ease),
     fill 0.22s var(--ease),
     stroke 0.22s var(--ease) !important;
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }

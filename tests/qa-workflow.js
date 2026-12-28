@@ -211,10 +211,11 @@ const POSTS = [
     const held = await page.evaluate(ledgerState);
     check('workflow: no auto-rotation', held.selectedData.join(',') === 'generate' && held.stageTitle === GATES[2].title, { selected: held.selectedData, title: held.stageTitle });
 
-    // Non-reduced motion: stage content animates in
+    // Non-reduced motion: stage content animates in via Motion (no CSS keyframes)
     await page.locator('#loop-tab-test').click();
-    const animNow = await page.evaluate(() => { const b = document.querySelector('.loop-body'); const cs = getComputedStyle(b); return { name: cs.animationName, duration: cs.animationDuration }; });
-    check('workflow motion: stage swap uses subtle loop-enter animation', animNow.name === 'loop-enter' && parseFloat(animNow.duration) > 0 && parseFloat(animNow.duration) <= 0.5, animNow);
+    await page.waitForTimeout(80);
+    const animNow = await page.evaluate(() => { const b = document.querySelector('.loop-body'); const cs = getComputedStyle(b); return { anim: cs.animationName, opacity: parseFloat(cs.opacity), transform: cs.transform }; });
+    check('workflow motion: stage swap uses subtle Motion entrance', animNow.anim === 'none' && (animNow.transform !== 'none' || animNow.opacity < 1), animNow);
     await page.waitForTimeout(400);
     const animDone = await page.evaluate(() => { const b = document.querySelector('.loop-body'); return { opacity: getComputedStyle(b).opacity, transform: getComputedStyle(b).transform }; });
     check('workflow motion: animation settles to fully visible', animDone.opacity === '1' && (animDone.transform === 'none' || animDone.transform === 'matrix(1, 0, 0, 1, 0, 0)'), animDone);
@@ -280,7 +281,7 @@ const POSTS = [
     // Desktop screenshots for visual review
     await page.locator('#workflow .loop-panel').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('#workflow .loop-panel').classList.contains('is-revealed'), null, { timeout: 2000 }).catch(() => {});
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(1600);
     await page.locator('#loop-tab-frame').click();
     await page.waitForTimeout(350);
     await page.screenshot({ path: '/tmp/opencode/test/review-workflow-desktop-light.png' });
@@ -294,6 +295,7 @@ const POSTS = [
     // Open a project detail from home, then return to Workflow: ledger resets to Frame
     await page.locator('.project-card').first().scrollIntoViewIfNeeded();
     await settleScroll(page);
+    await page.waitForTimeout(1750);
     await page.locator('.project-card').first().click();
     await page.waitForTimeout(300);
     const onDetail = await page.evaluate(() => ({ homeHidden: document.querySelector('#home-view').hidden, h1: document.querySelector('#detail-view h1').textContent }));
@@ -313,6 +315,7 @@ const POSTS = [
     const theme = await page.evaluate(() => ({ theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor }));
     await page.locator('#workflow .loop-panel').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('#workflow .loop-panel').classList.contains('is-revealed'), null, { timeout: 2000 }).catch(() => {});
+    await page.waitForTimeout(1600);
     await page.locator('#loop-tab-ship').click();
     await page.waitForTimeout(400);
     const darkState = await page.evaluate(ledgerState);
@@ -359,7 +362,7 @@ const POSTS = [
       await page.locator('#loop-tab-generate').click();
       await page.locator('#workflow .loop-panel').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector('#workflow .loop-panel').classList.contains('is-revealed'), null, { timeout: 2000 }).catch(() => {});
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(1600);
       await page.screenshot({ path: '/tmp/opencode/test/review-workflow-mobile-light.png' });
     }
     check(`workflow ${label}px: no errors`, errors.length === 0, errors);
@@ -477,7 +480,7 @@ const POSTS = [
     const card = page.locator('.project-card').first();
     await card.scrollIntoViewIfNeeded();
     await settleScroll(page);
-    await page.waitForTimeout(500); // let the reveal animation finish before measuring
+    await page.waitForTimeout(1750); // let 1.15s reveals + 270ms sibling stagger settle
     const before = await page.evaluate(() => window.scrollY);
     await card.click();
     await page.waitForTimeout(300);

@@ -57,32 +57,91 @@ function initRouter() {
     homeVisible = show;
     window.__homeVisible = show;
   }
-  function animateView(view) {
-    if (!view || prefersReduced()) return;
+  function stopEnterAnimation(view) {
     if (view.__enterTimer) window.clearTimeout(view.__enterTimer);
-    if (view.__enterEnd)
-      view.removeEventListener("animationend", view.__enterEnd);
+    view.__enterTimer = null;
+    if (view.__enterAnim && view.__enterAnim.stop) view.__enterAnim.stop();
+    view.__enterAnim = null;
     view.classList.remove("is-entering");
+    motionClear(view);
+  }
+  function animateView(view) {
+    if (!view || prefersReduced() || !motionAvailable()) {
+      if (view) motionClear(view);
+      return;
+    }
+    stopEnterAnimation(view);
     void view.offsetWidth;
     view.classList.add("is-entering");
-    function finish(event) {
-      if (event && event.target !== view) return;
-      view.classList.remove("is-entering");
-      view.removeEventListener("animationend", finish);
+    var controls = motionAnimate(
+      view,
+      { opacity: [0.72, 1], y: ["100vh", "0vh"] },
+      { duration: 0.68, ease: MOTION_VIEW_EASE },
+    );
+    view.__enterAnim = controls;
+    if (!controls || !controls.finished) {
+      stopEnterAnimation(view);
+      return;
+    }
+    var settled = false;
+    function finish() {
+      if (settled) return;
+      settled = true;
+      if (view.__enterAnim !== controls) return;
       if (view.__enterTimer) window.clearTimeout(view.__enterTimer);
       view.__enterTimer = null;
-      view.__enterEnd = null;
+      view.__enterAnim = null;
+      view.classList.remove("is-entering");
+      motionClearSoon(view);
     }
-    view.__enterEnd = finish;
-    view.addEventListener("animationend", finish);
-    view.__enterTimer = window.setTimeout(function () {
-      finish();
-    }, 800);
+    controls.finished.then(finish, finish);
+    view.__enterTimer = window.setTimeout(finish, 1100);
+  }
+  function stopHomeSettle() {
+    if (homeView.__settleTimer) window.clearTimeout(homeView.__settleTimer);
+    homeView.__settleTimer = null;
+    if (homeView.__settleAnim && homeView.__settleAnim.stop)
+      homeView.__settleAnim.stop();
+    homeView.__settleAnim = null;
+    motionClearSoon(homeView);
+  }
+  function animateHomeSettle() {
+    if (prefersReduced() || !motionAvailable()) {
+      motionClear(homeView);
+      return;
+    }
+    stopHomeSettle();
+    void homeView.offsetWidth;
+    var controls = motionAnimate(
+      homeView,
+      { opacity: [0.82, 1], y: [12, 0] },
+      { duration: 0.62, ease: MOTION_VIEW_EASE },
+    );
+    if (!controls || !controls.finished) {
+      motionClearSoon(homeView);
+      return;
+    }
+    homeView.__settleAnim = controls;
+    var settled = false;
+    function finish() {
+      if (settled) return;
+      settled = true;
+      if (homeView.__settleAnim !== controls) return;
+      homeView.__settleAnim = null;
+      if (homeView.__settleTimer)
+        window.clearTimeout(homeView.__settleTimer);
+      homeView.__settleTimer = null;
+      motionClearSoon(homeView);
+    }
+    controls.finished.then(finish, finish);
+    homeView.__settleTimer = window.setTimeout(finish, 1000);
   }
   function clearDetailExitStyles() {
     if (detailView.__exitTimer) window.clearTimeout(detailView.__exitTimer);
-    if (detailView.__exitEnd)
-      detailView.removeEventListener("animationend", detailView.__exitEnd);
+    detailView.__exitTimer = null;
+    var exitAnim = detailView.__exitAnim;
+    detailView.__exitAnim = null;
+    if (exitAnim && exitAnim.stop) exitAnim.stop();
     detailView.classList.remove("is-exiting-back");
     [
       "position",
@@ -96,20 +155,14 @@ function initRouter() {
     ].forEach(function (property) {
       detailView.style.removeProperty(property);
     });
+    motionClearSoon(detailView);
     detailView.hidden = true;
-    detailView.__exitTimer = null;
-    detailView.__exitEnd = null;
   }
   function finishDetailExit() {
-    if (detailView.__exitEnd) detailView.__exitEnd();
+    clearDetailExitStyles();
   }
   function prepareDetailExit() {
-    if (detailView.__enterTimer) window.clearTimeout(detailView.__enterTimer);
-    if (detailView.__enterEnd)
-      detailView.removeEventListener("animationend", detailView.__enterEnd);
-    detailView.classList.remove("is-entering");
-    detailView.__enterTimer = null;
-    detailView.__enterEnd = null;
+    stopEnterAnimation(detailView);
 
     var detailScrollY = window.scrollY;
     detailView.hidden = false;
@@ -125,22 +178,38 @@ function initRouter() {
     detailView.scrollTop = detailScrollY;
   }
   function animateDetailExit() {
-    if (prefersReduced()) {
+    if (prefersReduced() || !motionAvailable()) {
       clearDetailExitStyles();
       return;
     }
-    var finished = false;
-    function finish(event) {
-      if (event && event.target !== detailView) return;
-      if (finished) return;
-      finished = true;
-      clearDetailExitStyles();
-    }
-    detailView.__exitEnd = finish;
-    detailView.addEventListener("animationend", finish);
+    if (detailView.__exitTimer) window.clearTimeout(detailView.__exitTimer);
+    detailView.__exitTimer = null;
+    var priorExit = detailView.__exitAnim;
+    detailView.__exitAnim = null;
+    if (priorExit && priorExit.stop) priorExit.stop();
+    detailView.classList.remove("is-exiting-back");
+    motionClear(detailView);
     void detailView.offsetWidth;
     detailView.classList.add("is-exiting-back");
-    detailView.__exitTimer = window.setTimeout(finish, 800);
+    var controls = motionAnimate(
+      detailView,
+      { opacity: [1, 0.72], y: ["0vh", "100vh"] },
+      { duration: 0.56, ease: MOTION_VIEW_EASE },
+    );
+    detailView.__exitAnim = controls;
+    if (!controls || !controls.finished) {
+      clearDetailExitStyles();
+      return;
+    }
+    var settled = false;
+    function finish() {
+      if (settled) return;
+      settled = true;
+      if (detailView.__exitAnim !== controls) return;
+      clearDetailExitStyles();
+    }
+    controls.finished.then(finish, finish);
+    detailView.__exitTimer = window.setTimeout(finish, 1000);
   }
   function chipList(items) {
     return items
@@ -350,6 +419,7 @@ function initRouter() {
 
   function showDetail(renderFn, animate) {
     finishDetailExit();
+    stopHomeSettle();
     if (homeVisible) homeScrollY = window.scrollY;
     setHomeVisible(false);
     renderFn();
@@ -371,6 +441,7 @@ function initRouter() {
 
     var slideOut = animate && !prefersReduced();
     if (slideOut) prepareDetailExit();
+    else clearDetailExitStyles();
     homeView.hidden = false;
     detailView.hidden = !slideOut;
     homeVisible = true;
@@ -380,7 +451,10 @@ function initRouter() {
 
     function finishHomeNavigation() {
       if (window.__syncNav) window.__syncNav();
-      if (slideOut) animateDetailExit();
+      if (slideOut) {
+        animateHomeSettle();
+        animateDetailExit();
+      }
     }
 
     if (targetId === "main") {

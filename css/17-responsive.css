@@ -11,10 +11,6 @@
   .nav-link {
     padding: 0 8px;
   }
-  .nav-link::after {
-    left: 8px;
-    right: 8px;
-  }
 }
 @media (max-width: 999px) {
   .nav-desktop,
@@ -64,7 +60,7 @@
     display: none;
   }
   .video-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
     align-items: stretch;
   }
@@ -123,14 +119,14 @@
     grid-template-columns: 1fr;
     gap: 26px;
   }
+  .hero-copy {
+    display: block;
+    text-align: left;
+  }
   .hero-photo {
-    justify-self: start;
-    width: 100%;
-    max-width: clamp(220px, 56vw, 280px);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-position: 48% 24%;
-    border-radius: var(--radius-xl);
+    order: -1;
+    aspect-ratio: 4 / 3;
+    object-position: 50% 0%;
   }
   .hero h1 {
     margin-top: 12px;
@@ -179,7 +175,9 @@
     padding-top: 22px;
   }
   .hero-photo {
-    max-width: 220px;
+    order: -1;
+    aspect-ratio: 1 / 1;
+    object-position: 50% 50%;
   }
   .hero h1 {
     margin-top: 10px;
@@ -189,10 +187,6 @@
   }
   .hero-intro {
     margin-top: 14px;
-  }
-  .proof {
-    margin-top: 18px;
-    row-gap: 8px;
   }
   .hero-actions {
     margin-top: 18px;
@@ -206,20 +200,16 @@
   .workflow-step {
     min-height: 0;
   }
-  .proof-item {
-    padding: 0 14px;
-  }
-  .proof-item:nth-child(2) {
-    padding-right: 0;
-  }
   .hero-actions {
     align-items: stretch;
   }
   .hero-actions .btn-primary {
     flex: 1 1 100%;
   }
+  .video-media {
+    min-height: 200px;
+  }
   .vp-inner {
-    gap: 10px;
     padding: 14px 14px 38px;
   }
   .vp-play {
@@ -260,10 +250,6 @@
   }
   .hero-intro {
     margin-top: 10px;
-  }
-  .proof {
-    margin-top: 10px;
-    row-gap: 4px;
   }
   .hero-actions {
     margin-top: 12px;

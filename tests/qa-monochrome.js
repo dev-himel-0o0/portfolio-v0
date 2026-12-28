@@ -138,19 +138,19 @@ function hexIsGray(h) {
     await page.goto(BASE, { waitUntil: 'networkidle' });
     const light = await page.evaluate(() => {
       const cs = getComputedStyle(document.documentElement);
-      const pick = () => { const o = {}; ['--bg', '--surface', '--card', '--ink', '--ink-hover', '--muted', '--line', '--line-strong', '--accent', '--accent-hover', '--accent-soft', '--header-bg', '--dot', '--shadow-menu'].forEach(k => o[k] = cs.getPropertyValue(k).trim()); return o; };
+      const pick = () => { const o = {}; ['--bg', '--surface', '--card', '--ink', '--muted', '--line', '--line-strong', '--accent', '--accent-soft', '--header-bg', '--dot', '--shadow-menu'].forEach(k => o[k] = cs.getPropertyValue(k).trim()); return o; };
       return { theme: document.documentElement.dataset.theme, meta: document.querySelector('meta[name=theme-color]').content, tokens: pick() };
     });
-    const expectedLight = { '--bg': '#ffffff', '--surface': '#f0f0f0', '--card': '#ffffff', '--ink': '#000000', '--ink-hover': '#262626', '--muted': '#5f5f5f', '--line': '#e0e0e0', '--line-strong': '#c4c4c4', '--accent': '#111111', '--accent-hover': '#000000', '--accent-soft': '#e8e8e8', '--header-bg': 'rgba(250, 250, 250, 0.88)', '--dot': 'rgba(0, 0, 0, 0.08)', '--shadow-menu': '0 18px 36px -24px rgba(0, 0, 0, 0.35)' };
+    const expectedLight = { '--bg': '#ffffff', '--surface': '#f0f0f0', '--card': '#ffffff', '--ink': '#000000', '--muted': '#5f5f5f', '--line': '#e0e0e0', '--line-strong': '#c4c4c4', '--accent': '#111111', '--accent-soft': '#e8e8e8', '--header-bg': 'rgba(250, 250, 250, 0.88)', '--dot': 'rgba(0, 0, 0, 0.08)', '--shadow-menu': '0 18px 36px -24px rgba(0, 0, 0, 0.35)' };
     check('tokens light: neutral monochrome palette, pure black ink', light.theme === 'light' && light.meta === '#ffffff' && Object.entries(expectedLight).every(([k, v]) => light.tokens[k] === v), light);
     await page.locator('.theme-toggle').click();
     await page.waitForTimeout(250);
     const dark = await page.evaluate(() => {
       const cs = getComputedStyle(document.documentElement);
-      const pick = () => { const o = {}; ['--bg', '--surface', '--card', '--ink', '--ink-hover', '--muted', '--line', '--line-strong', '--accent', '--accent-hover', '--accent-soft', '--header-bg', '--dot', '--shadow-menu'].forEach(k => o[k] = cs.getPropertyValue(k).trim()); return o; };
+      const pick = () => { const o = {}; ['--bg', '--surface', '--card', '--ink', '--muted', '--line', '--line-strong', '--accent', '--accent-soft', '--header-bg', '--dot', '--shadow-menu'].forEach(k => o[k] = cs.getPropertyValue(k).trim()); return o; };
       return { theme: document.documentElement.dataset.theme, meta: document.querySelector('meta[name=theme-color]').content, tokens: pick(), bodyBg: getComputedStyle(document.body).backgroundColor, bodyColor: getComputedStyle(document.body).color };
     });
-    const expectedDark = { '--bg': '#111111', '--surface': '#191919', '--card': '#1e1e1e', '--ink': '#f5f5f5', '--ink-hover': '#ffffff', '--muted': '#a3a3a3', '--line': '#2b2b2b', '--line-strong': '#464646', '--accent': '#f5f5f5', '--accent-hover': '#ffffff', '--accent-soft': '#2a2a2a', '--header-bg': 'rgba(17, 17, 17, 0.88)', '--dot': 'rgba(255, 255, 255, 0.08)', '--shadow-menu': '0 18px 36px -28px rgba(0, 0, 0, 0.8)' };
+    const expectedDark = { '--bg': '#111111', '--surface': '#191919', '--card': '#1e1e1e', '--ink': '#f5f5f5', '--muted': '#a3a3a3', '--line': '#2b2b2b', '--line-strong': '#464646', '--accent': '#f5f5f5', '--accent-soft': '#2a2a2a', '--header-bg': 'rgba(17, 17, 17, 0.88)', '--dot': 'rgba(255, 255, 255, 0.08)', '--shadow-menu': '0 18px 36px -28px rgba(0, 0, 0, 0.8)' };
     check('tokens dark: neutral monochrome palette, white ink on charcoal black', dark.theme === 'dark' && dark.meta === '#111111' && dark.bodyBg === 'rgb(17, 17, 17)' && dark.bodyColor === 'rgb(245, 245, 245)' && Object.entries(expectedDark).every(([k, v]) => dark.tokens[k] === v), dark);
     check('tokens: no errors', errors.length === 0, errors);
     await context.close();
@@ -191,37 +191,37 @@ function hexIsGray(h) {
     await context.close();
   }
 
-  /* ---------- 5. Hero photo spans the full height of the hero copy ---------- */
+  /* ---------- 5. Hero portrait fills the right column on desktop; leads on top below 720px ---------- */
   const heroWidths = [[320, 568], [360, 740], [375, 812], [414, 896], [480, 800], [600, 900], [719, 900], [720, 900], [768, 1024], [820, 1180], [900, 800], [999, 800], [1024, 768], [1280, 800], [1440, 900]];
   for (const [w, h] of heroWidths) {
     const { context, page, errors } = await open({ viewport: { width: w, height: h } });
     await page.goto(BASE, { waitUntil: 'networkidle' });
+    // Measure settled geometry: skip the hero reveal transform in this layout test.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const m = await page.evaluate(() => {
-      const copy = document.querySelector('.hero-copy').getBoundingClientRect();
-      const role = document.querySelector('.hero-role').getBoundingClientRect();
-      const primary = document.querySelector('.hero-actions .btn-primary').getBoundingClientRect();
+      const grid = document.querySelector('.hero-grid').getBoundingClientRect();
+      const copyEl = document.querySelector('.hero-copy');
+      const copy = copyEl.getBoundingClientRect();
+      const title = document.querySelector('#hero-title').getBoundingClientRect();
       const ph = document.querySelector('.hero-photo');
       const photo = ph.getBoundingClientRect();
       const cs = getComputedStyle(ph);
       return {
         iw: innerWidth, sw: document.documentElement.scrollWidth,
-        copy: { x: Math.round(copy.x), y: Math.round(copy.y), w: Math.round(copy.width), h: Math.round(copy.height), bottom: Math.round(copy.bottom) },
-        role: { top: Math.round(role.top), bottom: Math.round(role.bottom) },
-        primary: { top: Math.round(primary.top), bottom: Math.round(primary.bottom) },
-        photo: { x: Math.round(photo.x), y: Math.round(photo.y), w: Math.round(photo.width), h: Math.round(photo.height), bottom: Math.round(photo.bottom) },
+        grid: { x: Math.round(grid.x), w: Math.round(grid.width), right: Math.round(grid.right) },
+        copy: { x: Math.round(copy.x), y: Math.round(copy.y), w: Math.round(copy.width), h: Math.round(copy.height), right: Math.round(copy.right), bottom: Math.round(copy.bottom) },
+        title: { x: Math.round(title.x), w: Math.round(title.width) },
+        copyAlign: getComputedStyle(copyEl).textAlign,
+        photo: { x: Math.round(photo.x), y: Math.round(photo.y), w: Math.round(photo.width), h: Math.round(photo.height), right: Math.round(photo.right), bottom: Math.round(photo.bottom) },
         natural: [ph.naturalWidth, ph.naturalHeight], loaded: ph.complete && ph.naturalWidth > 0, fit: cs.objectFit, complete: ph.complete
       };
     });
-    const stacked = w < 720;
-    check(`hero ${w}x${h}: no horizontal overflow, photo loaded`, m.sw <= m.iw && m.loaded && m.fit === 'cover', m);
-    if (stacked) {
-      const square = Math.abs(m.photo.w - m.photo.h) <= 1;
-      const ctaVisible = m.primary.bottom <= h + 1 || (w <= 320 && m.primary.top <= h + 1);
-      check(`hero ${w}x${h} (stacked): copy leads, compact portrait follows, role + resume CTA immediately visible`, m.copy.bottom <= m.photo.y + 1 && square && m.photo.x === m.copy.x && m.photo.w >= 200 && m.photo.w <= 280 && m.role.bottom <= h + 1 && ctaVisible, m);
+    const expectedRatio = w < 480 ? 1 : 4 / 3;
+    check(`hero ${w}x${h}: no horizontal overflow, photo loaded, covers its frame`, m.sw <= m.iw && m.loaded && m.fit === 'cover', m);
+    if (w < 720) {
+      check(`hero ${w}x${h}: full-width portrait leads on top at the ${expectedRatio === 1 ? 'square' : '4:3'} ratio, copy follows below`, m.photo.bottom <= m.copy.y + 1 && Math.abs(m.photo.x - m.copy.x) <= 1 && Math.abs(m.photo.w - m.copy.w) <= 1 && m.photo.w >= 200 && Math.abs(m.photo.w / m.photo.h - expectedRatio) < 0.02, m);
     } else {
-      const sameH = Math.abs(m.photo.h - m.copy.h) <= 1;
-      const sameTop = Math.abs(m.photo.y - m.copy.y) <= 1;
-      check(`hero ${w}x${h}: photo height equals hero copy height (${m.copy.h}px), wide column >=230px`, sameH && sameTop && m.photo.w >= 230 && m.photo.h >= 400, m);
+      check(`hero ${w}x${h}: square portrait fills the right column at full column width; copy is vertically centered and left-aligned beside it`, Math.abs(m.photo.right - m.grid.right) <= 1 && m.photo.x >= m.copy.right && Math.abs(m.photo.w - m.copy.w) <= 1 && Math.abs(m.photo.w - m.photo.h) <= 1 && Math.abs((m.photo.y + m.photo.h / 2) - (m.copy.y + m.copy.h / 2)) <= 1 && Math.abs(m.title.x - m.copy.x) <= 1 && m.copyAlign === 'left', m);
     }
     check(`hero ${w}x${h}: no errors`, errors.length === 0, errors);
     await context.close();

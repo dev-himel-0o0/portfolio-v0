@@ -171,6 +171,14 @@ function initLoop() {
     });
     stage.setAttribute("aria-labelledby", tabs[index].id);
     stage.innerHTML = stageHtml(gate, index);
+    var body = stage.querySelector(".loop-body");
+    if (body && motionAvailable() && !prefersReduced()) {
+      motionRun(
+        body,
+        { opacity: [0, 1], y: [5, 0] },
+        { duration: 0.24, ease: MOTION_STAGE_EASE },
+      );
+    }
     if (status)
       status.textContent =
         "Gate " +
@@ -225,6 +233,77 @@ function initLoop() {
       bringPanelIntoView();
     }
   });
+
+  var details = $("#workflow-details");
+  if (details) {
+    var detailsBody = details.querySelector(".workflow-details-body");
+    var detailsIcon = details.querySelector(".workflow-details-icon");
+    function iconRotation() {
+      var transform = window.getComputedStyle(detailsIcon).transform;
+      if (!transform || transform === "none") return 0;
+      var match = transform.match(/matrix\(([^)]+)\)/);
+      if (!match) return 0;
+      var parts = match[1].split(",").map(parseFloat);
+      if (parts.length < 4) return 0;
+      var angle = (Math.atan2(parts[1], parts[0]) * 180) / Math.PI;
+      return Math.round(angle) || 0;
+    }
+    function stopDetailsIcon() {
+      if (details.__iconTimer) window.clearTimeout(details.__iconTimer);
+      details.__iconTimer = null;
+      if (details.__iconAnim && details.__iconAnim.stop)
+        details.__iconAnim.stop();
+      details.__iconAnim = null;
+    }
+    details.addEventListener("toggle", function () {
+      if (!detailsBody || !detailsIcon) return;
+      var open = details.open;
+      if (details.__bodyAnim && details.__bodyAnim.stop)
+        details.__bodyAnim.stop();
+      details.__bodyAnim = null;
+      motionClear(detailsBody);
+      if (!motionAvailable() || prefersReduced()) {
+        stopDetailsIcon();
+        details.classList.toggle("is-open", open);
+        motionClear(detailsIcon);
+        return;
+      }
+      var fromAngle = iconRotation();
+      var toAngle = open ? 180 : 0;
+      stopDetailsIcon();
+      if (open) {
+        details.__bodyAnim = motionRun(
+          detailsBody,
+          { opacity: [0, 1], y: [6, 0] },
+          { duration: 0.3, ease: MOTION_EASE },
+        );
+      }
+      var iconAnim = motionAnimate(
+        detailsIcon,
+        { rotate: [fromAngle, toAngle] },
+        { duration: open ? 0.3 : 0.24, ease: MOTION_EASE },
+      );
+      if (!iconAnim || !iconAnim.finished) {
+        details.classList.toggle("is-open", open);
+        motionClearSoon(detailsIcon);
+        return;
+      }
+      details.__iconAnim = iconAnim;
+      var settled = false;
+      function finishIcon() {
+        if (settled) return;
+        settled = true;
+        if (details.__iconAnim !== iconAnim) return;
+        details.__iconAnim = null;
+        if (details.__iconTimer) window.clearTimeout(details.__iconTimer);
+        details.__iconTimer = null;
+        details.classList.toggle("is-open", open);
+        motionClearSoon(detailsIcon);
+      }
+      iconAnim.finished.then(finishIcon, finishIcon);
+      details.__iconTimer = window.setTimeout(finishIcon, 700);
+    });
+  }
 
   window.__resetLoop = function () {
     select(0, false);

@@ -13,7 +13,7 @@ const BASE = 'http://127.0.0.1:4173/';
     if (scrollSel === 'bottom') await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     else if (scrollSel) { await page.locator(scrollSel).first().scrollIntoViewIfNeeded(); await page.waitForTimeout(250); }
     if (extra) await extra(page);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(1400);
     await page.screenshot({ path: `/tmp/opencode/test/v-${name}.png` });
     await ctx.close();
   }

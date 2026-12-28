@@ -8,6 +8,9 @@
 }
 .video-media {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -36,21 +39,27 @@
 .vp-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* Distribute leftover space evenly around and between the copy and portrait
+     so the middle gap never grows larger than the outer padding. */
+  justify-content: space-evenly;
   gap: 16px;
+  gap: clamp(10px, 2.8cqw, 18px);
   width: 100%;
-  padding: clamp(18px, 3.4vw, 34px);
-  padding-bottom: clamp(46px, 6vw, 58px);
+  padding: 18px 14px 46px;
+  padding: clamp(16px, 5.5cqw, 34px) 14px clamp(44px, 7.5cqw, 58px);
 }
 .vp-copy {
   display: flex;
+  flex: 0 1 auto;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .vp-kicker {
   font-size: 11px;
+  font-size: clamp(11px, 2.2cqw, 12px);
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -58,23 +67,33 @@
 }
 .vp-name {
   font-size: clamp(1.05rem, 2.6vw, 1.7rem);
+  font-size: clamp(1.05rem, 4.9cqw, 1.7rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
 .vp-role {
   font-size: clamp(12px, 1.4vw, 13px);
+  font-size: clamp(12px, 2.4cqw, 14px);
   line-height: 1.5;
   color: var(--muted);
 }
 .vp-photo {
+  /* Keep the portrait above the difference-blended ripple so hover inverts
+     the card chrome and text, never the image itself. Its size tracks the
+     card width so copy and portrait share the row at every viewport. */
+  position: relative;
+  z-index: 1;
   flex: none;
-  width: clamp(116px, 19vw, 180px);
-  height: clamp(116px, 19vw, 180px);
+  width: clamp(80px, 37%, 180px);
+  width: clamp(90px, 35cqw, 200px);
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
   /* border: 1px solid var(--line); */
   border-radius: var(--radius-xl);
   /* background: var(--card); */
+  pointer-events: none;
 }
 .vp-play {
   position: absolute;
@@ -111,17 +130,16 @@
   position: static;
   transform: none;
   width: 48px;
+  width: clamp(44px, 8.5cqw, 56px);
   height: 48px;
+  height: clamp(44px, 8.5cqw, 56px);
   opacity: 0.95;
   background: var(--card);
   color: var(--ink);
-  transition:
-    transform 0.2s var(--ease),
-    border-color 0.2s var(--ease);
 }
-.video-play-btn:hover .vp-play {
-  transform: scale(1.04);
-  border-color: var(--accent);
+.video-play-btn .vp-play svg {
+  width: clamp(16px, 3cqw, 20px);
+  height: clamp(16px, 3cqw, 20px);
 }
 .video-play-btn:focus-visible {
   outline-offset: -4px;
@@ -166,16 +184,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 14px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--line-strong);
   font-size: 12px;
   line-height: 1.6;
   color: var(--muted);
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.video-watch:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }

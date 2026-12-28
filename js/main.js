@@ -8,7 +8,9 @@
   initReveals();
   initTheme();
   initMenu();
+  initHeaderScroll();
   initBackToTop();
+  initRipples();
   initScrollSpy();
   initCopyEmail();
   initLoop();

@@ -8,20 +8,11 @@
   margin-top: 28px;
 }
 .email-link {
-  padding-bottom: 3px;
-  border-bottom: 1px solid var(--line-strong);
   font-size: clamp(1.15rem, 3.2vw, 1.55rem);
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.email-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 .copy-btn {
   display: inline-grid;
@@ -35,10 +26,6 @@
     background-color 0.2s var(--ease),
     border-color 0.2s var(--ease),
     color 0.2s var(--ease);
-}
-.copy-btn:hover {
-  border-color: var(--ink);
-  background: var(--surface);
 }
 .copy-btn svg {
   width: 16px;
@@ -101,13 +88,5 @@
   overflow-wrap: anywhere;
 }
 .contact-value a {
-  padding-bottom: 1px;
-  border-bottom: 1px solid var(--line-strong);
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.contact-value a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  display: inline-block;
 }

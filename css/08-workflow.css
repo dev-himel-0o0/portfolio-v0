@@ -53,13 +53,9 @@
   padding: 16px 20px;
   cursor: pointer;
   list-style: none;
-  transition: background-color 0.2s var(--ease);
 }
 .workflow-details > summary::-webkit-details-marker {
   display: none;
-}
-.workflow-details > summary:hover {
-  background: var(--surface);
 }
 .workflow-details-copy {
   display: flex;
@@ -85,14 +81,18 @@
   border-radius: var(--radius-pill);
   color: var(--muted);
   transition:
-    transform 0.25s var(--ease),
     border-color 0.2s var(--ease),
     color 0.2s var(--ease);
 }
 .workflow-details[open] .workflow-details-icon {
-  transform: rotate(180deg);
   border-color: var(--line-strong);
   color: var(--ink);
+}
+html:not(.js) .workflow-details[open] .workflow-details-icon {
+  transform: rotate(180deg);
+}
+.js .workflow-details.is-open .workflow-details-icon {
+  transform: rotate(180deg);
 }
 .workflow-details[open] > summary {
   border-bottom: 1px solid var(--line);
@@ -102,19 +102,6 @@
 }
 .workflow-details-body > .loop-panel {
   margin-top: 0;
-}
-.workflow-details[open] .workflow-details-body {
-  animation: workflow-details-in 0.28s var(--ease) both;
-}
-@keyframes workflow-details-in {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 .loop-panel {
   margin-top: 36px;
@@ -207,11 +194,6 @@
     border-color 0.2s var(--ease),
     color 0.2s var(--ease);
 }
-.loop-tab:hover {
-  border-color: var(--line);
-  background: color-mix(in srgb, var(--card) 62%, transparent);
-  color: var(--ink);
-}
 .loop-tab[aria-selected="true"] {
   border-color: var(--ink);
   background: var(--ink);
@@ -255,19 +237,6 @@
   min-width: 0;
   padding: 22px 24px 24px;
   background: color-mix(in srgb, var(--surface) 82%, transparent);
-}
-.loop-body {
-  animation: loop-enter 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes loop-enter {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 .loop-kicker {
   font-size: 11px;
@@ -398,15 +367,6 @@
 }
 .loop-receipt-links a {
   color: var(--ink);
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 1px;
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.loop-receipt-links a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 .loop-receipt-body {
   padding: 14px;
@@ -545,15 +505,6 @@ html:not(.js) .loop-grid {
 }
 .loop-foot-links a {
   color: var(--ink);
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 1px;
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-.loop-foot-links a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 .proof-strip {
   margin-top: 34px;
