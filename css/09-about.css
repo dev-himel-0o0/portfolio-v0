@@ -21,7 +21,7 @@
   border-left: 1px solid var(--line);
 }
 .fact dt {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -29,6 +29,6 @@
 }
 .fact dd {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.65;
 }

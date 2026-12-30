@@ -69,7 +69,7 @@
   .wrap,
   .wrap-header,
   .detail-wrap {
-    width: min(100% - 32px, 960px);
+    width: min(100% - 32px, var(--content-max));
   }
   .work-grid {
     grid-template-columns: 1fr;
@@ -144,7 +144,7 @@
     margin: 0 -10px;
   }
   .post-title {
-    font-size: 16.5px;
+    font-size: 19px;
   }
   .loop-top {
     padding: 11px 14px;

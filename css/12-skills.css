@@ -21,7 +21,7 @@
 }
 .skill-group-title {
   margin-bottom: 10px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
   color: var(--muted);
@@ -42,7 +42,7 @@
   background: var(--card);
   color: var(--ink);
   font: inherit;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.4;
   text-align: left;
   white-space: nowrap;
@@ -95,13 +95,13 @@
   background: var(--surface);
 }
 .skill-evidence-label {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
 .skill-evidence-kicker {
-  font-size: 9px;
+  font-size: 13px;
   color: var(--muted);
 }
 .skill-evidence-body {
@@ -115,7 +115,7 @@
   margin-bottom: 10px;
 }
 .skill-evidence-name {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.035em;
@@ -123,7 +123,7 @@
 }
 .skill-evidence-count {
   flex: none;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
 }
 .skill-project-list {
@@ -148,19 +148,19 @@
   min-width: 0;
 }
 .skill-project-name {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
 }
 .skill-project-description {
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
 }
 .skill-project-arrow {
   flex: none;
   padding-top: 1px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -168,7 +168,7 @@
   margin-top: 20px;
 }
 .explore-label {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
 }

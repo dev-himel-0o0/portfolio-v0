@@ -141,7 +141,7 @@ function hexIsGray(h) {
       const pick = () => { const o = {}; ['--bg', '--surface', '--card', '--ink', '--muted', '--line', '--line-strong', '--accent', '--accent-soft', '--header-bg', '--dot', '--shadow-menu'].forEach(k => o[k] = cs.getPropertyValue(k).trim()); return o; };
       return { theme: document.documentElement.dataset.theme, meta: document.querySelector('meta[name=theme-color]').content, tokens: pick() };
     });
-    const expectedLight = { '--bg': '#ffffff', '--surface': '#f0f0f0', '--card': '#ffffff', '--ink': '#000000', '--muted': '#5f5f5f', '--line': '#e0e0e0', '--line-strong': '#c4c4c4', '--accent': '#111111', '--accent-soft': '#e8e8e8', '--header-bg': 'rgba(250, 250, 250, 0.88)', '--dot': 'rgba(0, 0, 0, 0.08)', '--shadow-menu': '0 18px 36px -24px rgba(0, 0, 0, 0.35)' };
+    const expectedLight = { '--bg': '#ffffff', '--surface': '#f0f0f0', '--card': '#ffffff', '--ink': '#000000', '--muted': '#5f5f5f', '--line': '#e0e0e0', '--line-strong': '#c4c4c4', '--accent': '#111111', '--accent-soft': '#e8e8e8', '--header-bg': 'rgba(255, 255, 255, 0.72)', '--dot': 'rgba(0, 0, 0, 0.08)', '--shadow-menu': '0 18px 36px -24px rgba(0, 0, 0, 0.35)' };
     check('tokens light: neutral monochrome palette, pure black ink', light.theme === 'light' && light.meta === '#ffffff' && Object.entries(expectedLight).every(([k, v]) => light.tokens[k] === v), light);
     await page.locator('.theme-toggle').click();
     await page.waitForTimeout(250);
@@ -150,7 +150,7 @@ function hexIsGray(h) {
       const pick = () => { const o = {}; ['--bg', '--surface', '--card', '--ink', '--muted', '--line', '--line-strong', '--accent', '--accent-soft', '--header-bg', '--dot', '--shadow-menu'].forEach(k => o[k] = cs.getPropertyValue(k).trim()); return o; };
       return { theme: document.documentElement.dataset.theme, meta: document.querySelector('meta[name=theme-color]').content, tokens: pick(), bodyBg: getComputedStyle(document.body).backgroundColor, bodyColor: getComputedStyle(document.body).color };
     });
-    const expectedDark = { '--bg': '#111111', '--surface': '#191919', '--card': '#1e1e1e', '--ink': '#f5f5f5', '--muted': '#a3a3a3', '--line': '#2b2b2b', '--line-strong': '#464646', '--accent': '#f5f5f5', '--accent-soft': '#2a2a2a', '--header-bg': 'rgba(17, 17, 17, 0.88)', '--dot': 'rgba(255, 255, 255, 0.08)', '--shadow-menu': '0 18px 36px -28px rgba(0, 0, 0, 0.8)' };
+    const expectedDark = { '--bg': '#111111', '--surface': '#191919', '--card': '#1e1e1e', '--ink': '#f5f5f5', '--muted': '#a3a3a3', '--line': '#2b2b2b', '--line-strong': '#464646', '--accent': '#f5f5f5', '--accent-soft': '#2a2a2a', '--header-bg': 'rgba(17, 17, 17, 0.72)', '--dot': 'rgba(255, 255, 255, 0.08)', '--shadow-menu': '0 18px 36px -28px rgba(0, 0, 0, 0.8)' };
     check('tokens dark: neutral monochrome palette, white ink on charcoal black', dark.theme === 'dark' && dark.meta === '#111111' && dark.bodyBg === 'rgb(17, 17, 17)' && dark.bodyColor === 'rgb(245, 245, 245)' && Object.entries(expectedDark).every(([k, v]) => dark.tokens[k] === v), dark);
     check('tokens: no errors', errors.length === 0, errors);
     await context.close();

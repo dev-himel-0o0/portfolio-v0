@@ -64,7 +64,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .hero-loc::before {
@@ -87,7 +87,7 @@
   align-items: center;
   gap: 10px;
   margin-top: 14px;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -126,7 +126,7 @@
   padding: 0 13px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .social-btn svg {

@@ -514,8 +514,7 @@ function initMenu() {
     }
     if (!open && returnFocus) button.focus();
   }
-  button.addEventListener("click", function (event) {
-    event.stopPropagation();
+  button.addEventListener("click", function () {
     setOpen(button.getAttribute("aria-expanded") !== "true", false);
   });
   menu.addEventListener("click", function (event) {

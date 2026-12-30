@@ -4,7 +4,7 @@
   display: none;
 }
 .detail-wrap {
-  width: min(100% - 40px, 960px);
+  width: min(100% - 40px, var(--content-max));
   margin-inline: auto;
   padding: clamp(26px, 4vw, 40px) 0 clamp(56px, 9vw, 96px);
 }
@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .back-link {
@@ -29,7 +29,7 @@
 }
 .detail-head h1 {
   margin-top: 8px;
-  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  font-size: clamp(1.95rem, 4.5vw, 2.65rem);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -38,7 +38,7 @@
 .detail-summary {
   max-width: 64ch;
   margin-top: 12px;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -70,7 +70,7 @@
 }
 .detail-body h2 {
   margin: 30px 0 10px;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
@@ -79,7 +79,7 @@
   margin-top: 0;
 }
 .detail-body p {
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.75;
 }
 .detail-body p + p {
@@ -94,13 +94,13 @@
 }
 .challenge h3 {
   margin: 0 0 4px;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
 }
 .challenge p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 16px;
   color: var(--muted);
 }
 .improve-list {
@@ -108,7 +108,7 @@
   padding-left: 18px;
 }
 .improve-list li {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.75;
 }
 .improve-list li + li {
@@ -132,14 +132,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 18px;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--muted);
 }
 .detail-nav a {
   color: var(--ink);
 }
 .detail-cta {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--ink);
 }
 
@@ -155,7 +155,7 @@
   margin-top: 32px;
 }
 .post-body p {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.8;
 }
 .post-body p + p {
@@ -163,7 +163,7 @@
 }
 .post-body h2 {
   margin: 34px 0 10px;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.01em;
@@ -175,7 +175,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.65;
   color: var(--ink);
 }
@@ -202,7 +202,7 @@
   padding-left: 20px;
 }
 .post-body li {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.75;
 }
 .post-body li + li {
@@ -219,7 +219,7 @@
   border-left: 2px solid var(--accent);
   border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
   background: var(--surface);
-  font-size: 13.5px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--ink);
 }

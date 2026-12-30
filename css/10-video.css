@@ -58,23 +58,23 @@
   overflow-wrap: anywhere;
 }
 .vp-kicker {
-  font-size: 11px;
-  font-size: clamp(11px, 2.2cqw, 12px);
+  font-size: 13px;
+  font-size: clamp(12px, 2.2cqw, 13px);
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--accent);
 }
 .vp-name {
-  font-size: clamp(1.05rem, 2.6vw, 1.7rem);
-  font-size: clamp(1.05rem, 4.9cqw, 1.7rem);
+  font-size: clamp(1.15rem, 2.8vw, 1.85rem);
+  font-size: clamp(1.15rem, 5.1cqw, 1.85rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
 .vp-role {
-  font-size: clamp(12px, 1.4vw, 13px);
-  font-size: clamp(12px, 2.4cqw, 14px);
+  font-size: clamp(13px, 1.5vw, 14px);
+  font-size: clamp(13px, 2.4cqw, 15px);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -158,7 +158,7 @@
 }
 .chapter-num {
   flex: none;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--accent);
@@ -168,14 +168,14 @@
 }
 .chapter-title {
   display: block;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
 }
 .chapter-desc {
   display: block;
   margin-top: 1px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
 }
@@ -184,7 +184,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 14px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
 }
