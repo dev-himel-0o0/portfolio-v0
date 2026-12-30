@@ -223,20 +223,68 @@ function initRipples() {
       return;
     }
     state.controls = controls;
-    /* Hold the expanded ink while hovered; click or pointerleave reverses it. */
+    /* Hold the expanded ink while hovered; clicks reverse it and pointer
+       leave plays the exit forward from the current ink state. */
   }
 
-  function waitForReversed(host, state) {
+  function waitForReversed(host, state, forward) {
     function tick() {
       if (state.cancelled) return;
       var c = state.controls;
-      if (!c || (c.state === "finished" && c.time <= 0.001)) {
+      if (!c || (c.state === "finished" && (forward || c.time <= 0.001))) {
         removeState(host, state);
         return;
       }
       state.raf = window.requestAnimationFrame(tick);
     }
     state.raf = window.requestAnimationFrame(tick);
+  }
+
+  function releaseRipple(host) {
+    if (!motionAvailable() || prefersReduced()) return;
+    if (!host || host.disabled) return;
+    var state = ripples.get(host);
+    if (!state || state.phase === "out") return;
+    state.phase = "out";
+    var ink = state.ink;
+    var computed = window.getComputedStyle(ink);
+    var scale = 1;
+    var transform = computed.transform;
+    if (transform && transform !== "none") {
+      var matrix = transform.match(/^matrix\(([^)]+)\)$/);
+      if (matrix) {
+        var sx = parseFloat(matrix[1].split(",")[0]);
+        if (isFinite(sx)) scale = sx;
+      } else if (typeof DOMMatrixReadOnly === "function") {
+        try {
+          scale = new DOMMatrixReadOnly(transform).a;
+        } catch (error) {}
+      }
+    }
+    if (state.controls) {
+      try {
+        state.controls.stop();
+      } catch (error) {}
+    }
+    ink.setAttribute("data-ripple", "out");
+    /* Play the exit forward on the same ease-out curve and duration as the
+       hover-in animation instead of rewinding it. Rewinding a cubic-bezier
+       ease-out keeps the ink nearly frozen at first and then snaps it away,
+       which reads as no hover-out animation. Hold full opacity so the
+       difference-blended colors stay pure black/white instead of fading
+       through gray, and contract the ink to a point so it clears smoothly. */
+    ink.style.opacity = String(RIPPLE_OPACITY);
+    var controls = motionAnimate(
+      ink,
+      { scale: [scale, 0] },
+      { duration: RIPPLE_IN_DURATION, ease: MOTION_EASE },
+    );
+    if (!controls) {
+      removeState(host, state);
+      return;
+    }
+    state.controls = controls;
+    waitForReversed(host, state, true);
   }
 
   function reverseRipple(host, clientX, clientY) {
@@ -306,9 +354,9 @@ function initRipples() {
     var host = hostFor(event.target);
     if (!host || host.disabled) return;
     if (event.relatedTarget && host.contains(event.relatedTarget)) return;
-    /* Only reverse an ink ripple the hover phase actually started. */
+    /* Only release an ink ripple the hover phase actually started. */
     if (!ripples.get(host)) return;
-    reverseRipple(host, null, null);
+    releaseRipple(host);
   });
 
   document.addEventListener("pointerdown", function (event) {
@@ -350,14 +398,17 @@ function initHeroPhoto() {
   var origin = { x: 50, y: 50 };
   var swapControls = [];
   var tiltControls = null;
+  var tiltRaf = 0;
+  var pendingTilt = null;
   var settleId = 0;
 
   var IN_DURATION = 0.72;
   var OUT_DURATION = 0.52;
   var BASE_IN_DURATION = 0.56;
   var BASE_OUT_DURATION = 0.52;
-  var MAX_TILT = 3.5;
   var MAX_SHIFT = 5;
+  var IRIS_CLOSED_SCALE = 0.45;
+  var ALT_OVERSCAN = 8;
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
@@ -369,8 +420,12 @@ function initHeroPhoto() {
       return { x: 50, y: 50 };
     }
     return {
-      x: Math.round(clamp(((event.clientX - rect.left) / rect.width) * 100, 15, 85)),
-      y: Math.round(clamp(((event.clientY - rect.top) / rect.height) * 100, 15, 85)),
+      x: Math.round(
+        clamp(((event.clientX - rect.left) / rect.width) * 100, 15, 85),
+      ),
+      y: Math.round(
+        clamp(((event.clientY - rect.top) / rect.height) * 100, 15, 85),
+      ),
     };
   }
 
@@ -394,10 +449,23 @@ function initHeroPhoto() {
     tiltControls = null;
   }
 
+  function cancelTiltFrame() {
+    if (tiltRaf) {
+      window.cancelAnimationFrame(tiltRaf);
+      tiltRaf = 0;
+    }
+    pendingTilt = null;
+  }
+
   function clearInline(el) {
     motionClear(el);
     el.style.clipPath = "";
     el.style.filter = "";
+    el.style.left = "";
+    el.style.top = "";
+    el.style.width = "";
+    el.style.height = "";
+    el.style.transformOrigin = "";
   }
 
   function clearInlineSoon(el) {
@@ -410,6 +478,7 @@ function initHeroPhoto() {
 
   function applyInstant(next) {
     active = next;
+    cancelTiltFrame();
     frame.classList.toggle("is-swapped", next);
     stopList(swapControls);
     stopTilt();
@@ -428,6 +497,35 @@ function initHeroPhoto() {
     return Number(deg.toFixed(2));
   }
 
+  /* Sizes the circular iris so its transform origin sits on the pointer and
+     its diameter reaches the farthest frame corner; the collage stays
+     aligned to the frame inside it. */
+  function layoutIris(point) {
+    var rect = frame.getBoundingClientRect();
+    if (!rect.width || !rect.height) return false;
+    var width = rect.width;
+    var height = rect.height;
+    var x = (point.x / 100) * width;
+    var y = (point.y / 100) * height;
+    var radius =
+      Math.max(
+        Math.hypot(x, y),
+        Math.hypot(width - x, y),
+        Math.hypot(x, height - y),
+        Math.hypot(width - x, height - y),
+      ) * 1.03;
+    altWrap.style.left = x - radius + "px";
+    altWrap.style.top = y - radius + "px";
+    altWrap.style.width = radius * 2 + "px";
+    altWrap.style.height = radius * 2 + "px";
+    // Overscan the collage so the small pointer parallax never exposes an edge.
+    alt.style.left = radius - x - ALT_OVERSCAN + "px";
+    alt.style.top = radius - y - ALT_OVERSCAN + "px";
+    alt.style.width = width + ALT_OVERSCAN * 2 + "px";
+    alt.style.height = height + ALT_OVERSCAN * 2 + "px";
+    return true;
+  }
+
   function showCollage(nextOrigin) {
     if (active) return;
     if (!motionAvailable() || prefersReduced()) {
@@ -435,17 +533,18 @@ function initHeroPhoto() {
       return;
     }
 
-    var token = ++settleId;
+    origin = nextOrigin || origin;
     var wasHidden =
       parseFloat(window.getComputedStyle(altWrap).opacity || "0") <= 0.02;
+    if (wasHidden) layoutIris(origin);
     var baseRotFrom = wasHidden ? 0 : currentRotate(base);
     var altRotFrom = wasHidden ? -2 : currentRotate(altWrap);
     active = true;
-    origin = nextOrigin || origin;
     frame.classList.add("is-swapped");
     stopList(swapControls);
+    stopTilt();
+    cancelTiltFrame();
 
-    var openClip = "circle(145% at " + origin.x + "% " + origin.y + "%)";
     var baseControls = motionAnimate(
       base,
       {
@@ -453,7 +552,6 @@ function initHeroPhoto() {
         scale: wasHidden ? [1, 0.92] : 0.92,
         y: wasHidden ? [0, -10] : -10,
         rotate: [baseRotFrom, 1.2],
-        filter: wasHidden ? ["blur(0px)", "blur(6px)"] : "blur(6px)",
       },
       { duration: BASE_IN_DURATION, ease: MOTION_VIEW_EASE },
     );
@@ -461,32 +559,17 @@ function initHeroPhoto() {
       altWrap,
       {
         opacity: wasHidden ? [0, 1] : 1,
-        scale: wasHidden ? [1.03, 1] : 1,
-        y: wasHidden ? [10, 0] : 0,
+        scale: wasHidden ? [IRIS_CLOSED_SCALE, 1] : 1,
+        y: wasHidden ? [12, 0] : 0,
         rotate: [altRotFrom, 0],
-        filter: wasHidden ? ["blur(6px)", "blur(0px)"] : "blur(0px)",
-        clipPath: wasHidden
-          ? ["circle(0% at " + origin.x + "% " + origin.y + "%)", openClip]
-          : openClip,
       },
       { duration: IN_DURATION, ease: MOTION_VIEW_EASE },
     );
     if (baseControls) swapControls.push(baseControls);
     if (altControls) swapControls.push(altControls);
-
-    if (altControls && altControls.finished) {
-      altControls.finished.then(
-        function () {
-          if (token !== settleId || !active) return;
-          altWrap.style.clipPath = "circle(145% at 50% 50%)";
-          altWrap.style.filter = "none";
-        },
-        function () {},
-      );
-    }
   }
 
-  function showPortrait(exitOrigin) {
+  function showPortrait() {
     if (!active) return;
     if (!motionAvailable() || prefersReduced()) {
       applyInstant(false);
@@ -497,12 +580,11 @@ function initHeroPhoto() {
     var baseRotFrom = currentRotate(base);
     var altRotFrom = currentRotate(altWrap);
     active = false;
-    origin = exitOrigin || origin;
     frame.classList.remove("is-swapped");
     stopList(swapControls);
     stopTilt();
+    cancelTiltFrame();
 
-    var closeClip = "circle(0% at " + origin.x + "% " + origin.y + "%)";
     var baseControls = motionAnimate(
       base,
       {
@@ -510,7 +592,6 @@ function initHeroPhoto() {
         scale: 1,
         y: 0,
         rotate: [baseRotFrom, 0],
-        filter: "blur(0px)",
       },
       { duration: BASE_OUT_DURATION, ease: MOTION_VIEW_EASE },
     );
@@ -518,17 +599,15 @@ function initHeroPhoto() {
       altWrap,
       {
         opacity: 0,
-        scale: 1.03,
-        y: 10,
+        scale: IRIS_CLOSED_SCALE,
+        y: 12,
         rotate: [altRotFrom, -2],
-        filter: "blur(6px)",
-        clipPath: closeClip,
       },
       { duration: OUT_DURATION, ease: MOTION_VIEW_EASE },
     );
     var resetTilt = motionAnimate(
       alt,
-      { x: 0, y: 0, rotateX: 0, rotateY: 0 },
+      { x: 0, y: 0 },
       { duration: OUT_DURATION, ease: MOTION_VIEW_EASE },
     );
     if (baseControls) swapControls.push(baseControls);
@@ -560,11 +639,21 @@ function initHeroPhoto() {
       {
         x: Number((nx * MAX_SHIFT).toFixed(2)),
         y: Number((ny * MAX_SHIFT).toFixed(2)),
-        rotateY: Number((nx * MAX_TILT).toFixed(2)),
-        rotateX: Number((-ny * MAX_TILT).toFixed(2)),
       },
       { duration: 0.28, ease: MOTION_VIEW_EASE },
     );
+  }
+
+  function scheduleTilt(event) {
+    pendingTilt = { clientX: event.clientX, clientY: event.clientY };
+    if (tiltRaf) return;
+    tiltRaf = window.requestAnimationFrame(function () {
+      tiltRaf = 0;
+      if (!active || !pendingTilt) return;
+      var point = pendingTilt;
+      pendingTilt = null;
+      nudgeTilt(point);
+    });
   }
 
   frame.addEventListener("pointerenter", function (event) {
@@ -576,12 +665,12 @@ function initHeroPhoto() {
   frame.addEventListener("pointermove", function (event) {
     if (event.pointerType === "touch") return;
     if (!active) return;
-    nudgeTilt(event);
+    scheduleTilt(event);
   });
 
   frame.addEventListener("pointerleave", function (event) {
     if (event.pointerType === "touch") return;
-    showPortrait(pointerOrigin(event));
+    showPortrait();
   });
 
   frame.addEventListener("pointerdown", function (event) {
@@ -590,7 +679,7 @@ function initHeroPhoto() {
 
   frame.addEventListener("click", function (event) {
     if (lastPointerType !== "touch") return;
-    if (active) showPortrait(pointerOrigin(event));
+    if (active) showPortrait();
     else showCollage(pointerOrigin(event));
   });
 }

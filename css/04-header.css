@@ -11,9 +11,9 @@
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
+  /* No backdrop-filter: its per-frame backdrop readback stutters on Windows
+     Chromium; the translucent veil alone stays compositor-friendly. */
   background: var(--header-bg);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 .header-inner {
   display: flex;

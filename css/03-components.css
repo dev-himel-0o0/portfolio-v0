@@ -268,6 +268,15 @@
 :root .loop-tab[aria-selected="true"].ripple-host {
   color: var(--bg);
 }
+/* Opaque hosts can isolate the difference blend to their own surface so the
+   compositor never has to read the whole page backdrop. */
+:root .btn-primary.ripple-host,
+:root .skip-link.ripple-host,
+:root .loop-tab[aria-selected="true"].ripple-host,
+:root .back-to-top.ripple-host,
+:root .post-row.ripple-host {
+  isolation: isolate;
+}
 :where(.ripple-host) {
   position: relative;
   overflow: hidden;
@@ -281,6 +290,7 @@
   mix-blend-mode: difference;
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .eyebrow {

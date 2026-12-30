@@ -549,8 +549,12 @@ function initHeaderScroll() {
   if (!header) return;
 
   var scheduled = false;
+  var scrolled = null;
   function update() {
-    header.classList.toggle("is-scrolled", window.scrollY > 0);
+    var next = window.scrollY > 0;
+    if (next === scrolled) return;
+    scrolled = next;
+    header.classList.toggle("is-scrolled", next);
   }
   function scheduleUpdate() {
     if (scheduled) return;
@@ -574,30 +578,42 @@ function initBackToTop() {
 
   var circumference = 2 * Math.PI * 20;
   var visible = null;
-  function currentFraction() {
-    var maxScroll = Math.max(
+  var maxScroll = 0;
+  var lastOffset = null;
+  function measure() {
+    maxScroll = Math.max(
       0,
       document.documentElement.scrollHeight - window.innerHeight,
     );
-    return maxScroll
-      ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
-      : 0;
   }
   function update() {
-    progress.style.strokeDashoffset = String(
-      circumference * (1 - currentFraction()),
-    );
-    var show = window.scrollY > 320;
+    var y = window.scrollY || 0;
+    var fraction = maxScroll
+      ? Math.min(1, Math.max(0, y / maxScroll))
+      : 0;
+    var offset = Math.round(circumference * (1 - fraction) * 100) / 100;
+    if (offset !== lastOffset) {
+      lastOffset = offset;
+      progress.style.strokeDashoffset = String(offset);
+    }
+    var show = y > 320;
     if (show !== visible) {
       visible = show;
       link.classList.toggle("is-visible", show);
     }
   }
+  function refresh() {
+    measure();
+    update();
+  }
 
-  update();
+  refresh();
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(refresh).observe(document.body);
+  }
   if (motionAvailable() && typeof Motion.scroll === "function") {
     Motion.scroll(update);
-    window.addEventListener("resize", update, { passive: true });
+    window.addEventListener("resize", refresh, { passive: true });
   } else {
     var scheduled = false;
     function scheduleUpdate() {
@@ -609,7 +625,7 @@ function initBackToTop() {
       });
     }
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
+    window.addEventListener("resize", refresh, { passive: true });
   }
 }
 
@@ -692,7 +708,11 @@ function initSmoothAnchors() {
     scrollControls = motionNumber(start, destination, duration / 1000, function (
       latest,
     ) {
-      window.scrollTo({ top: latest, left: 0, behavior: "instant" });
+      window.scrollTo({
+        top: Math.round(latest),
+        left: 0,
+        behavior: "instant",
+      });
     });
     if (scrollControls && scrollControls.finished) {
       scrollControls.finished.then(

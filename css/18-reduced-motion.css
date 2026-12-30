@@ -30,9 +30,19 @@
     opacity: 0;
   }
   .hero-media.is-swapped .hero-photo-alt-wrap {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: inherit;
     opacity: 1;
     transform: none;
     clip-path: none;
     filter: none;
+  }
+  .hero-media.is-swapped .hero-photo-alt {
+    position: static;
+    width: 100%;
+    height: 100%;
+    transform: none;
   }
 }

@@ -2128,15 +2128,15 @@ async function settleScroll(page) {
       };
     });
     check(
-      "ripple: pointer leave reverses a held hover ripple without shifting the host",
+      "ripple: pointer leave contracts the held ink at full color without shifting the host",
       linkLeave.ink &&
         linkLeave.ink.phase === "out" &&
         linkLeave.ink.animations.some(
           (animation) =>
-            animation.playState === "running" && animation.playbackRate === -1,
+            animation.playState === "running" && animation.playbackRate === 1,
         ) &&
-        linkLeave.ink.opacity < 0.99 &&
-        linkLeave.ink.opacity >= 0 &&
+        linkLeave.ink.opacity >= 0.99 &&
+        linkLeave.ink.opacity <= 1 &&
         linkLeave.ink.transform !== "none" &&
         linkLeave.hostClass &&
         linkLeave.hostTransform === "none" &&
