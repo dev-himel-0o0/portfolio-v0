@@ -41,7 +41,7 @@ function initRouter() {
     if (metaDesc) metaDesc.setAttribute("content", description);
   }
   function jumpTo(top) {
-    window.scrollTo({ top: top, left: 0, behavior: "instant" });
+    scrollInstant(top);
   }
   function focusEl(el) {
     if (!el) return;
@@ -155,6 +155,7 @@ function initRouter() {
     ].forEach(function (property) {
       detailView.style.removeProperty(property);
     });
+    detailView.removeAttribute("data-lenis-prevent");
     motionClearSoon(detailView);
     detailView.hidden = true;
   }
@@ -175,6 +176,7 @@ function initRouter() {
     detailView.style.overflowY = "auto";
     detailView.style.overscrollBehavior = "contain";
     detailView.style.background = "var(--bg)";
+    detailView.setAttribute("data-lenis-prevent", "");
     detailView.scrollTop = detailScrollY;
   }
   function animateDetailExit() {
@@ -468,7 +470,7 @@ function initRouter() {
       var target = document.getElementById(targetId);
       if (target) {
         window.requestAnimationFrame(function () {
-          target.scrollIntoView({ block: "start", behavior: "instant" });
+          scrollToElementInstant(target);
           var heading = target.querySelector("h1, h2, h3");
           if (heading) {
             if (!heading.hasAttribute("tabindex"))

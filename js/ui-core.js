@@ -635,6 +635,7 @@ function initSmoothAnchors() {
   function cancelScroll() {
     if (scrollControls && scrollControls.stop) scrollControls.stop();
     scrollControls = null;
+    cancelSmoothScroll();
   }
   function cancelForKey(event) {
     if (
@@ -650,7 +651,15 @@ function initSmoothAnchors() {
     )
       cancelScroll();
   }
-  window.addEventListener("wheel", cancelScroll, { passive: true });
+  /* Wheel input retargets a Lenis glide from its current position; only the
+     fallback Motion path needs an explicit stop. */
+  window.addEventListener(
+    "wheel",
+    function () {
+      if (scrollControls) cancelScroll();
+    },
+    { passive: true },
+  );
   window.addEventListener("touchstart", cancelScroll, { passive: true });
   window.addEventListener("keydown", cancelForKey);
   window.addEventListener("popstate", cancelScroll);
@@ -685,21 +694,27 @@ function initSmoothAnchors() {
     event.preventDefault();
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
 
-    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-    var destination = Math.max(
-      0,
-      target.getBoundingClientRect().top + window.scrollY - margin,
-    );
+    var destination = scrollTopForElement(target);
     cancelScroll();
     var start = window.scrollY;
     var distance = destination - start;
     if (prefersReduced() || Math.abs(distance) < 1) {
-      window.scrollTo({ top: destination, left: 0, behavior: "instant" });
+      scrollInstant(destination);
       if (window.__syncNav) window.__syncNav();
       return;
     }
 
     var duration = Math.min(980, Math.max(620, Math.abs(distance) * 0.45));
+    if (smoothScrollAvailable()) {
+      scrollToY(destination, {
+        duration: duration,
+        easing: SMOOTH_SCROLL_EASE,
+        onComplete: function () {
+          if (window.__syncNav) window.__syncNav();
+        },
+      });
+      return;
+    }
     if (!motionAvailable()) {
       window.scrollTo({ top: destination, left: 0, behavior: "smooth" });
       return;

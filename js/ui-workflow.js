@@ -155,10 +155,7 @@ function initLoop() {
     var rect = panel.getBoundingClientRect();
     if (rect.top >= margin && rect.top <= window.innerHeight * 0.4) return;
     var top = rect.top + window.scrollY - margin;
-    window.scrollTo({
-      top: Math.max(0, top),
-      behavior: prefersReduced() ? "instant" : "smooth",
-    });
+    scrollToY(Math.max(0, top), { duration: 720 });
   }
 
   function select(index, moveFocus) {

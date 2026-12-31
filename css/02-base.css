@@ -13,6 +13,21 @@ html {
     scroll-behavior: smooth;
   }
 }
+/* Lenis (js/ui-scroll.js) smooths over native scroll; these hooks keep its
+   classes, nested scrollers, and iframe hit-testing from fighting the page. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
 body {
   margin: 0;
   background: var(--bg);

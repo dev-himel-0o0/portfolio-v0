@@ -30,7 +30,7 @@ The site presents selected production work, engineering experience, technical sk
 - Proof-first section order: work, experience, skills, writing, workflow, about, video, and contact.
 - Light-first monochrome design with a persistent dark theme.
 - Keyboard-accessible mobile navigation, scrollspy, skip link, focus states, and reduced-motion support.
-- Eased smooth scrolling, loader-gated hero and slide-up section reveals (0.9s hero lead, 1.15s section cadence), full-page circular theme spread, animated mobile menu, page transitions, and monochrome ripple feedback on buttons, links, and disclosure summaries (hover expands white difference-blended ink that inverts the control beneath it—black buttons read white with black text, white buttons and links read black with white text—while the video portrait and project covers stay untouched, and click, keyboard activation, or pointer leave reverses it without moving or scaling the host) powered by a locally vendored Motion bundle.
+- Lenis-smoothed wheel scrolling and Motion-eased anchor and ledger scrolling, loader-gated hero and slide-up section reveals (0.9s hero lead, 1.15s section cadence), full-page circular theme spread, animated mobile menu, page transitions, and monochrome ripple feedback on buttons, links, and disclosure summaries (hover expands white difference-blended ink that inverts the control beneath it—black buttons read white with black text, white buttons and links read black with white text—while the video portrait and project covers stay untouched, and click, keyboard activation, or pointer leave reverses it without moving or scaling the host) powered by locally vendored Motion and Lenis bundles.
 - Hash-based project and essay routes with browser Back support and an in-page 404 view.
 - Interactive seven-gate workflow ledger with keyboard tabs and pinned public evidence.
 - Click-to-load YouTube resume through `youtube-nocookie.com`—no third-party media loads on arrival.
@@ -40,7 +40,7 @@ The site presents selected production work, engineering experience, technical sk
 
 - **Markup:** semantic HTML5
 - **Styles:** CSS custom properties, 18 fixed-cascade stylesheets, responsive layouts
-- **Behavior:** vanilla JavaScript with classic scripts—no framework or runtime dependencies; Motion is vendored locally as a classic script (`js/vendor/motion.js`)
+- **Behavior:** vanilla JavaScript with classic scripts—no framework or runtime dependencies; Motion and Lenis are vendored locally as classic scripts (`js/vendor/motion.js`, `js/vendor/lenis.js`)
 - **Testing:** Playwright Core, HTML validation, visual QA, and repository-specific content checks
 - **Hosting:** GitHub Pages
 
@@ -64,12 +64,14 @@ js/
   data-posts.js             Essays and essay detail content
   data-workflow.js          Seven-gate workflow ledger
   ui-motion.js              Motion helpers + delegated ripple feedback for controls
+  ui-scroll.js              Lenis smooth-scroll controller + scroll helpers
   ui-*.js                   Theme, navigation, video, workflow, and routing behavior
   vendor/motion.js          Generated classic-script Motion bundle (esbuild IIFE)
+  vendor/lenis.js           Generated classic-script Lenis bundle (esbuild IIFE)
   main.js                   Page initialization
 assets/                     Portrait, resume, fonts, favicon, OG image, project covers
 tests/                      HTML, content, integration, router, monochrome, motion, and visual QA
-tools/                      Social-cover rendering tools, source artwork, and Motion bundle entry
+tools/                      Social-cover rendering tools, source artwork, and Motion/Lenis bundle entries
 ```
 
 ## Run locally
@@ -116,7 +118,7 @@ Visual screenshots are written to `/tmp/opencode/test/` and should be reviewed a
 - **Workflow receipts:** edit `LOOP` in `js/data-workflow.js`.
 - **Colors, spacing, and type:** edit `css/01-tokens.css` and the relevant section stylesheet.
 - **Responsive behavior:** edit `css/17-responsive.css`.
-- **Motion bundle:** edit `tools/motion-entry.js` if the site needs another Motion API, then run `npm run vendor:build` to regenerate `js/vendor/motion.js`.
+- **Vendored bundles:** edit `tools/motion-entry.js` or `tools/lenis-entry.js` if the site needs another Motion or Lenis API, then run `npm run vendor:build` to regenerate `js/vendor/motion.js` and `js/vendor/lenis.js`.
 - **Design and product context:** keep `DESIGN.md`, `PRODUCT.md`, and `AGENTS.md` in sync with significant changes.
 
 ## Asset and content rules

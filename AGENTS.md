@@ -2,8 +2,9 @@
 
 Static personal portfolio for Shahadat Himel. Plain HTML + CSS + vanilla
 JavaScript — **no framework, no runtime build step, no third-party requests on
-load**. Motion is vendored as a classic script (`js/vendor/motion.js`, rebuilt
-only by dev tooling with `npm run vendor:build`). Deployed by GitHub Pages from
+load**. Motion and Lenis are vendored as classic scripts
+(`js/vendor/motion.js`, `js/vendor/lenis.js`, rebuilt only by dev tooling with
+`npm run vendor:build`). Deployed by GitHub Pages from
 `main`: https://dev-himel-0o0.github.io/portfolio-v0/ (pushing `main` deploys;
 wait ~1 min, then re-check the live URL).
 
@@ -18,23 +19,25 @@ wait ~1 min, then re-check the live URL).
   variable; `17-responsive.css` holds the media queries; `18-reduced-motion.css`
   the motion overrides.
 - `js/` — classic scripts sharing globals, loaded in order at the end of `<body>`:
-  `vendor/motion.js` (window.Motion, generated) → `utils.js` → `ui-motion.js`
-  (Motion manager + ripple feedback) → `data-site.js` (PROFILE, VIDEO) →
-  `data-projects.js` (PROJECTS) → `data-skills.js` (skill/project evidence) →
-  `data-posts.js` (POSTS) → `data-workflow.js` (LOOP) → `ui-core.js` →
-  `ui-workflow.js` → `ui-video.js` → `ui-skills.js` → `ui-router.js` → `main.js`
-  (init calls). **No ES modules** — the site must keep working when
-  opened over `file://`. Never hand-edit `js/vendor/motion.js`; rebuild it from
-  `tools/motion-entry.js` with `npm run vendor:build`.
+  `vendor/motion.js` (window.Motion, generated) → `vendor/lenis.js`
+  (window.Lenis, generated) → `utils.js` → `ui-motion.js` (Motion manager +
+  ripple feedback) → `ui-scroll.js` (Lenis smooth-scroll controller + scroll
+  helpers) → `data-site.js` (PROFILE, VIDEO) → `data-projects.js` (PROJECTS) →
+  `data-skills.js` (skill/project evidence) → `data-posts.js` (POSTS) →
+  `data-workflow.js` (LOOP) → `ui-core.js` → `ui-workflow.js` → `ui-video.js` →
+  `ui-skills.js` → `ui-router.js` → `main.js` (init calls). **No ES modules** —
+  the site must keep working when opened over `file://`. Never hand-edit
+  `js/vendor/motion.js` or `js/vendor/lenis.js`; rebuild them from
+  `tools/motion-entry.js` / `tools/lenis-entry.js` with `npm run vendor:build`.
 - `assets/` — `portrait.webp` (hero + MP4 poster + OG source), `og-cover.png`,
   `favicon.svg`, `Shahadat_Himel_Resume.pdf`, `fonts/`, `projects/` covers
   (webp used by the site + svg sources), and `skills/` local technology logos.
 - `tests/` — Playwright QA suites (see below). `tools/` — OG/cover render script
   (`node tools/render-assets.js`) + `og-cover.svg`/`og-portrait.png` sources,
-  plus `motion-entry.js` (the tree-shaken Motion bundle entry).
+  plus `motion-entry.js` and `lenis-entry.js` (the vendored bundle entries).
 - Root `package.json` — dev-only tooling for tests, asset rendering, and the
-  Motion vendor bundle (`esbuild` + `motion`). The site itself has zero runtime
-  dependencies and no deploy-time build step.
+  Motion/Lenis vendor bundles (`esbuild` + `motion` + `lenis`). The site itself
+  has zero runtime dependencies and no deploy-time build step.
 
 ## Where common edits go
 
@@ -52,6 +55,7 @@ wait ~1 min, then re-check the live URL).
 | One section's styling           | `css/NN-<section>.css`                    |
 | Responsive rules                | `css/17-responsive.css`                   |
 | Motion / animations             | `js/ui-motion.js` + `js/ui-*.js` (rebuild `js/vendor/motion.js` via `npm run vendor:build` if `tools/motion-entry.js` changes) |
+| Smooth scrolling (Lenis)        | `js/ui-scroll.js` (rebuild `js/vendor/lenis.js` via `npm run vendor:build` if `tools/lenis-entry.js` changes) |
 | Detail pages (work/writing/404) | templates in `js/ui-router.js`            |
 
 ## Hard rules
@@ -75,11 +79,17 @@ wait ~1 min, then re-check the live URL).
   (`js/ui-motion.js` helpers) using its shared curves — `MOTION_EASE` /
   `--ease` for ripple feedback, loader fade, ledger stages, disclosure, and
   menu close, `MOTION_REVEAL_EASE` for 0.9s hero and 1.15s section slide-up
-  reveals, `MOTION_SCROLL_EASE` for eased anchor scrolls, and
+  reveals, `MOTION_SCROLL_EASE` for eased anchor/ledger scrolls (and Lenis
+  programmatic scrolls via `motionCubicBezier(MOTION_SCROLL_EASE)`), and
   `MOTION_VIEW_EASE` for menu, theme, and page transitions — keep the radius
   tokens, and preserve the `prefers-reduced-motion` override (Motion paths
   must skip in JS and jump to end states; CSS handles focus and small state
   transitions).
+- Smooth scrolling is Lenis (`js/vendor/lenis.js`, controlled by
+  `js/ui-scroll.js`) over native scroll; skip it entirely under reduced motion,
+  and route programmatic scrolling through the `ui-scroll.js` helpers
+  (`scrollToY`, `scrollInstant`, `scrollToElementInstant`) so Lenis stays in
+  sync with route changes and layout shifts.
 - Buttons, links, and disclosure summaries have no CSS `:hover` rules and
   never translate, scale, or shift their layout box. Hovering expands a white
   monochrome ripple (`.ripple-ink`, `mix-blend-mode: difference`) clipped

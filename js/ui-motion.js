@@ -107,6 +107,55 @@ function motionTween(from, to, duration, ease, onUpdate) {
   });
 }
 
+/* Converts a cubic-bezier control-point array into a progress function for
+   APIs that take a custom easing callback (Lenis smooth scrolling). */
+function motionCubicBezier(curve) {
+  var cx = 3 * curve[0];
+  var bx = 3 * (curve[2] - curve[0]) - cx;
+  var ax = 1 - cx - bx;
+  var cy = 3 * curve[1];
+  var by = 3 * (curve[3] - curve[1]) - cy;
+  var ay = 1 - cy - by;
+  function sampleX(t) {
+    return ((ax * t + bx) * t + cx) * t;
+  }
+  function sampleY(t) {
+    return ((ay * t + by) * t + cy) * t;
+  }
+  function slopeX(t) {
+    return (3 * ax * t + 2 * bx) * t + cx;
+  }
+  function solveX(x) {
+    var t = x;
+    var i;
+    var dx;
+    var slope;
+    for (i = 0; i < 4; i++) {
+      dx = sampleX(t) - x;
+      if (Math.abs(dx) < 1e-5) return t;
+      slope = slopeX(t);
+      if (Math.abs(slope) < 1e-6) break;
+      t -= dx / slope;
+    }
+    var low = 0;
+    var high = 1;
+    t = x;
+    for (i = 0; i < 20; i++) {
+      var value = sampleX(t);
+      if (Math.abs(value - x) < 1e-5) return t;
+      if (value < x) low = t;
+      else high = t;
+      t = (low + high) / 2;
+    }
+    return t;
+  }
+  return function (progress) {
+    if (progress <= 0) return 0;
+    if (progress >= 1) return 1;
+    return sampleY(solveX(progress));
+  };
+}
+
 /* Fires once when the element scrolls into view (reveal trigger). */
 function motionInView(el, amount, onEnter) {
   if (!motionAvailable() || !el) return false;

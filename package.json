@@ -2,7 +2,7 @@
   "name": "portfolio-v0",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio for Shahadat Himel — static site, no framework, no deploy-time build step. Dev dependencies only power the local QA suites in tests/, the render tool in tools/, and the vendored Motion bundle.",
+  "description": "Personal portfolio for Shahadat Himel — static site, no framework, no deploy-time build step. Dev dependencies only power the local QA suites in tests/, the render tool in tools/, and the vendored Motion and Lenis bundles.",
   "scripts": {
     "serve": "python3 -m http.server 4173",
     "qa": "npm run qa:core && npm run qa:integration && npm run qa:workflow && npm run qa:monochrome && npm run qa:motion && npm run qa:visual",
@@ -14,11 +14,14 @@
     "qa:visual": "node tests/qa-visual.js",
     "validate:html": "html-validate --config tests/htmlvalidate.json index.html",
     "render:assets": "node tools/render-assets.js",
-    "vendor:build": "esbuild tools/motion-entry.js --bundle --format=iife --global-name=Motion --minify --outfile=js/vendor/motion.js"
+    "vendor:build": "npm run vendor:motion && npm run vendor:lenis",
+    "vendor:motion": "esbuild tools/motion-entry.js --bundle --format=iife --global-name=Motion --minify --outfile=js/vendor/motion.js",
+    "vendor:lenis": "esbuild tools/lenis-entry.js --bundle --format=iife --minify --outfile=js/vendor/lenis.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
     "html-validate": "^9.7.2",
+    "lenis": "^1.3.32",
     "motion": "^15.0.3",
     "playwright-core": "^1.66.1"
   }

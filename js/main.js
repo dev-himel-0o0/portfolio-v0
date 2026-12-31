@@ -4,6 +4,7 @@
 
   document.documentElement.classList.add("js");
 
+  initSmoothScroll();
   initLoader();
   initReveals();
   initTheme();
