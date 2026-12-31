@@ -10,13 +10,15 @@ var Motion = window.Motion || null;
 
 /* Same curve as the CSS --ease token (css/01-tokens.css). */
 var MOTION_EASE = [0.22, 0.61, 0.36, 1];
-/* Scroll reveals breathe on a gentler ease-out curve. */
-var MOTION_REVEAL_EASE = [0.25, 0.46, 0.45, 0.94];
+/* Scroll reveals rise on a smooth ease-out curve. */
+var MOTION_REVEAL_EASE = [0.22, 0.61, 0.36, 1];
 /* Hero copy leads the reveal; section entries keep the longer cadence. */
-var MOTION_HERO_REVEAL_DURATION = 0.9;
-var MOTION_REVEAL_DURATION = 1.15;
+var MOTION_HERO_REVEAL_DURATION = 0.65;
+var MOTION_REVEAL_DURATION = 0.8;
 /* Anchor scrolling eases in and out for a calm, even glide. */
 var MOTION_SCROLL_EASE = [0.45, 0, 0.55, 1];
+/* Wheel momentum glides on a gentle ease-out that does not linger. */
+var MOTION_WHEEL_EASE = [0.25, 0.46, 0.45, 0.92];
 /* Page, menu, and theme transitions glide on a soft expo-out curve. */
 var MOTION_VIEW_EASE = [0.22, 1, 0.36, 1];
 /* Ledger stage curve, kept from the previous keyframe animation. */

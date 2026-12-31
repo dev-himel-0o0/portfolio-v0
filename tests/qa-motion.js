@@ -345,8 +345,8 @@ async function settleScroll(page) {
       mid,
     );
     check(
-      "hero reveal: runs on a slightly quicker 0.9s cadence than section reveals",
-      heroDurations.length > 0 && heroDurations.every((d) => d === 900),
+      "hero reveal: runs on a slightly quicker 0.65s cadence than section reveals",
+      heroDurations.length > 0 && heroDurations.every((d) => d === 650),
       { heroDurations, mid },
     );
     await page.waitForFunction(
@@ -1156,7 +1156,7 @@ async function settleScroll(page) {
     const firstCard = page.locator(".project-card").first();
     await firstCard.scrollIntoViewIfNeeded();
     await settleScroll(page);
-    await page.waitForTimeout(1750); // let 1.15s reveals + 270ms sibling stagger settle
+    await page.waitForTimeout(1400); // let 0.8s reveals + 210ms sibling stagger settle
     const beforeY = await page.evaluate(() => Math.round(window.scrollY));
     await firstCard.click();
     await page.waitForFunction(
@@ -1454,7 +1454,7 @@ async function settleScroll(page) {
       { mid, end, target },
     );
 
-    // Sibling reveals stagger 90ms each (capped at 270ms) over a 1.15s
+    // Sibling reveals stagger 70ms each (capped at 210ms) over a 0.8s
     // slide-up; the first row must settle fully sharp with styles cleared.
     await page.waitForFunction(
       () =>
@@ -3031,6 +3031,109 @@ async function settleScroll(page) {
       { rmOpen, rmClose },
     );
     check("reduced motion menu: no errors", errors.length === 0, errors);
+    await context.close();
+  }
+
+  /* ================= 11. Lenis wheel scrolling: smooth ease-out with no tail stutter ================= */
+  {
+    const { context, page, errors } = await open(browser);
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.waitForFunction(() => window.__loaderDone === true, null, {
+      timeout: 4000,
+    });
+    await page.evaluate(async () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (window.__lenis) window.__lenis.reset();
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+      window.__wheelFrames = [];
+      window.__wheelTrace = true;
+      let t0 = 0;
+      const tick = () => {
+        if (!t0) t0 = performance.now();
+        const lenis = window.__lenis;
+        window.__wheelFrames.push({
+          t: performance.now() - t0,
+          y: window.scrollY,
+          smooth: !!lenis && lenis.isScrolling === "smooth",
+        });
+        if (window.__wheelTrace) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.mouse.move(640, 320);
+    await page.mouse.wheel(0, 100);
+    await page.waitForTimeout(800);
+    const wheel = await page.evaluate(() => {
+      window.__wheelTrace = false;
+      const frames = window.__wheelFrames || [];
+      const deltas = [];
+      for (let i = 1; i < frames.length; i++)
+        deltas.push({
+          t: frames[i].t,
+          dy: frames[i].y - frames[i - 1].y,
+          y: frames[i].y,
+          smooth: frames[i].smooth,
+        });
+      const start = deltas.findIndex((d) => d.y !== 0);
+      const moving = start >= 0 ? deltas.slice(start) : [];
+      const lastMoveIdx = moving.reduce(
+        (acc, d, i) => (d.dy !== 0 ? i : acc),
+        -1,
+      );
+      const firstMoveT = start >= 0 ? Math.round(deltas[start].t) : -1;
+      const lastMoveT =
+        lastMoveIdx >= 0 ? Math.round(moving[lastMoveIdx].t) : -1;
+      const lastSmoothT = moving.reduce(
+        (acc, d) => (d.smooth ? Math.round(d.t) : acc),
+        -1,
+      );
+      let zeroFrames = 0;
+      let maxZeroRun = 0;
+      let run = 0;
+      let maxDy = 0;
+      if (lastMoveIdx >= 0) {
+        for (const d of moving.slice(0, lastMoveIdx + 1)) {
+          if (d.dy === 0) {
+            zeroFrames++;
+            run++;
+            maxZeroRun = Math.max(maxZeroRun, run);
+          } else {
+            run = 0;
+          }
+          if (Math.abs(d.dy) > maxDy) maxDy = Math.abs(d.dy);
+        }
+      }
+      return {
+        endY: Math.round(window.scrollY),
+        firstMoveT,
+        lastMoveT,
+        lastSmoothT,
+        tail: lastSmoothT - lastMoveT,
+        zeroFrames,
+        maxZeroRun,
+        maxDy,
+        monotonic: moving.every((d, i) => i === 0 || d.y >= moving[i - 1].y),
+      };
+    });
+    check(
+      "wheel scrolling: Lenis glides monotonically and settles without a stuttering tail",
+      wheel.endY >= 99 &&
+        wheel.endY <= 101 &&
+        wheel.monotonic &&
+        wheel.firstMoveT >= 0 &&
+        wheel.firstMoveT <= 120 &&
+        wheel.lastMoveT > 0 &&
+        wheel.lastMoveT <= 1000 &&
+        wheel.tail >= -50 &&
+        wheel.tail <= 150 &&
+        wheel.zeroFrames <= 3 &&
+        wheel.maxZeroRun <= 1 &&
+        wheel.maxDy <= 25,
+      wheel,
+    );
+    check("wheel scrolling: no errors", errors.length === 0, errors);
     await context.close();
   }
 

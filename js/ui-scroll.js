@@ -1,13 +1,16 @@
 /* Smooth scrolling: Lenis (vendored at js/vendor/lenis.js as window.Lenis)
-   smooths wheel momentum and programmatic scrolls over native scroll, so
-   position: sticky, scrollspy, reveals, and scrollbars keep working. Reduced
-   motion skips Lenis entirely and jumps to endpoints; a live preference change
-   tears the engine down or starts it again. */
+   smooths wheel input and programmatic scrolls over native scroll, so
+   position: sticky, scrollspy, reveals, and scrollbars keep working. Wheel
+   momentum runs on a fixed duration and smooth ease-out curve instead of an
+   exponential lerp, so it glides without a stiff stop or a slow subpixel tail.
+   Reduced motion skips Lenis entirely and jumps to endpoints; a live
+   preference change tears the engine down or starts it again. */
 "use strict";
 
 var smoothScroll = null;
 var smoothScrollPrefsBound = false;
-var SMOOTH_SCROLL_LERP = 0.1;
+var SMOOTH_SCROLL_WHEEL_DURATION = 0.7;
+var SMOOTH_SCROLL_WHEEL_EASE = motionCubicBezier(MOTION_WHEEL_EASE);
 var SMOOTH_SCROLL_EASE = motionCubicBezier(MOTION_SCROLL_EASE);
 
 function smoothScrollAvailable() {
@@ -20,7 +23,8 @@ function createSmoothScroll() {
   try {
     smoothScroll = new window.Lenis({
       autoRaf: true,
-      lerp: SMOOTH_SCROLL_LERP,
+      duration: SMOOTH_SCROLL_WHEEL_DURATION,
+      easing: SMOOTH_SCROLL_WHEEL_EASE,
       smoothWheel: true,
       syncTouch: false,
       anchors: false,

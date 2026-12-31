@@ -78,18 +78,21 @@ wait ~1 min, then re-check the live URL).
 - Keep interactions/reveals subtle: drive JS animations through Motion
   (`js/ui-motion.js` helpers) using its shared curves — `MOTION_EASE` /
   `--ease` for ripple feedback, loader fade, ledger stages, disclosure, and
-  menu close, `MOTION_REVEAL_EASE` for 0.9s hero and 1.15s section slide-up
-  reveals, `MOTION_SCROLL_EASE` for eased anchor/ledger scrolls (and Lenis
-  programmatic scrolls via `motionCubicBezier(MOTION_SCROLL_EASE)`), and
-  `MOTION_VIEW_EASE` for menu, theme, and page transitions — keep the radius
-  tokens, and preserve the `prefers-reduced-motion` override (Motion paths
-  must skip in JS and jump to end states; CSS handles focus and small state
-  transitions).
+  menu close, `MOTION_REVEAL_EASE` for 0.65s hero and 0.8s section slide-up
+  reveals (70ms sibling stagger capped at 210ms), `MOTION_SCROLL_EASE` for
+  eased anchor/ledger scrolls (and Lenis programmatic scrolls via
+  `motionCubicBezier(MOTION_SCROLL_EASE)`), `MOTION_WHEEL_EASE` for Lenis
+  wheel scrolling, and `MOTION_VIEW_EASE` for menu, theme, and page
+  transitions — keep the radius tokens, and preserve the
+  `prefers-reduced-motion` override (Motion paths must skip in JS and jump to
+  end states; CSS handles focus and small state transitions).
 - Smooth scrolling is Lenis (`js/vendor/lenis.js`, controlled by
-  `js/ui-scroll.js`) over native scroll; skip it entirely under reduced motion,
-  and route programmatic scrolling through the `ui-scroll.js` helpers
-  (`scrollToY`, `scrollInstant`, `scrollToElementInstant`) so Lenis stays in
-  sync with route changes and layout shifts.
+  `js/ui-scroll.js`) over native scroll; wheel input uses a fixed 0.7s
+  duration on `MOTION_WHEEL_EASE` (a gentle ease-out, not an exponential lerp
+  tail). Skip Lenis entirely under reduced motion, and route programmatic
+  scrolling through the
+  `ui-scroll.js` helpers (`scrollToY`, `scrollInstant`, `scrollToElementInstant`)
+  so Lenis stays in sync with route changes and layout shifts.
 - Buttons, links, and disclosure summaries have no CSS `:hover` rules and
   never translate, scale, or shift their layout box. Hovering expands a white
   monochrome ripple (`.ripple-ink`, `mix-blend-mode: difference`) clipped
@@ -126,4 +129,4 @@ node tests/qa-visual.js      # writes screenshots to /tmp/opencode/test/ — rev
 
 To re-check the live site after a deploy, copy a suite and change its `BASE`
 const to `https://dev-himel-0o0.github.io/portfolio-v0/` (and pin `ROOT` to
-this checkout). Expect 147 + 58 + 155 + 82 + 96 = 538 checks to pass.
+this checkout). Expect 147 + 58 + 155 + 82 + 98 = 540 checks to pass.

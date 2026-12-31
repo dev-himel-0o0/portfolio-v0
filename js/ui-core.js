@@ -217,7 +217,7 @@ function initReveals() {
       },
     );
     var index = siblings.indexOf(el);
-    var delay = Math.min(index * 90, 270) / 1000;
+    var delay = Math.min(index * 70, 210) / 1000;
     motionInView(el, 0.12, function (node) {
       if (loaderPending) {
         queued.push({ node: node, delay: delay });

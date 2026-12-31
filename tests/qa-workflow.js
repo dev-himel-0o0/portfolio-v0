@@ -480,7 +480,7 @@ const POSTS = [
     const card = page.locator('.project-card').first();
     await card.scrollIntoViewIfNeeded();
     await settleScroll(page);
-    await page.waitForTimeout(1750); // let 1.15s reveals + 270ms sibling stagger settle
+    await page.waitForTimeout(1400); // let 0.8s reveals + 210ms sibling stagger settle
     const before = await page.evaluate(() => window.scrollY);
     await card.click();
     await page.waitForTimeout(300);

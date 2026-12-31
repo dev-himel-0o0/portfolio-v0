@@ -244,7 +244,7 @@
 /* Detail view transitions and section reveals are animated by Motion
    (js/ui-motion.js + js/vendor/motion.js); these classes are state markers. */
 
-/* Reveal (only when JS is active): a gentle upward slide — Motion animates
+/* Reveal (only when JS is active): a smooth upward slide — Motion animates
    from this lifted resting state; .is-revealed is the end state. */
 .js [data-reveal] {
   opacity: 0;
